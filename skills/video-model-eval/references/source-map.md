@@ -1,0 +1,55 @@
+# 출처 대조와 채택 범위
+
+확인일: 2026-11-12. 이 스킬은 사용자 프로젝트의 Video Model Evaluation Prompt Generator v2를 바탕으로 새로 작성한 실무 절차다. 참고 스킬/논문의 코드나 프롬프트 세트를 재배포하지 않는다. 출처의 갱신 가능성을 고려해 공식 실행 전 다시 확인하라.
+
+## 제공된 다섯 링크
+
+| 자료 | 확인 경로 | 채택한 관점 / 제한 |
+|---|---|---|
+| [Skills Directory: vbench-eval-research-skills-pool](https://www.skillsdirectory.com/skills/qhjqhj00-vbench-eval-research-skills-pool) | 디렉터리 페이지 직접 접근 실패. [저자의 원본 vbench-eval](https://github.com/qhjqhj00/research-skills-pool/blob/master/skill-factory/output/vbench-eval/SKILL.md) 확인 | 실험 조건·반복·재현 기록. 해당 원본은 모바일 모델 논문(2507.13343)에 종속되어 있으므로 CFG/스텝/프레임 수를 공통 규칙으로 사용하지 않음. 실패한 페이지와 원본이 동일 내용이라고 단정하지 않음 |
+| [Skills Directory: vbench-eval](https://www.skillsdirectory.com/skills/qhjqhj00-vbench-eval) | 페이지의 View source가 [vbench++-eval](https://github.com/qhjqhj00/research-skills-pool/blob/master/skill-factory/output/vbench%2B%2B-eval/SKILL.md)로 연결됨 | 자동 평가·사람 선호의 구분. 페이지의 간단한 평균/2초·8FPS 서술을 모든 모드의 표준으로 채택하지 않음 |
+| [VBench 공식 저장소](https://github.com/Vchitect/VBench) | README·I2V README·공식 코드 | 차원별 분리·프롬프트/입력 통제·원본 점수 보존 |
+| [VBench 2.0 프로젝트](https://vchitect.github.io/VBench-2.0-project/) | 프로젝트·[논문](https://arxiv.org/abs/2503.21755)·[구현](https://github.com/Vchitect/VBench/tree/master/VBench-2.0) | 인체·제어·창의성·물리·상식. 임의 영상 지원 범위는 구현 문서를 우선 |
+| [PhyWorldBench](https://research.nvidia.com/labs/cosmos-lab/phyworldbench/) | 프로젝트·[공식 저장소](https://github.com/g-jing/phy-world-bench)·[논문](https://arxiv.org/abs/2507.13428) | 대상/사건 기본 조건과 물리 핵심 조건 분리, Anti-Physics, 상세도 변형 |
+
+## 검토한 파일 스냅샷
+
+아래 SHA는 파일 blob 식별자이며 저장소 commit SHA가 아니다. 실제 벤치마크 실행 시 별도로 checkout commit을 고정하라.
+
+| 저장소 / 파일 | blob SHA |
+|---|---|
+| qhjqhj00/research-skills-pool / skill-factory/output/vbench-eval/SKILL.md | 5b6727d27ca7e587c08618001077256e4a8a465c |
+| qhjqhj00/research-skills-pool / skill-factory/output/vbench++-eval/SKILL.md | 56616ea9b3cfc2a99c711134065559a63d8c16ae |
+| Vchitect/VBench / README.md | 738f1ff9908b3351ba8aefd2edc3384929b0de8a |
+| Vchitect/VBench / VBench-2.0/scripts/constant.py | ed922632d86c53f51ae7d1f0fb9a403d69c142e3 |
+| g-jing/phy-world-bench / README.md | a8a160430f0d24831917e14fb3562733e053af40 |
+| g-jing/phy-world-bench / prompts-with-standard-and-index.json | 03db6bea2bcb130ae3b4bc8adf5c591d46cbf238 |
+
+## 원래 분류
+
+VBench의 기본 16개 차원 식별자는 다음과 같다.
+
+```text
+subject_consistency, background_consistency, temporal_flickering,
+motion_smoothness, dynamic_degree, aesthetic_quality, imaging_quality,
+object_class, multiple_objects, human_action, color, spatial_relationship,
+scene, temporal_style, appearance_style, overall_consistency
+```
+
+VBench++는 기본 16개만을 뜻하지 않는다. I2V·장기 영상·trustworthiness 확장을 포함한다. I2V의 정체성/배경 입력 충실도와 카메라 제어를 단순 프레임 일관성으로 대체하지 마라.
+
+VBench 2.0의 18개는 다섯 집단으로 묶인다.
+
+| 집단 | 차원 |
+|---|---|
+| Human Fidelity | Human Anatomy, Human Identity, Human Clothes |
+| Controllability | Dynamic Spatial Relationship, Dynamic Attribute, Motion Order Understanding, Human Interaction, Complex Landscape, Complex Plot, Camera Motion |
+| Creativity | Diversity, Composition |
+| Physics | Mechanics, Thermotics, Material, Multi-View Consistency |
+| Commonsense | Motion Rationality, Instance Preservation |
+
+## 자체 확장임을 표시하라
+
+미세 표정·연기 동기, 제품/문자 보존, 참조의 선택적 결합, 한국어 대사/립싱크, 편집의 비대상 영역 보존, 제작 적합성, 공유 매력, 0~4 수동 척도, A/B/C 구성, 집계기의 분모·상태 규칙은 사용자 목적에 맞춘 확장이다. 연구에서 검증된 공식 평가기라고 주장하지 마라.
+
+공식 점수의 가중치·정규화는 버전별 코드에서 읽어라. 차원 단순 평균이나 차트 표시용 min-max 값을 공식 종합 점수로 대체하지 마라. 오래된 논문의 모델 순위를 현재 성능 순위로 인용하지 마라.
