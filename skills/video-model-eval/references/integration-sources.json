@@ -1,0 +1,33 @@
+{
+  "integration_date": "2026-11-15",
+  "base_repository": "https://github.com/openerai/video-model-eval-skill",
+  "source_files": [
+    {
+      "id": "master_html",
+      "filename": "video-benchmark-master.html",
+      "sha256": "214b71207231424fbc0f3838bd8e440e78aaf9ec18bf93d26b9019ba4f001b8f"
+    },
+    {
+      "id": "prompt_set_v2",
+      "filename": "AI-Video-Eval-Prompt-Set-v2.md",
+      "sha256": "abd1611690fe049cc2c3c1c13fce369bbd7a95f7eb11f3460a04fe31e10aa921"
+    },
+    {
+      "id": "historical_report",
+      "filename": "index.html",
+      "sha256": "9562a2fa4330d6b2768853f6b920d5c5685fdd71b8f6f727416e12456d840697"
+    },
+    {
+      "id": "image_eval_principles",
+      "filename": "SKILL.md",
+      "sha256": "63d9dc5d91a00a5a49f8913c85265c9270893700cc9b579af9cdc5e42353804d"
+    }
+  ],
+  "counts": {
+    "master": 200,
+    "v2": 170,
+    "historical_records": 86,
+    "historical_linked_videos": 85
+  },
+  "note": "기존 저장소의 연구 출처는 source-map.md에 유지. 본 통합에서는 외부 연구 주장과 최신 모델 사양을 재검증하지 않음."
+}

@@ -1,6 +1,6 @@
 # 비디오 모델 종합 평가 · video-model-eval
 
-T2V·I2V·Reference to Video의 테스트 설계부터 원본 영상 관찰, 오류 진단, 반복 비교, 제작 활용 판단까지 연결하는 한국어 스킬입니다. 모델 성능 결과나 영상 생성기는 포함하지 않습니다.
+T2V·I2V·R2V·V2V의 테스트 설계부터 원본 영상 관찰, 오류 진단, 반복 비교, 제작 활용 판단까지 연결하는 한국어 스킬입니다. 새로운 모델 성능 측정이나 영상 생성은 수행하지 않으며, 통합 라이브러리에 과거 관찰 사례를 별도 보존합니다.
 
 [스킬 본문](skills/video-model-eval/SKILL.md) · [출처와 대조 기록](skills/video-model-eval/references/source-map.md) · [테스트 예제 8종](skills/video-model-eval/references/test-recipes.md)
 
@@ -67,3 +67,13 @@ python skills/video-model-eval/scripts/test_summarize_eval.py
 ```
 
 합성 기록으로 14개 회귀 검증을 수행했습니다: 가중치·N/A 분모·핵심 게이트·미관찰·프레임 한계·부분 관찰·조건 변경·수치 범위·중복 ID·전체 관찰 범위·타임코드·빈 결과·미확인 설정·미실행 시도 수. 합성 테스트 패턴 영상으로 메타데이터/프레임 추출과 잘못된 시점 거절도 확인했습니다. 이 검증은 스킬과 도구의 동작 검증이며 특정 비디오 모델의 성능 검증이 아닙니다.
+
+## 통합 라이브러리 · 2026-11-15
+
+[사용 안내](skills/video-model-eval/references/library-guide.md) · [통합 실행 규약](skills/video-model-eval/references/integrated-protocol.md) · [적용 사례](skills/video-model-eval/references/applied-lessons.md)
+
+MASTER 200개와 EV2 본문 170개를 원문 ID별로 검색할 수 있습니다. 두 세트의 의미 중복은 아직 합치지 않았으며 370개 고유 테스트라고 주장하지 않습니다. 실제 비교 보고서의 86개 active 레코드와 연결 영상 85편의 과거 관찰을 별도로 포함했습니다. 영상 파일 자체는 포함하지 않습니다.
+
+일반 비교는 관찰 중심, 명시적 벤치마크는 0~4 수치 기록입니다. v2의 1~5 척도·자동 탈락 규칙과 혼합하지 않습니다. 위 기존 도구 검증 기록은 이전 버전 기록이며 이번 검증 결과는 Git 커밋에서 확인합니다.
+
+통합 검색 검증: `node skills/video-model-eval/scripts/test_find_tests.cjs`. 카탈로그 수·고유 ID·입력 모드·프롬프트 추출·85편의 로컬 연결 포인터·검색 필터·잘못된 옵션 처리를 검증합니다.

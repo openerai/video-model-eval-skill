@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('assert/strict'),fs=require('fs'),path=require('path'),cp=require('child_process');
+const base=path.join(__dirname,'..');
+const read=p=>JSON.parse(fs.readFileSync(path.join(base,'references',p),'utf8'));
+const master=read('catalog-master-200.json'),v2=read('catalog-v2-170.json'),applied=read('applied-observations.json');
+assert.equal(master.cases.length,200);assert.equal(v2.cases.length,170);
+assert.equal(new Set(master.cases.map(r=>r.case_id)).size,200);
+assert.equal(new Set(v2.cases.map(r=>r.test_id)).size,170);
+assert.deepEqual(v2.cases.reduce((o,r)=>(o[r.mode]=(o[r.mode]||0)+1,o),{}),{T2V:70,I2V:34,R2V:30,V2V:36});
+assert(v2.cases.every(r=>r.prompt_en&&r.source_body&&r.status==='designed_not_executed'));
+assert.equal(applied.records.length,86);assert.equal(applied.rendered_video_count,85);
+assert.equal(applied.records.filter(r=>r.local_video_relative_to_original_workspace).length,85);
+const run=args=>cp.spawnSync(process.execPath,[path.join(__dirname,'find_tests.cjs'),...args],{encoding:'utf8'});
+let result=run(['--source','master','--mode','I2V','--query','시차','--limit','3']);assert.equal(result.status,0);let data=JSON.parse(result.stdout);assert(data.matched>0);assert(data.records.every(r=>r.mode==='I2V'));assert(data.returned<=3);
+result=run(['--source','v2','--id','V2V-36']);assert.equal(result.status,0);data=JSON.parse(result.stdout);assert.equal(data.matched,1);assert(data.records[0].prompt_en.includes('Replace only'));
+result=run(['--source','applied','--id','K5-03','--limit','6']);assert.equal(result.status,0);assert(JSON.parse(result.stdout).matched>=6);
+assert.notEqual(run(['--source','invalid']).status,0);assert.notEqual(run(['--limit','0']).status,0);
+console.log('PASS: catalog counts, unique IDs, mode counts, extraction, evidence links, filtered search, exact IDs, invalid arguments');

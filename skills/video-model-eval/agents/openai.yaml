@@ -1,4 +1,4 @@
 interface:
   display_name: "비디오 모델 종합 평가"
-  short_description: "T2V·I2V·참조 영상의 테스트 설계와 관찰 기반 비교 평가"
+  short_description: "T2V·I2V·R2V·V2V 프롬프트 설계와 실제 영상의 제작 적합성 평가"
   default_prompt: "$video-model-eval로 모델과 입력 방식에 맞는 테스트를 설계하고 실제 영상의 통과 여부와 제작 활용도를 평가해줘."

@@ -1,0 +1,23 @@
+{
+  "protocol_id": "manual-v2v-review-v1",
+  "note": "편집 평가용 별도 양식. summarize_eval.py 입력 형식이 아니다. 수치 평가를 요청하지 않으면 score는 null로 두고 관찰을 서술한다.",
+  "test_id": null,
+  "test_version": null,
+  "model": null,
+  "platform": null,
+  "source_video": {"file": null, "sha256": null},
+  "output_video": {"file": null, "sha256": null},
+  "prompt_submitted": null,
+  "change_targets": [],
+  "preserve_targets": [],
+  "allowed_spatial_temporal_changes": [],
+  "required_conditions": [],
+  "observation": {"method": "none", "ranges_s": [], "audio_reviewed": false, "limitations": []},
+  "edit_fidelity": {"score": null, "scale": "0-4", "evidence": [], "na_reason": "not_observed"},
+  "source_preservation": {"score": null, "scale": "0-4", "evidence": [], "na_reason": "not_observed"},
+  "errors": [],
+  "production_use": null,
+  "actual_cost": null,
+  "cost_unit": null,
+  "usable_ranges_s": []
+}
