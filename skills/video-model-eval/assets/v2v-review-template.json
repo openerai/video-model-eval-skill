@@ -1,6 +1,6 @@
 {
   "protocol_id": "manual-v2v-review-v1",
-  "note": "편집 평가용 별도 양식. summarize_eval.py 입력 형식이 아니다. 수치 평가를 요청하지 않으면 score는 null로 두고 관찰을 서술한다.",
+  "note": "편집 관찰 메모용 양식. summarize_eval.py 입력 형식이 아니다. 반복 집계가 필요하면 evaluation JSON에서 input_mode를 V2V로 두고 weights에 edit_fidelity·source_preservation 축을 넣어 같은 내용을 기록한다. 수치 평가를 요청하지 않으면 score는 null로 두고 관찰을 서술한다.",
   "test_id": null,
   "test_version": null,
   "model": null,

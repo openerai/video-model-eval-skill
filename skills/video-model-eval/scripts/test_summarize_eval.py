@@ -107,6 +107,130 @@ class SummaryTests(unittest.TestCase):
         s=module.summarize(d)["groups"][0]
         self.assertEqual(s["attempts"],0); self.assertEqual(s["records"],1)
 
+    # --- production adoption, cost, latency (added 2026-11-28) ---
+    def production_fixture(self):
+        d=fixture(); base=d["runs"][0]
+        base.update(production={"decision":"keep","usable_ranges_s":[[0,10]]}, cost={"value":2.0,"unit":"USD"}, generation_seconds=60)
+        trim=copy.deepcopy(base); trim.update(run_id="r2", production={"decision":"trim","usable_ranges_s":[[1,4],[3,6]]}, generation_seconds=120)
+        rej=copy.deepcopy(base); rej.update(run_id="r3", production={"decision":"reject","usable_ranges_s":[]}, generation_seconds=90)
+        rej["checks"]["g1"]="fail"
+        err={"run_id":"r4","test_id":"T1","model":"SYNTHETIC-v1","platform":"fixture","date":"2026-11-12",
+             "status":"execution_error","cost":{"value":2.0,"unit":"USD"},"generation_seconds":30}
+        d["runs"]+= [trim, rej, err]
+        return d
+
+    def test_keeper_rate_usable_seconds_and_cost(self):
+        p=module.summarize(self.production_fixture())["groups"][0]["production"]
+        self.assertEqual(p["submitted_attempts"],4)
+        self.assertEqual(p["keeper_count"],2); self.assertAlmostEqual(p["keeper_rate"],.5)
+        self.assertAlmostEqual(p["usable_seconds"],15.0)  # 10 + merged [1,6]
+        self.assertEqual(p["cost_total"],8.0); self.assertEqual(p["cost_unit"],"USD")
+        self.assertAlmostEqual(p["cost_per_usable_second"],8/15)
+        self.assertEqual(p["generation_seconds"]["n"],4)
+        self.assertEqual(p["generation_seconds"]["p50"],75); self.assertEqual(p["generation_seconds"]["p90_nearest_rank"],120)
+
+    def test_keeper_rate_null_until_all_decided(self):
+        d=self.production_fixture(); del d["runs"][1]["production"]
+        s=module.summarize(d)["groups"][0]
+        self.assertIsNone(s["production"]["keeper_rate"]); self.assertIsNone(s["production"]["cost_per_usable_second"])
+        self.assertTrue(any(w.startswith("adoption decisions incomplete") for w in s["warnings"]))
+
+    def test_mixed_or_missing_cost_not_summed(self):
+        d=self.production_fixture(); d["runs"][1]["cost"]={"value":300,"unit":"credits"}
+        s=module.summarize(d)["groups"][0]
+        self.assertIsNone(s["production"]["cost_total"]); self.assertEqual(s["production"]["cost_note"],"mixed_units")
+        d=self.production_fixture(); d["runs"][3]["cost"]={"value":None,"unit":None}
+        self.assertEqual(module.summarize(d)["groups"][0]["production"]["cost_note"],"incomplete")
+
+    def test_zero_usable_seconds_is_not_free(self):
+        d=fixture(); d["runs"][0].update(production={"decision":"reject","usable_ranges_s":[]}, cost={"value":1.0,"unit":"USD"})
+        p=module.summarize(d)["groups"][0]["production"]
+        self.assertEqual(p["keeper_rate"],0); self.assertIsNone(p["cost_per_usable_second"]); self.assertEqual(p["cost_note"],"no_usable_seconds")
+
+    def test_kept_despite_core_fail_is_reported(self):
+        d=fixture(); d["runs"][0]["checks"]["g1"]="fail"; d["runs"][0]["production"]={"decision":"trim","usable_ranges_s":[[0,2]]}
+        s=module.summarize(d)["groups"][0]
+        self.assertEqual(s["production"]["kept_despite_core_fail"],1); self.assertEqual(s["core_fail"],1)
+
+    def test_invalid_decisions_rejected(self):
+        cases=[{"decision":"keep","usable_ranges_s":[]}, {"decision":"reject","usable_ranges_s":[[0,1]]},
+               {"decision":"maybe","usable_ranges_s":[]}, {"decision":"trim","usable_ranges_s":[[0,12]]}]
+        for prod in cases:
+            d=fixture(); d["runs"][0]["production"]=prod
+            with self.assertRaises(ValueError): module.validate(d)
+        d=fixture(); r=d["runs"][0]; r["review_status"]="not_observed"; r["checks"]={}; r["axes"]={}
+        r["production"]={"decision":"keep","usable_ranges_s":[[0,10]]}
+        with self.assertRaises(ValueError): module.validate(d)
+        d=fixture(); d["runs"][0]["cost"]={"value":1,"unit":None}
+        with self.assertRaises(ValueError): module.validate(d)
+
+    def test_edit_axes_only_for_edit_modes(self):
+        d=fixture(); t=d["tests"][0]; t["weights"]={"edit_fidelity":2,"source_preservation":2}; t["primary_axis"]="edit_fidelity"
+        with self.assertRaises(ValueError): module.validate(d)
+        for c in (t["condition"], d["runs"][0]["actual_condition"]):
+            c["input_mode"]="V2V"; c["inputs"]=[{"file":"source.mp4","role":"source_video","slot":"video","sha256":None}]
+        d["runs"][0]["axes"]={"edit_fidelity":{"score":3,"evidence":"Synthetic edit"},"source_preservation":{"score":1,"evidence":"Synthetic drift"}}
+        s=module.summarize(d)["groups"][0]
+        self.assertEqual(s["axes"]["source_preservation"]["median"],1)
+
+    def test_new_error_codes_accepted(self):
+        d=fixture()
+        d["runs"][0]["errors"]=[{"start_s":9.5,"end_s":10,"code":code,"observation":"Synthetic"} for code in ("TIMING","ART","NEG","CUT","MORPH")]
+        module.validate(d)
+        d["runs"][0]["errors"][0]["code"]="UNKNOWN"
+        with self.assertRaises(ValueError): module.validate(d)
+
+    # --- v2.1: production axes, delivery gate, labor minutes ---
+    def test_text_sync_continuity_axes_accepted(self):
+        d=fixture(); t=d["tests"][0]; t["weights"]={"sync":2,"text":1,"continuity":1}; t["primary_axis"]="sync"
+        d["runs"][0]["axes"]={"sync":{"score":2,"evidence":"Synthetic 3-frame offset"},"text":{"score":4,"evidence":"Synthetic label"},
+                             "continuity":{"score":None,"na_reason":"unsupported"}}
+        s=module.summarize(d)["groups"][0]
+        self.assertEqual(s["axes"]["sync"]["median"],2); self.assertEqual(s["axes"]["continuity"]["na_reasons"],{"unsupported":1})
+        t["weights"]={"delivery":1,"sync":1}
+        with self.assertRaises(ValueError): module.validate(d)
+
+    def test_delivery_gate_counts_and_warning(self):
+        d=self.production_fixture()
+        d["runs"][0]["delivery_checks"]={"D1":"fail","D2":"pass","D7":"not_checked"}
+        d["runs"][2]["delivery_checks"]={"D1":"pass"}
+        s=module.summarize(d)["groups"][0]
+        self.assertEqual(s["production"]["delivery"],{"checked_runs":2,"failed_runs":1,"fail_counts":{"D1":1},"kept_despite_delivery_fail":1})
+        self.assertTrue(any(w.startswith("kept despite delivery fail") for w in s["warnings"]))
+        for bad in ({"D8":"pass"},{"D1":"ok"}):
+            d=fixture(); d["runs"][0]["delivery_checks"]=bad
+            with self.assertRaises(ValueError): module.validate(d)
+        d=fixture(); r=d["runs"][0]; r.update(status="refused", axes={}, checks={}, delivery_checks={"D1":"fail"})
+        with self.assertRaises(ValueError): module.validate(d)
+
+    def test_labor_minutes_per_usable_second(self):
+        d=self.production_fixture()
+        d["runs"][0]["production"].update(review_minutes=4, fix_minutes=15)
+        d["runs"][1]["production"].update(review_minutes=4, fix_minutes=None)
+        d["runs"][2]["production"].update(review_minutes=3)
+        lab=module.summarize(d)["groups"][0]["production"]["labor_minutes"]
+        self.assertEqual(lab["runs_recorded"],3); self.assertEqual(lab["total"],26); self.assertAlmostEqual(lab["per_usable_second"],26/15)
+        d["runs"][0]["production"]["review_minutes"]=-1
+        with self.assertRaises(ValueError): module.validate(d)
+
+    def test_shipped_templates_validate_together(self):
+        import json
+        assets=Path(__file__).resolve().parent.parent/"assets"
+        d=json.loads((assets/"evaluation-template.json").read_text(encoding="utf-8"))
+        run=json.loads((assets/"run-record-template.json").read_text(encoding="utf-8"))
+        d["runs"].append(run); module.validate(d)
+        self.assertEqual(module.summarize(d)["groups"][0]["attempts"],0)
+
+    def test_comparisons_and_markdown(self):
+        d=self.production_fixture(); other=copy.deepcopy(d["runs"][0]); other.update(run_id="b1", model="SYNTHETIC-v2")
+        d["runs"].append(other)
+        s=module.summarize(d)
+        self.assertEqual(len(s["comparisons"]),1)
+        self.assertEqual([m["model"] for m in s["comparisons"][0]["models"]],["SYNTHETIC-v1","SYNTHETIC-v2"])
+        self.assertFalse(s["comparisons"][0]["equal_generated_counts"])
+        md=module.markdown(s)
+        self.assertIn("채택률",md); self.assertIn("우열을 뜻하지 않는다",md); self.assertNotIn("nan",md.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

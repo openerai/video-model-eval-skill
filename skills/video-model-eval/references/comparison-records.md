@@ -43,7 +43,7 @@ test에는 다음이 필요하다:
 | auto_enhance | off/on/forced/unknown |
 | postprocess | 원본은 none, 그 외 구체적으로 기록 |
 | prompt_en | 실제 전달한 영문 프롬프트 |
-| inputs | file·role·slot·sha256 목록, T2V는 [] |
+| inputs | file·role·slot·sha256 목록, T2V는 []. I2V·R2V·FLF2V·V2V·extend는 비울 수 없다(V2V는 원본 영상을 role=source_video로) |
 
 run에는 run_id(고유), test_id, model(버전 포함), platform, date, status가 필요하다. 그 외 시드·모델별 generation_settings·시간·비용·로그·입출력 해시·공식 문서 URL을 추가 보존하라. **공식 점수는 이 파일의 axes에 넣지 말고 별도 원본 파일로 링크하라.**
 
@@ -55,6 +55,21 @@ run에는 run_id(고유), test_id, model(버전 포함), platform, date, status�
 - axes에는 모든 사전 축을 넣어라. 수치면 score(정수0~4)·evidence, N/A면 score=null·na_reason(unsupported/unverified/not_observed/not_run/input_invalid)를 기록하라.
 - errors[]는 start_s·end_s·code·observation과 선택적 hypothesis를 기록하라. 시간을 확인할 수 없으면 두 시점을 null로 두고 timecode_note에 이유를 적어라.
 - not_observed 및 비생성 상태에는 수치/통과 판정을 넣지 마라. frames 관찰에는 visual 외의 수치 점수를 넣지 마라. 부분 관찰의 점수는 관찰 범위에서만 해석하라.
+- 오류 코드는 ID·BIND·MOTION·CONTACT·PHYS·SPACE·CAMERA·ORDER·REF·AUDIO와 MORPH·TEXT·CROWD·EDIT·JOIN·CUT·TIMING·ART·NEG다. 정의는 [관찰과 채점](observation-scoring.md)에 있다.
+- weights에는 기본 10축과 선택 축 `text`·`sync`·`continuity`를 쓸 수 있다(정의는 [능력 맵](capability-map.md)). V2V·extend·motion_transfer 조건에서는 `edit_fidelity`(편집 이행)와 `source_preservation`(비대상 보존)도 쓸 수 있다. 두 편집 축은 서로 상쇄하지 않으며 다른 모드에서는 거부된다. `delivery`는 축이 아니므로 weights에 넣으면 거부된다.
+
+### 채택·비용·시간(선택)
+
+| 필드 | 값 |
+|---|---|
+| production.decision | keep / trim / fix / reject / null. 생성되고 reviewed인 시도에만 |
+| production.usable_ranges_s | 쓸 수 있는 구간 [[시작초,종료초],…]. keep·trim은 필수, reject는 빈 목록 |
+| production.review_minutes / fix_minutes | 판정에 든 분, 보정·후반에 든(또는 예상) 분. 음수 불가, 모르면 null |
+| delivery_checks | {"D1": "pass"·"fail"·"not_checked", … "D7"}. 생성된 시도에만. 미학 점수와 섞지 않는 납품 게이트 |
+| cost | {"value": 숫자 또는 null, "unit": "USD"·"credits" 등}. 값이 있으면 단위 필수 |
+| generation_seconds / queue_seconds | 생성·대기 시간(초) 또는 null |
+
+비용은 실제 청구된 값만 적는다. 추정 단가는 넣지 않는다. 실행 오류·거절도 과금되었다면 그 시도에 비용을 적는다.
 
 ## 집계 동작
 
@@ -67,7 +82,15 @@ python scripts/summarize_eval.py evaluation.json --output summary.json
 
 집단은 test_id·model·platform·actual_condition의 SHA-256으로 분리된다. 실제 조건이 계획과 다르면 경고하고 별도 집단으로 보존한다. 프롬프트/입력/설정의 한 글자 차이도 집단을 나누므로, 의미가 같아도 최적화 트랙은 수동 해석이 필요하다.
 
-총점은 수치 적용 축별로 나눠 집계하며 서로 다른 축의 점수를 평균내지 않는다. 축별 n·중앙값·최솟값·최댓값, 생성 수·운영 상태별 수, 핵심 pass/fail/미관찰 수를 출력한다. **핵심 성공률 분모는 pass+fail**이다. 미관찰은 숨기지 않고 별도로 표시한다. 핵심 조건 하나라도 fail이면 핵심 실패이며 수치 총점과 독립적이다.
+총점은 적용 축 조합별로 따로 집계하며, 적용 축이 다른 총점끼리 평균내지 않는다. 축별 n·중앙값·최솟값·최댓값, 생성 수·운영 상태별 수, 핵심 pass/fail/미관찰 수를 출력한다. **핵심 성공률 분모는 pass+fail**이다. 미관찰은 숨기지 않고 별도로 표시한다. 핵심 조건 하나라도 fail이면 핵심 실패이며 수치 총점과 독립적이다.
+
+각 집단의 `production`에는 납품 게이트(`delivery`: 확인한 시도 수, 실패한 시도 수, 항목별 실패 수, 게이트 실패인데 채택한 수)와 판정·후반 분(`labor_minutes`: 기록한 시도 수, 합계, 채택 초당 분)도 들어간다. 제출 시도 수(generated+오류+타임아웃+거절), 결정별 수, 채택률=(keep+trim)/제출 시도, 채택 초(겹친 구간은 합쳐 계산), fix 수, 핵심 실패인데 채택한 수, 총비용·단위, 실질 초당 비용=총비용/채택 초, 생성 시간 n·p50·p90(최근접 순위)이 들어간다. 생성 영상 중 결정이 하나라도 비어 있으면 채택률과 초당 비용은 null이다. 비용 기록이 빠졌거나 단위가 섞이면 합산하지 않고 이유를 `cost_note`에 남긴다. 채택 초가 0이면 비용 0이 아니라 null(`no_usable_seconds`)이다.
+
+같은 테스트·같은 실제 조건을 여러 모델이 공유하면 `comparisons`에 이름순으로 나란히 놓는다. 순위가 아니며 생성 수가 다르면 `equal_generated_counts=false`로 표시된다. `--format md`는 같은 내용을 한국어 표로 쓴다.
+
+```bash
+python scripts/summarize_eval.py evaluation.json --format md --output summary.md
+```
 
 해상도/FPS/오디오/보강 또는 입력 해시 미확인이 있으면 엄밀한 비교가 성립하지 않는다는 경고를 낸다. 검증기는 문서의 실제 지원 여부, 관찰 진실성, 역할 의미, 이미지의 동일성을 대신 확인하지 않는다. 출력 JSON에는 순위나 모델 종합 우승을 만들지 않는다.
 
