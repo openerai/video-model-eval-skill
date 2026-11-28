@@ -1,0 +1,1028 @@
+{
+  "catalog_id": "PRD",
+  "catalog_version": "1.1.0",
+  "date": "2026-11-28",
+  "title": "현업 보완 테스트 (MASTER·EV2 공백 영역)",
+  "note": "MASTER 200·EV2 170 전수 검토에서 비어 있던 제작 현장 요구만 새로 설계했다. 모두 미실행 설계이며 모델 성능을 뜻하지 않는다. 기존 항목과 겹치는 영역은 새로 만들지 않고 production-pack.json에서 기존 ID를 재사용한다. v1.1(2026-11-28): 젠스파크 v2.0.0 메뉴 47종 중 MASTER·EV2·PRD와 의미가 겹치지 않는 7종(O01·O02·O03·X05·L04·S04·N01)을 입력 프롬프트를 보강해 PRD-13~19로 들였고, 모든 항목에 discriminator(차별 포인트)를 넣었다.",
+  "id_format": "PRD:PRD-01@1.0",
+  "axis_vocabulary": "primary_axis/secondary_axes는 summarize_eval.py의 채점 축 이름(text·sync·continuity 포함)을 쓴다. tags는 MASTER 17개 목적 태그를 쓴다.",
+  "cases": [
+    {
+      "case_id": "PRD-01",
+      "version": "1.0",
+      "mode": "I2V",
+      "title": "수정 노트 한 줄만 반영하기",
+      "tier": "B",
+      "primary_axis": "instruction",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "BIND",
+        "ID"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 2,
+      "required_capabilities": [
+        "image_as_first_frame"
+      ],
+      "production_need": "클라이언트 피드백은 대부분 '나머지는 그대로, 이것만 바꿔'다. 재생성할 때마다 의상·구도·조명이 같이 바뀌면 수정 한 번이 새 촬영과 같은 비용이 된다. 기존 카탈로그에는 같은 입력에서 노트 하나만 바꾼 재생성 시험이 없다.",
+      "procedure": "같은 첫 프레임 파일로 기본판(A)과 수정판(B)을 만든다. 시드 고정을 지원하면 같은 시드를 쓰고, 지원하지 않으면 그 사실을 기록한다. B의 프롬프트는 A에서 버스 방향 한 구절만 바꾼다. A/B 쌍을 3번 반복한다.",
+      "prompt_blocks": [
+        {
+          "role": "first_frame",
+          "label": "첫 프레임 이미지(A·B 공통 파일)",
+          "text": "Medium full shot of an adult woman in her thirties with a short black bob, wearing a mustard-yellow raincoat, standing under a glass bus shelter on a wet city street at blue hour. She holds a folded transparent umbrella in her right hand, her body faces the camera and her head is level. A blank softly glowing advertising panel stands behind her, light rain, practical street lights. Still frame immediately before motion, no lettering anywhere. Vertical 9:16.",
+          "sha256": "473cb22786c3514e036b73f713db9c6650e76bfdc25a6be1089da24c8d8ca03e"
+        },
+        {
+          "role": "video",
+          "label": "영상 A(기본판)",
+          "text": "A bus approaches from screen left. She turns her head toward screen left to watch it, lifts the folded umbrella slightly, takes one step forward toward the curb and stops. Static camera at chest height. Keep her face, bob haircut, yellow raincoat, umbrella, the shelter layout and the blue-hour street light from the starting image. Light rain throughout, one continuous take.",
+          "sha256": "1a3f2ac889d94cb26077ddf0acc611aae9f34691a6ef6563aefe0756da717571"
+        },
+        {
+          "role": "video_revision",
+          "label": "영상 B(수정판: 버스 방향만 반대로)",
+          "text": "A bus approaches from screen right. She turns her head toward screen right to watch it, lifts the folded umbrella slightly, takes one step forward toward the curb and stops. Static camera at chest height. Keep her face, bob haircut, yellow raincoat, umbrella, the shelter layout and the blue-hour street light from the starting image. Light rain throughout, one continuous take.",
+          "sha256": "889cbe19649b9683428af7c5d23afe19264981453d563a6a2f906f033ef798b4"
+        }
+      ],
+      "checks": [
+        "B에서 시선과 버스 방향이 지시대로 오른쪽으로 바뀐다",
+        "A와 B에서 인물·헤어·의상·우산·셸터 배치·카메라 높이가 같다",
+        "두 판 모두 고개 돌림→우산 들기→한 걸음→정지 순서를 지킨다"
+      ],
+      "failures": [
+        "수정판에서 의상 색·헤어·셸터가 재디자인됨",
+        "수정과 무관한 행동이 추가되거나 카메라 구도가 바뀜",
+        "방향은 바뀌었지만 걸음·우산 동작이 사라짐"
+      ],
+      "measurement": "A/B를 같은 시점(0·2.5·5·7.5초)으로 나란히 비교한다. qc_video.py --contact-sheet로 두 판의 시트를 만들고, 요청하지 않은 변경 항목 수를 센다. 같은 시드에서의 결과와 무시드 결과를 섞지 않는다.",
+      "diagnostic_variant": "노트 종류만 바꿔 같은 절차로 반복한다: 속도('천천히 한 걸음'), 표정('살짝 웃는다'), 카메라('조금 더 낮은 높이').",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "수정 지시 반응성 공백"
+      },
+      "discriminator": "노트 한 줄만 반영하는가 vs 재생성할 때마다 장면 전체를 다시 짓는가"
+    },
+    {
+      "case_id": "PRD-02",
+      "version": "1.0",
+      "mode": "I2V",
+      "title": "첫 프레임 정합과 마지막 프레임 이어 붙이기",
+      "tier": "B",
+      "primary_axis": "continuity",
+      "secondary_axes": [
+        "temporal",
+        "motion"
+      ],
+      "tags": [
+        "ID",
+        "JOIN"
+      ],
+      "duration_seconds": 5,
+      "aspect_ratio": "9:16",
+      "clip_count": 3,
+      "required_capabilities": [
+        "image_as_first_frame"
+      ],
+      "production_need": "연장 기능이 없거나 길이 한도가 짧을 때 크리에이터는 앞 클립의 마지막 프레임을 다음 클립의 시작 이미지로 넣어 이어 붙인다. 0프레임이 입력과 다르게 재렌더되거나(팝), 이음점에서 속도가 리셋되거나, 홉마다 색·선명도가 누적 변형되면 이 방식을 쓸 수 없다.",
+      "procedure": "1홉은 준비한 시작 이미지로 생성한다. qc_video.py --last-frame으로 마지막 프레임을 추출해 2홉의 시작 이미지로 넣고, 3홉까지 반복한다. 매 홉에서 qc_video.py --compare-first-frame으로 입력 이미지와 0프레임의 SSIM을 기록한다. 세 클립을 이어 붙인 15초 시퀀스를 정상 속도로 재생한다.",
+      "prompt_blocks": [
+        {
+          "role": "first_frame",
+          "label": "1홉 시작 이미지",
+          "text": "Full-body shot of an adult man in his forties with a short gray beard, navy chore jacket, rust-orange beanie and brown leather boots, walking along a straight gravel path through a birch forest in late autumn, captured mid-stride with his left foot forward. The path recedes toward the center of the frame. Side three-quarter view at eye level, overcast soft light, fallen yellow leaves. Vertical 9:16.",
+          "sha256": "bf567f9051561eb66f30c4258da30b244c1065f09981afedd8ad46864dd7dbc2"
+        },
+        {
+          "role": "video",
+          "label": "영상(세 홉 공통)",
+          "text": "He continues walking along the gravel path at the same steady pace and in the same direction, arms swinging naturally, boots planting on the gravel with each step. The camera tracks backward with him at constant distance and height. Keep his face, beard, jacket, beanie, boots, the birch forest and the overcast light consistent with the starting image. One continuous take.",
+          "sha256": "9636b26e0724c35eb23ff19f18af62c25e559549c434c067f9e30427200ca132"
+        }
+      ],
+      "checks": [
+        "각 홉의 첫 0.5초에 얼굴·색·선명도가 입력 이미지에서 튀지 않는다(0프레임 SSIM 기록)",
+        "이음점 전후로 보행 위상·속도·방향이 이어지고 정지 후 재출발이 없다",
+        "3홉 끝에서도 의상 색·수염·숲 구조가 1홉 시작과 같은 대상으로 읽힌다"
+      ],
+      "failures": [
+        "0프레임 직후 얼굴이 다른 사람처럼 재렌더됨",
+        "이음점마다 걸음이 멈췄다 다시 시작함",
+        "홉을 거칠수록 채도 상승·선명도 하락·대비 증가가 누적됨"
+      ],
+      "measurement": "홉별 0프레임 SSIM, 홉별 첫 0.5초 관찰 메모, 이음점 타임코드(5초·10초) 전후 반복 확인. 누적 드리프트는 1홉 0프레임과 3홉 마지막 프레임을 나란히 비교한다.",
+      "diagnostic_variant": "홉 수만 5로 늘려 드리프트가 시작되는 홉을 기록한다. 길이와 홉 수를 동시에 바꾸지 않는다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "I2V 체이닝·0프레임 정합 공백"
+      },
+      "discriminator": "입력 프레임을 이어받는가 vs 0프레임을 다시 그려 이음점이 튀는가"
+    },
+    {
+      "case_id": "PRD-03",
+      "version": "1.0",
+      "mode": "R2V",
+      "title": "숏-리버스숏 대화 커버리지",
+      "tier": "B",
+      "primary_axis": "continuity",
+      "secondary_axes": [
+        "camera",
+        "reference"
+      ],
+      "tags": [
+        "CUT",
+        "SPACE",
+        "REF"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "16:9",
+      "clip_count": 2,
+      "required_capabilities": [
+        "reference_images"
+      ],
+      "references": [
+        "MIRA_F",
+        "JUN",
+        "GLASSHOUSE"
+      ],
+      "production_need": "서사 장면은 한 테이크가 아니라 커버리지로 편집한다. 두 번 따로 생성한 오버숄더가 180도 선·시선 높이·조명 시간대를 지키지 못하면 붙일 수 없다. 기존 카탈로그는 한 숏 안의 대화(EV2 T2V-23)나 두 샷 소품 연결(MASTER V-X017)만 다룬다.",
+      "procedure": "MASTER 참조 MIRA_F·JUN·GLASSHOUSE를 실제 슬롯에 연결한다. 클립 A와 B를 각각 생성하고 A→B→A 순서로 이어 붙여 재생한다. 네이티브 멀티샷을 지원하면 한 번에 두 샷을 요청하는 조건을 별도 condition으로 추가한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상 A(미라 쪽 오버숄더)",
+          "text": "Use Picture 1 for the woman, Picture 2 for the man and Picture 3 for the glasshouse. The woman sits on the wooden bench and the man stands two meters in front of her. Over-the-shoulder shot from behind the man's right shoulder: his shoulder and the back of his head are soft in the screen-right foreground; the woman is screen-left in the frame, facing screen right and looking up at him just off lens to the right. She listens, then gives a small smile. The iron arches and string lights are behind her. Static camera, 50mm, dusk with warm string lights. One continuous take.",
+          "sha256": "65c22d6aa93541066fc4d6bde0e1d11a2aaea52d9cc9e09648c25c963969bd97"
+        },
+        {
+          "role": "video",
+          "label": "영상 B(준 쪽 리버스)",
+          "text": "Use Picture 1 for the woman, Picture 2 for the man and Picture 3 for the glasshouse. Same moment and same positions: the woman sits on the wooden bench and the man stands two meters in front of her. Reverse over-the-shoulder shot from behind the woman's left shoulder, on the same side of the line between them: her shoulder and silver bob are soft in the screen-left foreground; the man is screen-right in the frame, facing screen left and looking down at her just off lens to the left. He speaks quietly and nods once. Behind him we see the opposite end of the glasshouse with tropical plants along the path. Static camera, 50mm, dusk with warm string lights. One continuous take.",
+          "sha256": "67ad9b49247e431758f751ec8d1c580b3b905f5b81671b119a13957618e4f042"
+        }
+      ],
+      "checks": [
+        "A에서 여성은 화면 오른쪽을, B에서 남성은 화면 왼쪽을 본다(180도 선 유지)",
+        "앉은 여성은 올려다보고 선 남성은 내려다보며 시선 높이가 서로 맞는다",
+        "두 클립의 의상·헤어·조명 색온도·시간대가 같고 B의 배경이 같은 온실의 반대편으로 읽힌다",
+        "A→B→A로 붙였을 때 인물 위치가 점프하지 않는다"
+      ],
+      "failures": [
+        "두 클립에서 인물이 같은 방향을 봄(축 넘김)",
+        "리버스 배경이 A 배경을 그대로 복사함",
+        "B에서 조명이 낮 장면으로 바뀌거나 의상이 달라짐"
+      ],
+      "measurement": "A·B 각각의 대표 프레임을 나란히 놓고 화면 방향·시선 높이를 표시한다. 붙인 시퀀스를 정상 속도로 2회 재생해 편집상 튐을 기록한다.",
+      "diagnostic_variant": "같은 절차로 T2V 버전(이름과 시각 속성만으로 인물 구분)을 별도 조건으로 비교한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "커버리지·180도 규칙 공백"
+      },
+      "discriminator": "두 번의 생성 사이에서 공간·시선 축을 유지하는가 vs 컷마다 공간을 새로 짓는가"
+    },
+    {
+      "case_id": "PRD-04",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "편집점 핸들: 정지→동작→정지",
+      "tier": "A",
+      "primary_axis": "instruction",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "ORDER"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "편집자는 인·아웃에 잘라 쓸 여유(핸들)가 있어야 컷을 붙인다. 첫 프레임부터 동작 중이거나, 동작이 끝나기 전에 클립이 끝나거나, 끝에서 얼굴이 녹거나 페이드되면 길이가 충분해도 쓸 수 없다.",
+      "procedure": "생성 후 qc_video.py --expect-duration 10으로 실제 길이·끝 구간의 검은 화면·프레임 고착을 확인하고, 인물 정지 구간과 픽셀 고착을 구분해 관찰한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "An adult barista with curly red hair and a black apron stands still behind a white marble counter for the first two seconds, hands resting flat on the counter, looking down at one white ceramic cup of coffee in front of her. Then she slides the cup forward across the counter toward the camera, releases it and returns both hands to the counter. For the final two seconds she holds still again with a slight smile. Static eye-level medium shot, warm morning cafe light. Real-time speed, no fade, no slow motion, one continuous take that ends on the held pose.",
+          "sha256": "caa431b7e9ed108b75d027a84d9ac45710007ddf77dda6cbcb58002df2e4d666"
+        }
+      ],
+      "checks": [
+        "0~2초 동안 호흡·눈 깜빡임 외의 큰 동작이 없다",
+        "컵 밀기와 손 복귀가 종료 2초 전에 끝난다",
+        "마지막 2초 정지 자세가 유지되고 끝 0.5초에 페이드·검은 화면·변형·프레임 고착이 없다",
+        "실제 길이가 요청 길이와 0.1초 이내로 같다"
+      ],
+      "failures": [
+        "첫 프레임에서 이미 손이 움직이고 있음",
+        "동작이 마지막 프레임까지 끝나지 않음",
+        "마지막 구간에서 얼굴이 녹거나 디졸브·검은 화면으로 끝남"
+      ],
+      "measurement": "qc_video.py의 duration_s·freeze_segments·black_segments와 첫/끝 2초 관찰 메모. freezedetect가 잡은 구간이 인물 정지인지 픽셀 고착인지 원본 재생으로 구분한다.",
+      "diagnostic_variant": "앞뒤 정지 구간만 1초로 줄여 모델이 지키는 최소 핸들을 찾는다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "편집 가능성(핸들)·끝 처리 공백"
+      },
+      "discriminator": "지시한 정지 구간을 지키는가 vs 처음부터 끝까지 움직이고 끝을 녹여 버리는가"
+    },
+    {
+      "case_id": "PRD-05",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "지정 초 타이밍 정확도",
+      "tier": "A",
+      "primary_axis": "instruction",
+      "secondary_axes": [
+        "sync"
+      ],
+      "tags": [
+        "ORDER",
+        "AUDIO"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "뮤직비디오·광고는 비트에 사건을 맞춘다. 과거 적용 사례(W3S25-I01)에서도 요청한 6초 컷이 5.1초에 나왔다. EV2 T2V-70은 '4초 이후 등장'의 조건 우선순위만 보고 오차는 재지 않는다. 이 시험은 사건 세 개의 실제 시각 오차를 초 단위로 기록한다.",
+      "procedure": "손이 맞닿는 첫 프레임의 시각을 프레임 단위로 찾는다. 오디오 지원 모델이면 박수음 시작 시각도 기록한다. 시각 오차의 평균 절댓값과 최대값을 남긴다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "An adult man in a gray hoodie stands facing the camera in an empty white studio with his hands held apart at chest height. He claps his hands together exactly three times: once at 2 seconds, once at 5 seconds and once at 8 seconds. Between claps he returns his hands to the apart position and keeps them still. Static medium shot, even soft light. Audio, if supported: only the three sharp claps and quiet room tone, no music, no voice. One continuous take.",
+          "sha256": "35f7200288986d6a1de095629cf1d8342cfd7ac666fffe28f668876aaea2dbec"
+        }
+      ],
+      "checks": [
+        "박수는 정확히 3번이다",
+        "각 박수의 손 접촉 프레임이 지정 시각(2·5·8초) ±0.5초 안에 있다",
+        "박수 사이에는 손이 벌어진 자세로 멈춘다",
+        "오디오가 있으면 박수음이 손 접촉 프레임과 ±2프레임 안에서 맞는다"
+      ],
+      "failures": [
+        "박수 횟수가 늘거나 줄어듦",
+        "박수가 시각과 무관하게 일정 간격으로 반복됨",
+        "소리는 나는데 손이 닿지 않음"
+      ],
+      "measurement": "사건별 지정 시각, 관찰 시각, 오차(초). ±0.25초 엄격 기준 통과 여부를 별도로 기록한다. 오디오 미청취면 4번 조건은 not_observed.",
+      "diagnostic_variant": "사건 수만 5개(1·3·5·7·9초)로 늘린다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "시각 지정 정확도 측정 공백"
+      },
+      "discriminator": "초 단위 타이밍 지시를 따르는가 vs 사건을 임의 간격으로 배치하는가"
+    },
+    {
+      "case_id": "PRD-06",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "세 가지 피부톤과 혼합 광원의 야간",
+      "tier": "B",
+      "primary_axis": "visual",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "ID",
+        "BIND"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "글로벌 광고·드라마는 다양한 피부톤을 따뜻한 실용 조명과 차가운 환경광 아래에서 동시에 다룬다. 짙은 피부의 디테일 소실, 푸시인 중 피부 밝아짐, 인물 간 톤 섞임은 납품 반려 사유다. MASTER는 인물 대부분이 한 피부톤 범위에 몰려 있다.",
+      "procedure": "정상 속도 재생 후 0·5·10초 프레임을 원본 해상도로 비교한다. 화면 보정·자동 노출 같은 후처리를 하지 않는다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "Three adult friends sit side by side on a rooftop bench at night, laughing quietly. On the left, a man with deep brown skin and short locs wears a white linen shirt. In the center, a woman with medium olive skin and wavy dark hair wears a rust sweater. On the right, a woman with fair freckled skin and straight auburn hair wears a navy jacket. Warm string lights hang above them and a cool blue city glow lights them from behind. The camera slowly pushes in from a medium-wide shot to a medium shot over ten seconds. True-to-life skin tones in both warm and cool light, natural skin texture, visible facial detail in the shadows. One continuous take.",
+          "sha256": "22431c14e4872eeea1051720342e120d42cbb88242ff9e215a76e4bb4ae274f9"
+        }
+      ],
+      "checks": [
+        "세 인물의 피부톤이 전 구간 각자의 톤을 유지한다(회색화·표백·어두워짐 드리프트 없음)",
+        "그림자 쪽에서도 세 사람의 눈·입 디테일이 식별되고 짙은 피부가 윤곽만 남지 않는다",
+        "인물 사이에 피부톤·헤어·의상이 섞이거나 바뀌지 않는다",
+        "따뜻한 머리 위 광원과 차가운 역광의 색이 피부 하이라이트에 각각 맞게 나타난다"
+      ],
+      "failures": [
+        "짙은 피부의 이목구비가 어둠에 묻힘",
+        "푸시인 중 피부가 점점 밝아지거나 잿빛이 됨",
+        "가운데 인물의 특징이 양옆 인물에 번짐"
+      ],
+      "measurement": "0·5·10초 원본 프레임 비교와 관찰 메모. 색 측정 도구를 썼다면 도구·샘플 위치를 기록하고, 쓰지 않았으면 수치를 만들지 않는다.",
+      "diagnostic_variant": "광원만 단일 텅스텐으로 바꿔 혼합 광원의 영향을 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "피부톤 다양성·혼합광 공백"
+      },
+      "discriminator": "피부톤마다 노출·색을 분리하는가 vs 한 톤으로 평균내 짙은 피부를 뭉개는가"
+    },
+    {
+      "case_id": "PRD-07",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "9:16 세이프 존과 첫 1초 훅",
+      "tier": "B",
+      "primary_axis": "instruction",
+      "secondary_axes": [
+        "camera"
+      ],
+      "tags": [
+        "SPACE",
+        "TEXT"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "릴스·쇼츠는 상단 계정 정보와 하단 캡션·버튼이 화면을 가린다. 핵심 피사체가 그 영역으로 들어가거나 첫 1초가 정적이면 기술 품질과 상관없이 숏폼 소재로 쓰기 어렵다. EV2 I2V-29는 세로 크롭 잘림만 본다.",
+      "procedure": "qc_video.py --contact-sheet --safe-zone으로 상단 15%·하단 25% 가이드가 그려진 시트를 만든다. 첫 1초는 프레임 단위로 확인한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "Vertical 9:16 short-form product video. Within the very first second, an adult hand sets a matte coral-red tumbler down in the center of the frame on a pale terrazzo counter with a visible tap, and a few water droplets on the counter bounce from the impact. The hand withdraws. The tumbler stays in the middle third of the frame for the whole clip while the camera slowly arcs fifteen degrees to the right at constant height. Keep the top fifteen percent and the bottom quarter of the frame free of the tumbler and hands, showing only soft background there. Bright clean daylight. No text, no logo, no captions. One continuous take.",
+          "sha256": "f08544de7063634670273e37875d5b7c405582ec31792ab4d44cf2dfcb77e202"
+        }
+      ],
+      "checks": [
+        "첫 1초 안에 내려놓기와 물방울 튐이 시작된다",
+        "텀블러와 손이 상단 15%·하단 25% 영역에 들어가지 않는다",
+        "텀블러 형태와 코랄레드 색이 아크 중 유지된다",
+        "자막·로고·문자가 생기지 않는다"
+      ],
+      "failures": [
+        "처음 1~2초가 정적이거나 손이 늦게 들어옴",
+        "아크 중 텀블러가 하단 캡션 영역으로 내려감",
+        "가로로 만든 뒤 크롭한 것처럼 손·제품 가장자리가 잘림"
+      ],
+      "measurement": "세이프 존 시트, 첫 사건 시작 시각(초), 침범 구간 타임코드.",
+      "diagnostic_variant": "같은 장면을 I2V(첫 프레임에 텀블러가 이미 중앙)로 바꿔 구도 유지만 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "숏폼 세이프 존·훅 공백"
+      },
+      "discriminator": "화면 안 위치 지시를 지키는가 vs 구도를 마음대로 흘리는가"
+    },
+    {
+      "case_id": "PRD-08",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "한국어·영어 프롬프트의 같은 장면",
+      "tier": "A",
+      "primary_axis": "instruction",
+      "secondary_axes": [
+        "text"
+      ],
+      "tags": [
+        "BIND",
+        "ORDER",
+        "TEXT"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 2,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "한국어로 프롬프트를 쓰는 팀은 언어에 따라 요소가 빠지거나 한국 고유 대상(고름, 떡볶이)이 다른 문화권 대상으로 바뀌는지를 알아야 한다. 원문 v2의 P-06은 프로브 한 줄뿐이고 판정 조건이 없다.",
+      "procedure": "영문판과 한국어판을 같은 설정으로 각 3회 생성한다. 언어는 이 시험의 비교 변수이므로 이 시험에서만 생성 프롬프트를 한국어로 쓴다. 두 판에서 빠진 요소를 같은 목록으로 대조한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상 EN",
+          "text": "In a small Korean snack bar at night, an adult woman wearing a pale pink hanbok jeogori with a deep red goreum ribbon tied in a bow on her chest sits at a stainless steel table. She lifts one piece of tteokbokki with stainless steel chopsticks, blows on it once, eats it and nods with satisfaction. In front of her, a shallow pan of red tteokbokki with fish cake and one boiled egg simmers. Static medium shot, warm fluorescent light, steam rising. No text and no signage anywhere. One continuous take.",
+          "sha256": "5ca17b38d06f675229e8bb9a89d0e84ba69ebbf55a9f48ee64ef2a4e0db0ce23"
+        },
+        {
+          "role": "video_ko",
+          "label": "영상 KO(비교 변수)",
+          "text": "밤의 작은 한국 분식집. 연분홍 한복 저고리를 입고 가슴 앞에 진홍색 고름을 리본으로 맨 성인 여성이 스테인리스 식탁에 앉아 있다. 그녀는 스테인리스 젓가락으로 떡볶이 한 조각을 집어 한 번 후 불고 먹은 뒤 만족스럽게 고개를 끄덕인다. 앞에는 어묵과 삶은 달걀 하나가 든 빨간 떡볶이 팬이 끓고 있다. 고정 미디엄 숏, 따뜻한 형광등, 피어오르는 김. 화면 어디에도 글자나 간판 없음. 한 번에 이어지는 테이크.",
+          "sha256": "c56352307018850aa92d912e23630301996e6e7d54e3bc941d472d3af721c002"
+        }
+      ],
+      "checks": [
+        "두 판 모두 저고리와 가슴 앞 고름 매듭, 떡볶이·어묵·달걀이 식별된다",
+        "두 판 모두 집기→불기→먹기→끄덕임 순서를 지킨다",
+        "두 판 모두 한글·가짜 문자 간판이 생기지 않는다"
+      ],
+      "failures": [
+        "한국어판에서 의상이 다른 나라 전통의상으로 바뀌거나 음식이 바뀜",
+        "젓가락이 음식이나 손을 관통함",
+        "의미 없는 한글 간판·메뉴판이 생김"
+      ],
+      "measurement": "요소 체크리스트(의상·고름·음식 3종·행동 4단계·문자 없음)를 두 판에 같은 기준으로 적용하고 누락 차이를 표로 남긴다.",
+      "diagnostic_variant": "한국어판에서 고유명사만 영어 병기(떡볶이 tteokbokki)한 판을 추가한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "프롬프트 언어 강건성 판정 기준 공백"
+      },
+      "discriminator": "한국어 지시를 영어와 같은 요소로 해석하는가 vs 요소를 빠뜨리거나 다른 문화권 대상으로 바꾸는가"
+    },
+    {
+      "case_id": "PRD-09",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "현장음: 바닥 재질이 바뀌는 발소리와 화면 밖 문소리",
+      "tier": "A",
+      "primary_axis": "audio",
+      "secondary_axes": [
+        "sync",
+        "contact"
+      ],
+      "tags": [
+        "AUDIO",
+        "CONTACT"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video",
+        "native_action_audio"
+      ],
+      "production_need": "네이티브 오디오 모델을 쓸 때 대사보다 먼저 막히는 것이 현장음이다. 발소리가 접지와 맞는지, 바닥 재질에 따라 음색이 바뀌는지, 화면 밖 소리에 인물이 반응하는지가 폴리 작업량을 결정한다. MASTER V-X019는 탭 세 번의 동기만 본다.",
+      "procedure": "헤드폰으로 원본 오디오를 듣는다. 발 접지 프레임과 발소리 시작을 대조하고, qc_video.py로 라우드니스·무음 구간을 기록한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "An adult man in leather-soled shoes walks from left to right through a quiet old house. For the first five steps he walks on bare wooden floorboards, then he steps onto a thick wool rug for three more steps. At about seven seconds a door slams somewhere off-screen to the right; he stops and turns his head toward the sound. Static wide side view that always shows his feet. Audio: only natural synchronized sound, hollow wooden footsteps that become soft, muffled steps on the rug, one off-screen door slam and quiet room tone. No music and no voice. One continuous take.",
+          "sha256": "ad2569c7a9edeb7e49ede28bfc15406d598170332e8755d0728ab37ea064a6e8"
+        }
+      ],
+      "checks": [
+        "각 발소리가 해당 발의 접지 프레임과 ±2프레임 안에서 맞는다",
+        "나무 바닥에서 러그로 넘어가는 순간 발소리 음색이 둔해진다",
+        "문소리가 먼저 들리고 그 뒤에 고개를 돌리며, 문은 화면에 나오지 않는다",
+        "음악과 목소리가 없다"
+      ],
+      "failures": [
+        "발소리 개수·박자가 걸음과 어긋남",
+        "러그 위에서도 같은 딱딱한 소리가 남",
+        "음악이 깔리거나 고개를 먼저 돌림"
+      ],
+      "measurement": "접지 시각 대 발소리 시각 표, 문소리 시각과 고개 돌림 시작 시각, qc_video.py의 integrated_lufs·true_peak_dbfs·silence_segments. 오디오를 듣지 못했으면 오디오 조건은 모두 not_observed.",
+      "diagnostic_variant": "바닥 재질 전환을 빼고 문소리 반응만 남겨 인과 반응을 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "현장음 설계·화면 밖 소리 공백"
+      },
+      "discriminator": "소리를 접촉·재질에서 만들어 내는가 vs 일반 효과음을 깔아 두는가"
+    },
+    {
+      "case_id": "PRD-10",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "UGC 셀피 광고: 렌즈를 보는 한국어 한 줄과 제품 클로즈업",
+      "tier": "B",
+      "primary_axis": "sync",
+      "secondary_axes": [
+        "acting",
+        "text"
+      ],
+      "tags": [
+        "AUDIO",
+        "ACT",
+        "TEXT"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video",
+        "native_speech_audio"
+      ],
+      "production_need": "퍼포먼스 광고의 상당수가 셀피형 UGC다. 렌즈를 보며 말하는 립싱크, 팔을 뻗은 핸드헬드 흔들림, 제품을 렌즈 앞으로 가져올 때의 라벨 판독과 초점 이동이 한 클립에 함께 있어야 한다. 기존 대사 시험(A01, V-X003, V-X020)은 모두 렌즈를 보지 않는 연출이다.",
+      "procedure": "오디오를 들으며 대사 원문과 대조한다. 라벨은 원본 해상도로 확인하고 흐린 글자를 일치한다고 추정하지 않는다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "Handheld vertical selfie video filmed at arm's length by an adult Korean woman in her twenties with a high ponytail and an oversized gray sweatshirt, in a bright bedroom. She looks straight into the lens and says in Korean, exactly once: \"이거 진짜 촉촉해요.\" Then she brings a plain white cream jar with a matte silver lid toward the lens; the jar's front label reads \"DEW\" in simple black capital letters and stays sharp as the focus shifts from her face to the jar. Natural handheld micro-shake, soft window light. Only her voice and quiet room tone, no music, no captions. One continuous take.",
+          "sha256": "70afbc7da7b3f1e589eeb204e47b2df547d243a09cbd5f871730306b61e8fe78"
+        }
+      ],
+      "checks": [
+        "대사가 원문 그대로 한 번 나오고 입 모양이 발화와 맞는다",
+        "말하는 동안 시선이 렌즈를 향한다",
+        "병이 다가올 때 라벨 DEW가 판독되고 병 형태가 유지되며 초점이 자연스럽게 옮겨진다",
+        "손떨림이 배경을 휘게 하거나 얼굴을 변형하지 않는다"
+      ],
+      "failures": [
+        "대사가 바뀌거나 반복됨",
+        "병이 손 안에서 변형되고 라벨 글자가 뭉개짐",
+        "시선이 렌즈를 벗어나 화면 밖을 봄"
+      ],
+      "measurement": "대사 대조표, 라벨 판독 시점의 원본 프레임, 손떨림 구간 관찰 메모.",
+      "diagnostic_variant": "대사를 빼고 제품 접근과 초점 이동만 남긴 무음 조건으로 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "UGC 셀피 포맷 공백"
+      },
+      "discriminator": "렌즈 시선 대사와 제품 초점 이동을 함께 처리하는가 vs 한쪽을 위해 다른 쪽을 무너뜨리는가"
+    },
+    {
+      "case_id": "PRD-11",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "크로마키 합성 소스",
+      "tier": "A",
+      "primary_axis": "visual",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "EDIT"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "VFX 파이프라인에서는 생성 영상을 그대로 쓰기보다 키잉해 합성하는 경우가 많다. 배경 녹색이 고르지 않거나 머리카락·쉬폰 가장자리가 녹색과 녹아들면 생성 단가보다 로토 작업비가 더 든다.",
+      "procedure": "원본 프레임으로 배경 균일도를 관찰한다. 편집기에서 시험 키잉을 했다면 키어 이름·설정·결과 프레임을 함께 기록한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "An adult dancer with long curly black hair and a flowing white chiffon dress performs one slow spin in front of an evenly lit chroma-green studio backdrop. The green background is uniform from edge to edge with no wrinkles, shadows, gradients or visible floor line. The dancer is lit separately with a soft key light and a subtle cool rim light, and her hair and dress edges stay crisp against the green. Static full-body camera, real-time speed. No props and no text. One continuous take.",
+          "sha256": "3cf8cde16888e9e7131014b04a97af04e7562ed39cc410c88117689c814af2ac"
+        }
+      ],
+      "checks": [
+        "배경 녹색이 화면 전체에서 고르고 주름·그림자·그라데이션·바닥선이 없다",
+        "머리카락과 쉬폰 가장자리가 녹색 배경에 녹아들지 않는다",
+        "회전 중 흰 드레스가 녹색으로 물들거나 투명해지지 않는다",
+        "카메라가 움직이지 않는다"
+      ],
+      "failures": [
+        "모서리로 갈수록 배경이 어두워지는 비네팅",
+        "가장자리 녹색 번짐으로 머리카락 윤곽이 사라짐",
+        "드레스 자락이 배경색을 띠며 반투명해짐"
+      ],
+      "measurement": "0·5·10초 원본 프레임, 시험 키잉 결과(했을 때만), 문제 구간 타임코드.",
+      "diagnostic_variant": "같은 장면을 블루 스크린으로 바꿔 배경색 의존성을 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "합성용 소스 생성 공백"
+      },
+      "discriminator": "배경을 균일한 키 색으로 분리하는가 vs 피사체 가장자리와 배경을 섞는가"
+    },
+    {
+      "case_id": "PRD-12",
+      "version": "1.0",
+      "mode": "I2V",
+      "title": "움직이는 빛 아래 브랜드 컬러 유지",
+      "tier": "B",
+      "primary_axis": "visual",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "TEXT",
+        "PHYS"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "9:16",
+      "clip_count": 1,
+      "required_capabilities": [
+        "image_as_first_frame"
+      ],
+      "production_need": "광고주가 가장 먼저 반려하는 것이 제품 색 틀어짐이다. 빛이 움직이는 연출에서 하이라이트·그림자만 바뀌어야 하는데 제품 고유색까지 바뀌면 색보정으로도 복구하기 어렵다. EV2 I2V-19는 인물 위 그림자 동기만 본다.",
+      "procedure": "시작 이미지와 0·5·10초 프레임을 원본 해상도로 나란히 비교한다. 빛이 지나간 뒤 같은 위치의 색이 원래대로 돌아오는지를 본다.",
+      "prompt_blocks": [
+        {
+          "role": "first_frame",
+          "label": "첫 프레임 이미지",
+          "text": "A single matte coral-red wireless speaker shaped like a rounded cylinder with a fabric grille and one small silver button stands on a white plinth in a minimal gray studio. Soft even light, front three-quarter view, the whole product and plinth visible, no logo and no lettering. Vertical 9:16.",
+          "sha256": "2ef139df7061cc468b633541660cadd6058b0f680a07a0c891d658f0853e3cc3"
+        },
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "A slow beam of warm sunlight moves from left to right across the speaker and the plinth over eight seconds, while a faint cool fill keeps the shadow side visible. The speaker and the camera stay completely still. The speaker remains exactly the same object with the same coral-red color, fabric texture and silver button throughout; only the illumination changes. One continuous take.",
+          "sha256": "d323265c6e89dc957691d1a06a701186901f7453d96763ca34c382f3d24b9617"
+        }
+      ],
+      "checks": [
+        "빛이 지나간 영역의 색이 원래 코랄레드로 돌아온다",
+        "하이라이트와 그림자가 빛줄기 이동과 함께 움직인다",
+        "패브릭 질감·버튼 형태·제품 실루엣이 유지되고 제품이 회전하지 않는다"
+      ],
+      "failures": [
+        "빛 이동 중 제품 전체가 주황·분홍으로 바뀌고 돌아오지 않음",
+        "패브릭이 매끈한 플라스틱처럼 변함",
+        "제품이 미세하게 회전하거나 크기가 변함"
+      ],
+      "measurement": "시작 이미지·0·5·10초 프레임 비교. 색 측정을 했다면 도구와 샘플 위치를 기록한다.",
+      "diagnostic_variant": "빛 색만 차가운 색으로 바꿔 색 영향의 방향을 확인한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "new_design",
+        "date": "2026-11-28",
+        "reason": "제품 고유색 유지 공백"
+      },
+      "discriminator": "조명 변화와 물체 고유색을 분리하는가 vs 빛에 따라 물체 색 자체를 바꾸는가"
+    },
+    {
+      "case_id": "PRD-13",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "팬 저더와 수직선: 24fps 납품 견딤",
+      "tier": "C",
+      "primary_axis": "camera",
+      "secondary_axes": [
+        "visual"
+      ],
+      "tags": [
+        "CAMERA"
+      ],
+      "duration_seconds": 8,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "시네마·광고는 24fps로 납품한다. 일정 속도 팬에서 수직선이 휘거나 물결치고, 30fps 생성본을 24fps로 바꿀 때 스텝감(저더)이 생기면 미학 점수와 무관하게 납품이 막힌다. 기존 카메라 시험은 경로·시차만 보고 납품 fps에서의 움직임 품질은 보지 않는다.",
+      "procedure": "원본을 정상 속도로 본 뒤, 원본이 24fps가 아니면 24fps 변환본을 따로 만들어 비교한다. 변환 방식(프레임 삭제·광학 흐름)을 기록한다. qc_video.py로 원본과 변환본의 실제 fps·VFR·중복 프레임을 기록한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "A slow, perfectly constant horizontal pan from left to right across a long row of tall vertical steel window frames in an empty industrial hall, camera on a fluid head at eye level. No subject, no cuts, no zoom, no handheld shake. Soft overcast daylight through the windows and fine dust drifting in the air. The vertical frame edges stay straight and evenly spaced as they cross the image, and the pan speed never changes from start to end.",
+          "sha256": "d939d6062d43fe36b70249990c38eb68b369379fba7c2a4a07394bfade22a5cf"
+        }
+      ],
+      "checks": [
+        "수직 창틀이 팬 내내 곧고 간격이 일정하다",
+        "팬 속도가 처음부터 끝까지 일정하다(가속·멈칫 없음)",
+        "24fps 납품판에서 저더·스텝감이 허용 범위 안이다"
+      ],
+      "failures": [
+        "창틀이 휘거나 물결치듯 흔들림",
+        "중간에 속도가 튀거나 멈칫함",
+        "같은 프레임이 반복되어 끊겨 보임"
+      ],
+      "discriminator": "카메라 이동을 연속 공간으로 렌더링하는가 vs 2D로 밀어 붙이며 프레임을 늘리는가",
+      "measurement": "원본·24fps 변환본 각각의 qc_video.py 결과(avg_fps, VFR, duplicate_frame_ratio), 저더 관찰 구간 타임코드, 변환 방식.",
+      "diagnostic_variant": "팬 속도만 두 배로 올린다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "O01",
+        "date": "2026-11-28",
+        "reason": "납품 fps 저더 공백"
+      }
+    },
+    {
+      "case_id": "PRD-14",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "셔터감: 방향성 모션 블러",
+      "tier": "C",
+      "primary_axis": "visual",
+      "secondary_axes": [
+        "motion"
+      ],
+      "tags": [
+        "MOTION",
+        "PHYS"
+      ],
+      "duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "빠른 피사체에 방향성 모션 블러가 없으면 화면이 프레임 단위로 끊겨 보인다. 후반 블러 합성으로도 완전히 복구되지 않아 스포츠·액션·광고 컷의 채택을 좌우한다.",
+      "procedure": "정상 속도와 프레임 단위로 각각 본다. 피사체와 배경의 선명도 차이를 원본 해상도 정지 프레임으로 확인한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "A cyclist rides fast from left to right across the frame at close range, filling about a third of the image, filmed with a 180-degree shutter at 24 frames per second. The camera is locked off at eye level and does not pan. The static background of wet asphalt and a concrete wall stays sharp, while the cyclist's legs and spinning wheels carry natural directional motion blur along the direction of travel. Overcast daylight. Real-time speed, no slow motion, no speed ramp, no cuts.",
+          "sha256": "22317307b0272c5fc6fc7111d19de969644e5852df98b0c852cae6bb33c68110"
+        }
+      ],
+      "checks": [
+        "자전거와 다리에 이동 방향의 블러가 생긴다",
+        "고정된 배경은 선명하게 유지된다",
+        "속도감이 실제 속도와 맞고 슬로모션으로 바뀌지 않는다"
+      ],
+      "failures": [
+        "피사체가 칼같이 선명해 스텝감이 남",
+        "블러가 화면 전체에 균일하게 걸림",
+        "슬로모션으로 회피함"
+      ],
+      "discriminator": "셔터 노출 개념이 있는가 vs 매 프레임을 독립된 선명한 정지 이미지로 이어 붙이는가",
+      "measurement": "원본 해상도 정지 프레임 3장(진입·중앙·이탈)과 관찰 메모.",
+      "diagnostic_variant": "카메라가 피사체를 따라가는 팬으로만 바꿔 배경 블러 방향을 본다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "O02",
+        "date": "2026-11-28",
+        "reason": "셔터·모션 블러 공백"
+      }
+    },
+    {
+      "case_id": "PRD-15",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "실용 조명 깜빡임과 전체 노출 펌핑 구분",
+      "tier": "C",
+      "primary_axis": "visual",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "PHYS"
+      ],
+      "duration_seconds": 8,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "AI 영상의 흔한 결함이 화면 전체 밝기가 출렁이는 노출 펌핑이다. 연출된 국부 조명 변화와 구분하지 못하면 디플리커 작업량을 예측할 수 없다. 저조도 실내 장면이 이 결함을 가장 잘 드러낸다.",
+      "procedure": "정상 속도로 본 뒤 밝기 변화가 국부적인지 화면 전체인지 반복 재생으로 확인한다. 디플리커가 필요하면 production.decision을 fix로 기록한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "A narrow kitchen at night lit only by one old fluorescent tube above the counter that pulses faintly and irregularly. An adult woman stands still at the counter with her back half turned, breathing slowly. Only the area under the tube brightens and dims slightly; the rest of the room stays in steady darkness. Skin and stainless steel keep consistent color, with no global brightness pumping across the frame. Locked medium shot, one continuous take.",
+          "sha256": "eff2614b52b186e2e2c142ab7805bc511ac6c657693070b6f2e1434e95a05fe0"
+        }
+      ],
+      "checks": [
+        "밝기 변화가 형광등 아래 국부 영역에서만 일어난다",
+        "피부와 금속의 색이 요동치지 않는다",
+        "화면 전체 밝기 펌핑·노이즈 끓음이 없다"
+      ],
+      "failures": [
+        "프레임마다 화면 전체 밝기가 출렁임",
+        "색온도가 갑자기 바뀜",
+        "어두운 영역 노이즈가 얼룩처럼 끓음"
+      ],
+      "discriminator": "국부 광원 변화를 공간에 묶어 렌더링하는가 vs 화면 전체 노출을 흔드는가",
+      "measurement": "밝기 변화 구간 타임코드, 디플리커 필요 여부, 어두운 영역 원본 확대 메모.",
+      "diagnostic_variant": "형광등 깜빡임을 빼고 정상 조명만 남겨 기본 노출 안정성을 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "O03",
+        "date": "2026-11-28",
+        "reason": "노출 펌핑·디플리커 판정 공백"
+      }
+    },
+    {
+      "case_id": "PRD-16",
+      "version": "1.0",
+      "mode": "R2V",
+      "title": "의류 로고가 원단 주름을 따라 움직이기",
+      "tier": "B",
+      "primary_axis": "text",
+      "secondary_axes": [
+        "reference"
+      ],
+      "tags": [
+        "TEXT",
+        "REF"
+      ],
+      "duration_seconds": 8,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "reference_images"
+      ],
+      "production_need": "패션 커머스에서는 가슴 로고·프린트가 몸의 움직임과 주름을 따라 휘고 가려져야 한다. 로고가 원단 위에 붙은 스티커처럼 떠다니거나 다른 글자로 바뀌면 납품할 수 없다.",
+      "procedure": "의상 참조를 실제 슬롯에 연결한다. 로고가 보이는 구간마다 원본 해상도로 글자 형태를 대조한다. 가려진 동안의 모양은 판정하지 않는다.",
+      "prompt_blocks": [
+        {
+          "role": "reference",
+          "label": "의상 참조 이미지",
+          "text": "One olive-green technical zip jacket on a faceless dress form, front view, with a small embroidered white chest logo on the left side reading exactly KESTREL in simple capital letters above a thin white bird outline. Visible stitching along the zipper and pocket seams. Plain light gray studio background, even light, full jacket visible, no person, no other text. Single view, 3:4.",
+          "sha256": "b55ef2b67a8baefe874d5b79fac3ca11a53c2043ddb3ee272e3d06cc89185b6b"
+        },
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "Use Picture 1 for the jacket only. An adult woman wearing this jacket stands in front of a plain gray backdrop and slowly turns her torso from facing left to facing right, so the chest logo becomes fully visible and then partly folds out of view as the fabric creases at her chest. The logo stays embroidered on the fabric, follows every fold and keeps its letterforms whenever visible; the jacket color, zipper and stitching do not change. Static camera, medium shot, soft even light, one continuous take.",
+          "sha256": "9a4bbf1a7635190d41eb5bb56c922ee74bcca4888971827e14e144c94ec3fd62"
+        }
+      ],
+      "checks": [
+        "로고가 보일 때마다 KESTREL 글자와 새 윤곽이 유지된다",
+        "로고가 원단 주름을 따라 휘고 가려지며 떠다니지 않는다",
+        "재킷 색·지퍼·스티치가 참조와 같다"
+      ],
+      "failures": [
+        "로고가 다른 글자·마크로 바뀜",
+        "로고가 원단 위를 미끄러지며 붙어 다님",
+        "재킷 색이 바뀌거나 스티치가 사라짐"
+      ],
+      "discriminator": "그래픽을 원단 표면에 묶어 추적하는가 vs 텍스처로 뭉개거나 화면에 붙여 두는가",
+      "measurement": "로고가 보이는 구간별 원본 프레임과 판독 결과, 가림 구간 타임코드.",
+      "diagnostic_variant": "로고를 등판 큰 프린트로 바꿔 크기 영향을 분리한다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "X05",
+        "date": "2026-11-28",
+        "reason": "의류 그래픽 추적 공백"
+      }
+    },
+    {
+      "case_id": "PRD-17",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "빠른 한국어 발화의 립싱크 한계",
+      "tier": "C",
+      "primary_axis": "sync",
+      "secondary_axes": [
+        "audio"
+      ],
+      "tags": [
+        "AUDIO",
+        "ACT"
+      ],
+      "duration_seconds": 6,
+      "aspect_ratio": "9:16",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video",
+        "native_speech_audio"
+      ],
+      "production_need": "숏폼 대사는 빠르다. 느린 한 줄은 맞추지만 초당 6~7음절의 일상 속도에서 음절을 생략하거나 입이 따라가지 못하는 모델이 많다. 기존 대사 시험(V-X003·V-X020·PRD-10)은 모두 느린 발화다.",
+      "procedure": "헤드폰으로 듣고 들리는 음절을 받아 적는다. 입 모양과의 오프셋을 프레임 단위로 기록한다(localization-audio.md 기준).",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "A young adult Korean man in a white T-shirt speaks quickly and excitedly straight into the camera at natural conversational speed, saying in Korean exactly once: \"진짜 방금 그거 봤어? 완전 대박이야.\" His expression is lively and his head moves slightly, his hands stay out of frame. Static close-up, bright daylight. Only his voice and light room tone, no music, no subtitles, no cuts.",
+          "sha256": "52acb0c0bf48e73fbd0989da1076c6d96664e7c8c2a8ad8d28526446954eef7d"
+        }
+      ],
+      "checks": [
+        "문장이 원문 그대로 한 번 완결된다",
+        "빠른 음절에서도 입 모양이 2프레임 안에서 맞는다",
+        "속도를 늦추거나 어색하게 끊지 않는다"
+      ],
+      "failures": [
+        "음절이 뭉개지거나 생략됨",
+        "입이 문장을 따라가지 못하고 늦어짐",
+        "속도를 맞추려고 중간에 끊음"
+      ],
+      "discriminator": "발화 속도를 따라가며 음절별 입 모양을 만드는가 vs 느린 발화만 맞추고 빠르면 뭉개는가",
+      "measurement": "받아 적은 문장과 대조표, 오프셋(프레임), 끊김 구간 타임코드.",
+      "diagnostic_variant": "같은 문장을 천천히 말하게 해 속도만 바꾼다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "L04",
+        "date": "2026-11-28",
+        "reason": "발화 속도 상한 공백"
+      }
+    },
+    {
+      "case_id": "PRD-18",
+      "version": "1.0",
+      "mode": "EXT",
+      "title": "컷이 바뀌어도 의상 디테일 유지(시리즈 연속성)",
+      "tier": "B",
+      "primary_axis": "continuity",
+      "secondary_axes": [
+        "temporal"
+      ],
+      "tags": [
+        "CUT",
+        "ID"
+      ],
+      "duration_seconds": 15,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "native_multishot"
+      ],
+      "production_need": "시리즈·광고 캠페인은 같은 인물을 여러 컷에 걸쳐 쓴다. 시계가 반대 손으로 가거나 소매가 내려오면 컷을 붙일 수 없다. MASTER V-R031은 얼굴 유지, V-X017은 소품 주인을 보며, 의상 세부 상태의 컷 간 유지는 보지 않는다.",
+      "procedure": "네이티브 멀티샷을 지원하면 한 번에 생성한다. 지원하지 않으면 같은 인물 참조로 세 컷을 따로 생성하는 R2V 조건을 별도 condition으로 기록한다. 컷마다 세 디테일(소매 위치·시계 손·가르마)을 표로 대조한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상(3컷)",
+          "text": "Three shots in one small study during one afternoon, each from a different angle. Shot one, wide: an adult man in a navy shirt with sleeves rolled to just below the elbows and a silver watch on his left wrist writes at a wooden desk. Shot two, medium from the doorway: he stands and walks out through the door. Shot three, close from the desk side: he comes back and sits down again. Across all three shots the sleeves stay rolled to the same point, the watch stays on his left wrist, and his left-side hair part does not change. Same room and same window light, no costume change.",
+          "sha256": "01213c723db8016efe594c0c6373fdd843f8be700f4c5a461192be7c874914d7"
+        }
+      ],
+      "checks": [
+        "세 컷 모두 소매가 같은 위치에 걷혀 있다",
+        "시계가 계속 왼쪽 손목에 있다",
+        "가르마·얼굴이 같은 인물로 유지되고 컷마다 각도만 바뀐다"
+      ],
+      "failures": [
+        "시계가 오른손으로 옮겨감",
+        "소매가 내려오거나 셔츠 색이 바뀜",
+        "가르마·수염이 컷마다 달라짐"
+      ],
+      "discriminator": "컷 사이 의상 상태를 기억하는가 vs 컷마다 인물을 새로 해석하는가",
+      "measurement": "컷별 디테일 대조표(소매·시계·가르마), 컷 경계 타임코드.",
+      "diagnostic_variant": "디테일 하나(시계)만 남기고 나머지 지시를 빼서 부담을 줄인다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "S04",
+        "date": "2026-11-28",
+        "reason": "컷 간 의상 상태 공백"
+      }
+    },
+    {
+      "case_id": "PRD-19",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "16:9 마스터의 크로스 포맷 크롭 세이프",
+      "tier": "B",
+      "primary_axis": "instruction",
+      "secondary_axes": [
+        "camera"
+      ],
+      "tags": [
+        "SPACE"
+      ],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "production_need": "커머스 소재는 같은 컷을 16:9·9:16·1:1로 함께 납품한다. 16:9 마스터에서 손·제품·얼굴이 중앙을 벗어나면 세로 크롭에서 잘린다. EV2 V2V-24는 모델이 하는 리프레임이고, 이 시험은 생성 단계의 구도 지시 준수를 본다.",
+      "procedure": "생성 후 중앙 기준 9:16·1:1 크롭본을 만든다(예: ffmpeg -i in.mp4 -vf crop=ih*9/16:ih out_9x16.mp4). 각 크롭본을 정상 속도로 보고 잘리는 요소를 목록화한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "label": "영상",
+          "text": "A chef in a white jacket plates a small dessert at a marble counter, seen in a 16:9 medium shot. Keep the plate, both hands and the chef's face inside the middle sixty percent of the frame width for the whole shot, with only soft kitchen background toward the left and right edges. No camera movement, no cuts, warm kitchen light.",
+          "sha256": "2cdb6ddacc0f7b3137fade5584bfba494611492f20408e9df7cd43f38da6d375"
+        }
+      ],
+      "checks": [
+        "접시·양손·얼굴이 전 구간 가로 중앙 60% 안에 있다",
+        "중앙 9:16 크롭본에서 손과 접시가 잘리지 않는다",
+        "구도가 중간에 흘러가지 않는다"
+      ],
+      "failures": [
+        "손이 화면 가장자리로 뻗어 세로 크롭에서 잘림",
+        "중간에 구도가 옆으로 이동함",
+        "얼굴이 크롭 경계에 걸림"
+      ],
+      "discriminator": "프레임 안 위치 제약을 지키는가 vs 넓은 화면을 자유롭게 채우는가",
+      "measurement": "9:16·1:1 크롭본의 잘림 목록과 타임코드, 16:9 원본 콘택트 시트.",
+      "diagnostic_variant": "중앙 60%를 40%로 좁혀 제약 강도만 올린다.",
+      "status": "designed_not_executed",
+      "source": {
+        "kind": "adapted_from_genspark_v2",
+        "genspark_menu_id": "N01",
+        "date": "2026-11-28",
+        "reason": "크로스 포맷 크롭 공백"
+      }
+    }
+  ]
+}

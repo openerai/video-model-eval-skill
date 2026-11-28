@@ -13,7 +13,39 @@
 | camera | 카메라·공간 | 시차·경로·방향·렌즈·구조 | 정지 대상 orbit / 각도 증가 |
 | visual | 시각 품질 | 재질·빛·반사·피부·선명도 | 고정 광원 / 동작 증가 |
 | reference | 참조 충실도 | 역할별 보존과 새 행동 | 얼굴+새 구도 / 참조 추가 |
-| audio | 오디오 | 발화·화자·립싱크·동작음 | 짧은 한국어 / 화자 추가 |
+| audio | 오디오 내용·화자 | 들리는 말·언어·화자 귀속·환경음·효과음 존재 | 짧은 한국어 / 화자 추가 |
+| text | 화면 문자·그래픽 | 라벨·간판·UI·로고가 읽히고 움직여도 유지되는가 | 정면 라벨 / 회전·원근·작은 글자 |
+| sync | 립싱크·음향 동기 | 입 모양-음절, 접촉-효과음의 오프셋(프레임) | 정면 한 줄 / 빠른 발화·측면 |
+| continuity | 컷·클립 간 연속성 | 화면 방향·180도 선·아이라인·소품 상태·의상·광원 방위·이음점 | 2컷 / 컷 수·시간 점프 증가 |
+
+v2.1에서 젠스파크 제안을 받아 `text`·`sync`·`continuity`를 선택 축으로 추가했다. 기존 10축 기록은 그대로 유효하다. `temporal`은 **한 클립 안의** 정체성·외형 유지, `continuity`는 **컷이나 클립 사이의** 연결이다. 젠스파크본처럼 `temporal`을 `identity`로 바꾸지 않았다(이름을 바꾸면 기존 기록이 검증에서 거부된다).
+
+**납품 적합성(delivery)은 점수 축이 아니라 게이트다.** fps·해상도·중복 프레임·무요청 문자·권리 같은 D1~D7을 run의 `delivery_checks`에 pass/fail/not_checked로 기록하고, 미학 점수와 섞거나 총점에 넣지 않는다. 다른 축이 4점이어도 게이트가 fail이면 그대로 납품할 수 없다([현업 코어 팩](production-pack.md)).
+
+## 통합 대응표
+
+MASTER 목적 태그 17개, 집계 축(위 13개+V2V 2개), 오류 코드를 한 표로 맞췄다. 테스트를 고를 때는 태그로, 점수를 기록할 때는 집계 축으로, 오류를 남길 때는 오류 코드로 적는다. `find_tests.cjs --axis`는 태그와 집계 축 이름을 모두 받는다. EV2 S1~S8은 참고용 근사이며 변환식이 아니다.
+
+| MASTER 태그 | 집계 축 | 오류 코드 | EV2 근사 |
+|---|---|---|---|
+| BIND 지시·속성 결합 | instruction | BIND | S1 |
+| ORDER 행동 순서 | instruction | ORDER · TIMING(지정 시각·길이 어긋남) | S1 |
+| MORPH 국소 변신 | instruction | MORPH(허용 대상 밖 변형·중간 구조 붕괴) | S1·S3 |
+| CONTACT 접촉·파지 | contact | CONTACT | S3 |
+| ACT 표정·시선 | acting | ID(얼굴 변형일 때) · BIND(시선 대상) | S6 |
+| CAMERA 경로·시차 | camera | CAMERA | S5 |
+| SPACE 공간·가려진 영역 | camera | SPACE | S5 |
+| MOTION 신체·동물 | motion | MOTION | S3 |
+| PHYS 물리·재질 | physics | PHYS | S3 |
+| ID 정체성·시간 일관성 | temporal | ID | S2·S4 |
+| CROWD 군중·수량 | temporal | CROWD(복제·소멸·수량 변화) | S2 |
+| JOIN 양 끝·연장 연결 | continuity | JOIN(연결점 튐·끝 프레임 불일치) | S4 |
+| CUT 컷 간 연속성 | continuity | CUT(축 넘김·컷 전후 불일치·요청 외 컷) | S2 |
+| REF 참조 역할 | reference | REF | S2 |
+| TEXT 제품·문자 | text | TEXT(철자·라벨·형태 변형) | S5 |
+| AUDIO 대사·음향 | audio(내용·화자) · sync(입 모양·효과음 동기) | AUDIO · TIMING(오프셋) | S6 |
+| EDIT 편집 대상·보존 | edit_fidelity · source_preservation (V2V·연장·모션 전이 전용) | EDIT | S7·S8 |
+| (모든 시험 공통) | visual | ART(깜빡임·녹음·스위밍·압축 붕괴) · NEG(요청하지 않은 문자·로고·워터마크·음악) | ART |
 
 ## 추가 관점
 

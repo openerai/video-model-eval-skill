@@ -1,0 +1,700 @@
+{
+  "pack_id": "production-pack",
+  "version": "1.1.0",
+  "date": "2026-11-28",
+  "note": "현업 용도별로 고정한 선택 목록이다. 항목은 MASTER·EV2·PRD 카탈로그의 원본 ID를 참조하며 프롬프트 원문은 각 카탈로그에 있다. 같은 팩을 분기마다 다시 돌려야 모델 간·시점 간 비교가 성립하므로 팩 구성을 바꾸면 version을 올리고 이전 판 결과와 섞지 않는다. 모든 항목은 미실행 설계다. 1.1.0: 시네마·납품 트랙 신설, PRD-13~19 편입, 권리 게이트 D7·파일럿/예산 규칙 추가(젠스파크 v2.0.0 제안 검증 후 반영). 1.0.0 결과와 같은 표에 섞지 않는다.",
+  "id_format": "SOURCE:ID (SOURCE = MASTER | EV2 | PRD)",
+  "default_repeats": 3,
+  "tracks": [
+    {
+      "id": "smoke",
+      "name": "도입 스모크",
+      "use_when": "새 모델·새 버전이 나왔을 때 1시간 안에 모드별 기본기를 훑는다. 전 모델 공통 첫 관문.",
+      "items": [
+        {
+          "id": "MASTER:V-T001",
+          "why": "인물 2명·소품 1개의 속성 결합과 좌우 유지"
+        },
+        {
+          "id": "EV2:T2V-20",
+          "why": "보행 사이클과 접지(EV2 게이트 T1)"
+        },
+        {
+          "id": "MASTER:V-T044",
+          "why": "구슬 한 개의 경사로 — 가장 단순한 물리 인과"
+        },
+        {
+          "id": "MASTER:V-T003",
+          "why": "미세 표정 연기 대표 1개"
+        },
+        {
+          "id": "MASTER:V-I009",
+          "why": "I2V 접촉: 찻잔 집기·내려놓기"
+        },
+        {
+          "id": "MASTER:V-I002",
+          "why": "I2V 카메라 진입과 공간 복원"
+        },
+        {
+          "id": "MASTER:V-R001",
+          "why": "R2V 정체성 보존과 새 구도"
+        },
+        {
+          "id": "PRD:PRD-04",
+          "why": "편집점 핸들·끝 처리 — 편집 가능성 최소선"
+        }
+      ]
+    },
+    {
+      "id": "ad-product",
+      "name": "광고·제품 파이널",
+      "use_when": "제품 광고·커머스 소재 납품 가능성을 판단할 때.",
+      "items": [
+        {
+          "id": "EV2:I2V-01",
+          "why": "제품 기하 보존(EV2 게이트 T1)"
+        },
+        {
+          "id": "MASTER:V-R004",
+          "why": "참조 제품의 문자·형태 보존(향수병 대표 1개)"
+        },
+        {
+          "id": "MASTER:V-I041",
+          "why": "I2V 제품 핸들링: 리본 상자를 들어 올리는 접촉"
+        },
+        {
+          "id": "MASTER:V-R017",
+          "why": "참조 주전자의 따르기 — 접촉과 액체"
+        },
+        {
+          "id": "MASTER:V-R030",
+          "why": "두 제품 동시 등장의 역할 분리"
+        },
+        {
+          "id": "EV2:T2V-45",
+          "why": "광고 제품 샷 표준"
+        },
+        {
+          "id": "EV2:T2V-46",
+          "why": "뷰티 클로즈업 피부 질감"
+        },
+        {
+          "id": "EV2:I2V-26",
+          "why": "한글 라벨 보존"
+        },
+        {
+          "id": "EV2:R2V-08",
+          "why": "인물과 제품의 교차 보존"
+        },
+        {
+          "id": "PRD:PRD-12",
+          "why": "움직이는 빛 아래 브랜드 컬러"
+        },
+        {
+          "id": "PRD:PRD-07",
+          "why": "세로 세이프 존과 첫 1초"
+        },
+        {
+          "id": "PRD:PRD-10",
+          "why": "UGC 셀피 광고 포맷"
+        },
+        {
+          "id": "PRD:PRD-16",
+          "why": "의류 로고가 원단 주름을 따라가는가"
+        },
+        {
+          "id": "PRD:PRD-19",
+          "why": "16:9 마스터의 세로·정방형 크롭 세이프"
+        }
+      ]
+    },
+    {
+      "id": "narrative",
+      "name": "드라마·영화 서사",
+      "use_when": "단편·드라마·시네마틱 장면을 편집 단위로 쓸 수 있는지 볼 때.",
+      "items": [
+        {
+          "id": "PRD:PRD-03",
+          "why": "숏-리버스숏 커버리지와 180도 선"
+        },
+        {
+          "id": "PRD:PRD-02",
+          "why": "마지막 프레임 이어 붙이기와 누적 드리프트"
+        },
+        {
+          "id": "PRD:PRD-04",
+          "why": "편집점 핸들"
+        },
+        {
+          "id": "PRD:PRD-06",
+          "why": "피부톤 다양성과 혼합 광원 야간"
+        },
+        {
+          "id": "MASTER:V-R031",
+          "why": "장면이 바뀌어도 같은 얼굴(2클립)"
+        },
+        {
+          "id": "MASTER:V-X017",
+          "why": "두 샷 사이 소품과 손의 주인"
+        },
+        {
+          "id": "MASTER:V-T053",
+          "why": "행동이 동기가 되는 감정 전환"
+        },
+        {
+          "id": "MASTER:V-I025",
+          "why": "가림 뒤 재등장 대표(I2V)"
+        },
+        {
+          "id": "EV2:T2V-23",
+          "why": "한 숏 안의 대화 시선과 청자 반응"
+        },
+        {
+          "id": "EV2:I2V-10",
+          "why": "10초 롱테이크 드리프트 시작 시점"
+        },
+        {
+          "id": "EV2:T2V-67",
+          "why": "세 비트의 순서와 지속"
+        },
+        {
+          "id": "MASTER:V-X020",
+          "why": "한국어 대사와 억제된 감정(오디오 지원 시)"
+        },
+        {
+          "id": "PRD:PRD-18",
+          "why": "컷 사이 의상 디테일 유지(시리즈)"
+        }
+      ]
+    },
+    {
+      "id": "cinema-delivery",
+      "name": "시네마·납품 규격",
+      "use_when": "24fps 납품, 팬·트래킹 저더, 셔터감, 노출 펌핑, 편집 핸들처럼 납품 규격에서 막히는 지점을 볼 때. 미학이 좋아도 여기서 막히면 채택할 수 없다.",
+      "items": [
+        {
+          "id": "PRD:PRD-13",
+          "why": "24fps 납품에서 팬 저더"
+        },
+        {
+          "id": "PRD:PRD-14",
+          "why": "셔터감과 방향성 모션 블러"
+        },
+        {
+          "id": "PRD:PRD-15",
+          "why": "국부 조명 변화와 전체 노출 펌핑 구분"
+        },
+        {
+          "id": "PRD:PRD-04",
+          "why": "편집점 핸들"
+        },
+        {
+          "id": "PRD:PRD-02",
+          "why": "마지막 프레임 이어 붙이기"
+        },
+        {
+          "id": "PRD:PRD-06",
+          "why": "혼합 광원 아래 피부톤"
+        },
+        {
+          "id": "EV2:T2V-33",
+          "why": "랙 포커스의 연속성"
+        },
+        {
+          "id": "EV2:T2V-34",
+          "why": "핸드헬드 트래킹의 카메라 감각"
+        }
+      ]
+    },
+    {
+      "id": "shortform",
+      "name": "SNS·숏폼",
+      "use_when": "릴스·쇼츠·틱톡 소재와 공유용 장면을 만들 때.",
+      "items": [
+        {
+          "id": "PRD:PRD-07",
+          "why": "세이프 존과 첫 1초 훅"
+        },
+        {
+          "id": "PRD:PRD-10",
+          "why": "UGC 셀피"
+        },
+        {
+          "id": "PRD:PRD-08",
+          "why": "한국어 프롬프트 강건성"
+        },
+        {
+          "id": "EV2:T2V-68",
+          "why": "끊김 없는 루프"
+        },
+        {
+          "id": "EV2:I2V-29",
+          "why": "세로 구도에서 손·피사체 잘림"
+        },
+        {
+          "id": "MASTER:V-T006",
+          "why": "공유 매력이 큰 판타지 동물 행동"
+        },
+        {
+          "id": "MASTER:V-T025",
+          "why": "국소 변신과 비대상 보존"
+        },
+        {
+          "id": "MASTER:V-I012",
+          "why": "판타지 생물의 비행과 공간"
+        }
+      ]
+    },
+    {
+      "id": "music-performance",
+      "name": "뮤직비디오·퍼포먼스",
+      "use_when": "비트에 맞춘 연출, 안무, 악기 연주, 립싱크를 볼 때.",
+      "items": [
+        {
+          "id": "PRD:PRD-05",
+          "why": "지정 초 사건의 실제 오차"
+        },
+        {
+          "id": "EV2:T2V-57",
+          "why": "뮤직비디오 원테이크와 조명 비트"
+        },
+        {
+          "id": "EV2:T2V-24",
+          "why": "악기 연주의 손가락과 음"
+        },
+        {
+          "id": "MASTER:V-T049",
+          "why": "고속 회전 대표(16:9 전신)"
+        },
+        {
+          "id": "MASTER:V-T005",
+          "why": "리본 댄서의 소품 물리"
+        },
+        {
+          "id": "MASTER:V-X015",
+          "why": "동작 참조의 세 스텝만 이전"
+        },
+        {
+          "id": "EV2:R2V-29",
+          "why": "안무 복제"
+        },
+        {
+          "id": "MASTER:V-I050",
+          "why": "가수의 첫 입모양"
+        },
+        {
+          "id": "EV2:V2V-20",
+          "why": "노래 립싱크 편집(적대적 진단)"
+        }
+      ]
+    },
+    {
+      "id": "post-v2v",
+      "name": "후반·V2V 편집",
+      "use_when": "기존 촬영본·생성본을 편집 도구로 쓸 수 있는지 볼 때.",
+      "items": [
+        {
+          "id": "EV2:V2V-01",
+          "why": "시간대 변경(EV2 게이트 T1)"
+        },
+        {
+          "id": "EV2:V2V-05",
+          "why": "오브제 제거(EV2 게이트 T1)"
+        },
+        {
+          "id": "EV2:V2V-10",
+          "why": "재조명"
+        },
+        {
+          "id": "EV2:V2V-14",
+          "why": "배경 교체와 머리카락 매트"
+        },
+        {
+          "id": "EV2:V2V-16",
+          "why": "한국어 더빙"
+        },
+        {
+          "id": "EV2:V2V-24",
+          "why": "16:9→9:16 리프레임"
+        },
+        {
+          "id": "EV2:V2V-26",
+          "why": "테일 확장"
+        },
+        {
+          "id": "EV2:V2V-30",
+          "why": "와이어 제거"
+        },
+        {
+          "id": "MASTER:V-X011",
+          "why": "의상 색만 바꾸는 지정 편집"
+        },
+        {
+          "id": "MASTER:V-X002",
+          "why": "영상 연장의 연결점"
+        },
+        {
+          "id": "PRD:PRD-11",
+          "why": "합성용 크로마키 소스 생성"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "네이티브 오디오",
+      "use_when": "모델이 소리를 함께 만들 때만. 무음 모델은 이 트랙 전체가 unsupported다.",
+      "items": [
+        {
+          "id": "MASTER:V-X003",
+          "why": "한 줄 대사와 립싱크"
+        },
+        {
+          "id": "MASTER:V-X018",
+          "why": "두 화자 한국어 대사"
+        },
+        {
+          "id": "MASTER:V-X019",
+          "why": "탭 세 번과 타격음 동기"
+        },
+        {
+          "id": "EV2:I2V-06",
+          "why": "발화 시작의 턱·목 움직임"
+        },
+        {
+          "id": "PRD:PRD-09",
+          "why": "바닥 재질 발소리와 화면 밖 문소리"
+        },
+        {
+          "id": "PRD:PRD-10",
+          "why": "렌즈를 보는 UGC 대사"
+        },
+        {
+          "id": "PRD:PRD-17",
+          "why": "빠른 한국어 발화의 립싱크 한계"
+        }
+      ]
+    }
+  ],
+  "delivery_checks": [
+    {
+      "id": "D1",
+      "check": "실제 길이·해상도·FPS가 요청값과 같다(다르면 실제 값으로 기록하고 별도 조건).",
+      "tool": "qc_video.py --expect-duration --expect-size --expect-fps"
+    },
+    {
+      "id": "D2",
+      "check": "요청하지 않은 문자·로고·워터마크·자막이 없다.",
+      "tool": "정상 속도 관찰 + 원본 해상도 프레임"
+    },
+    {
+      "id": "D3",
+      "check": "시작·끝에 검은 화면·페이드·프레임 고착·얼굴 녹음(morph)이 없다.",
+      "tool": "qc_video.py black_segments·freeze_segments + 첫/끝 1초 관찰"
+    },
+    {
+      "id": "D4",
+      "check": "오디오가 있으면 요청하지 않은 음악·목소리, 클리핑(트루 피크 > -1 dBFS)이 없고, 대사·효과음 오프셋이 합의 기준 안이다(제안: 1프레임 허용, 2~3프레임 보정, 4프레임 이상 재생성).",
+      "tool": "qc_video.py integrated_lufs·true_peak_dbfs + 청취 + localization-audio.md"
+    },
+    {
+      "id": "D5",
+      "check": "중복 프레임 비율(보간·홀드)을 기록한다. 움직이는 장면에서 높으면 실제 움직임 프레임이 적다는 뜻이다. 정지에 가까운 장면은 원래 높게 나오므로 고정 기준선으로 쓰지 않는다.",
+      "tool": "qc_video.py duplicate_frame_ratio"
+    },
+    {
+      "id": "D6",
+      "check": "원본과 업스케일·보간·재인코딩본을 구분해 기록한다.",
+      "tool": "condition.postprocess"
+    },
+    {
+      "id": "D7",
+      "check": "권리·상업 이용: 실존 인물 얼굴·상표·플랫폼 약관·생성 표시(C2PA 등)·음악 라이선스를 확인했다. 품질과 분리된 게이트이며 실패하면 '품질 좋음 / 사용 불가'로 보고한다.",
+      "tool": "commerce-brand.md 체크리스트"
+    }
+  ],
+  "decision_template": {
+    "note": "아래 값은 시험 계약에서 확정할 초기 제안이다. 보편 기준이 아니며 합의 없이 판정에 쓰지 않는다.",
+    "questions": [
+      "납품물은 무엇인가(프리비즈·SNS 소재·광고 파이널·장면 인서트)?",
+      "한 컷에 허용하는 수정 시간과 재생성 횟수는?",
+      "초당 비용 상한과 납기(p90 대기시간) 상한은?",
+      "어떤 트랙의 어떤 항목이 실패하면 그 용도로 쓰지 않는가(게이트)?"
+    ],
+    "suggested_initial_gates": [
+      {
+        "track": "smoke",
+        "proposal": "8개 중 모드별 대표 항목(T2V·I2V·R2V)에서 3회 중 1회 이상 핵심 통과가 없으면 해당 모드는 다음 단계로 넘기지 않는다."
+      },
+      {
+        "track": "ad-product",
+        "proposal": "EV2:I2V-01과 PRD:PRD-12는 게이트로 둔다. 제품 형태·색이 깨지면 다른 점수와 무관하게 제품 파이널 용도 보류."
+      },
+      {
+        "track": "narrative",
+        "proposal": "PRD:PRD-03·PRD:PRD-04 중 하나라도 3회 모두 실패하면 편집용 장면 생성 용도 보류."
+      },
+      {
+        "track": "post-v2v",
+        "proposal": "source_preservation 중앙값이 2 이하이면 편집 도구 용도 보류(편집 이행 점수와 상쇄하지 않음)."
+      }
+    ],
+    "budget_rules": [
+      "예산 배분 제안: 파일럿 10% · 본 비교 50% · 확인 25% · 예비 15%(cost-yield.md).",
+      "채택률 10% 미만 조건이 두 세트 연속이면 그 모델·프롬프트 조합을 멈춘다.",
+      "같은 프롬프트를 4회 이상 반복하지 않고 조건을 바꾼다.",
+      "예산의 70%를 쓰고 채택이 0이면 멈추고 중간 보고한다."
+    ]
+  },
+  "selection_rules": [
+    "한 세트에 같은 중복 묶음(redundancy_clusters)의 항목을 두 개 이상 넣지 않는다. 같은 능력을 두 번 재면 세트가 작을수록 그 능력이 과대 대표된다.",
+    "low_value 항목은 그 목적이 명시된 요청에서만 넣는다.",
+    "conflicts 항목은 원문 그대로 재현할 때 모순을 기록하고, 실무 비교에는 수정본을 새 버전 ID로 쓴다.",
+    "직접 고른 세트와 팩 개정은 각 항목을 1회 파일럿한 뒤, 모든 후보가 같은 판정인 항목을 스트레스 판으로 교체한다. 고정 팩 실행에서는 항목을 빼지 않고 천장·바닥 표시만 한 뒤 다음 팩 버전에서 교체한다(discrimination-design.md).",
+    "신규 테스트에는 '이 테스트가 가르는 두 실패 모드'(discriminator)를 반드시 적는다."
+  ],
+  "redundancy_clusters": [
+    {
+      "id": "cloth_wind",
+      "name": "바람·회전에 날리는 천",
+      "representative": [
+        "EV2:T2V-10",
+        "MASTER:V-I042"
+      ],
+      "members": [
+        "MASTER:V-T016",
+        "MASTER:V-T027",
+        "MASTER:V-T038",
+        "MASTER:V-T057",
+        "MASTER:V-T067",
+        "MASTER:V-I011",
+        "MASTER:V-I042",
+        "EV2:T2V-02",
+        "EV2:T2V-10"
+      ]
+    },
+    {
+      "id": "fast_spin",
+      "name": "고속 회전·스핀",
+      "representative": [
+        "MASTER:V-T049",
+        "MASTER:V-T020"
+      ],
+      "members": [
+        "MASTER:V-T010",
+        "MASTER:V-T020",
+        "MASTER:V-T039",
+        "MASTER:V-T049",
+        "MASTER:V-T060",
+        "MASTER:V-I014",
+        "MASTER:V-I044",
+        "MASTER:V-X008"
+      ]
+    },
+    {
+      "id": "occlusion_reappear",
+      "name": "가림 뒤 재등장",
+      "representative": [
+        "MASTER:V-I025",
+        "MASTER:V-R024"
+      ],
+      "members": [
+        "MASTER:V-I015",
+        "MASTER:V-I025",
+        "MASTER:V-I035",
+        "MASTER:V-I055",
+        "MASTER:V-R005",
+        "MASTER:V-R015",
+        "MASTER:V-R024",
+        "EV2:I2V-17"
+      ]
+    },
+    {
+      "id": "restrained_emotion",
+      "name": "억누른 감정·작은 안도",
+      "representative": [
+        "MASTER:V-T003",
+        "MASTER:V-T053"
+      ],
+      "members": [
+        "MASTER:V-T003",
+        "MASTER:V-T013",
+        "MASTER:V-T023",
+        "MASTER:V-T043",
+        "MASTER:V-T053",
+        "MASTER:V-T064",
+        "MASTER:V-I010",
+        "MASTER:V-I020",
+        "MASTER:V-I058",
+        "MASTER:V-T080",
+        "EV2:T2V-21",
+        "EV2:T2V-22",
+        "EV2:I2V-05"
+      ]
+    },
+    {
+      "id": "perfume_product",
+      "name": "향수병 제품(품목 편중)",
+      "representative": [
+        "MASTER:V-R004",
+        "MASTER:V-I021"
+      ],
+      "members": [
+        "MASTER:V-T045",
+        "MASTER:V-T072",
+        "MASTER:V-I021",
+        "MASTER:V-R004",
+        "MASTER:V-R023",
+        "MASTER:V-R027",
+        "MASTER:V-R034",
+        "MASTER:V-R039"
+      ]
+    },
+    {
+      "id": "cup_grasp",
+      "name": "컵·찻잔 집기와 옮기기",
+      "representative": [
+        "MASTER:V-I009",
+        "MASTER:V-T021"
+      ],
+      "members": [
+        "MASTER:V-T021",
+        "MASTER:V-I009",
+        "MASTER:V-X005"
+      ]
+    },
+    {
+      "id": "first_last_frame",
+      "name": "첫·끝 프레임 보간",
+      "representative": [
+        "MASTER:V-X005",
+        "EV2:I2V-32"
+      ],
+      "members": [
+        "MASTER:V-X001",
+        "MASTER:V-X004",
+        "MASTER:V-X005",
+        "MASTER:V-X006",
+        "EV2:I2V-32"
+      ]
+    },
+    {
+      "id": "multiview_identity",
+      "name": "정면→측면→후면 정체성",
+      "representative": [
+        "MASTER:V-R002"
+      ],
+      "members": [
+        "MASTER:V-R002",
+        "MASTER:V-R007",
+        "MASTER:V-R033",
+        "EV2:R2V-13"
+      ]
+    },
+    {
+      "id": "orbit_parallax",
+      "name": "고정 피사체 orbit·시차",
+      "representative": [
+        "MASTER:V-T024",
+        "MASTER:V-I018"
+      ],
+      "members": [
+        "MASTER:V-T015",
+        "MASTER:V-T024",
+        "MASTER:V-T054",
+        "MASTER:V-I018",
+        "EV2:T2V-36"
+      ]
+    },
+    {
+      "id": "instrument",
+      "name": "악기 연주",
+      "representative": [
+        "EV2:T2V-24"
+      ],
+      "members": [
+        "MASTER:V-T075",
+        "MASTER:V-I039",
+        "EV2:T2V-24"
+      ]
+    },
+    {
+      "id": "korean_one_line",
+      "name": "한국어 한 줄 대사",
+      "representative": [
+        "MASTER:V-X020"
+      ],
+      "members": [
+        "MASTER:V-X003",
+        "MASTER:V-X020"
+      ]
+    }
+  ],
+  "low_value": [
+    {
+      "id": "EV2:T2V-16",
+      "reason": "원문이 '기대 안 함'으로 둔 다상 유체. 실패 방식 연구 외에는 납품 판단에 정보가 없다."
+    },
+    {
+      "id": "EV2:T2V-17",
+      "reason": "뉴턴 진자 '반복' 횟수 미지정으로 판정 불가 요소가 있고 제작 빈도가 낮다."
+    },
+    {
+      "id": "EV2:T2V-14",
+      "reason": "한 클립에 두 사건(자석 결합·철가루 배열)이 섞여 원인 분리가 안 되고 교육 영상 외 수요가 적다."
+    },
+    {
+      "id": "EV2:T2V-43",
+      "reason": "스플릿 디옵터는 특수 렌즈 연출. 해당 연출이 목적일 때만."
+    },
+    {
+      "id": "EV2:T2V-44",
+      "reason": "롤링 셔터 결함 재현. 결함 연출이 목적일 때만."
+    },
+    {
+      "id": "EV2:T2V-56",
+      "reason": "방송 뉴스 그래픽은 실존 방송 사칭 위험이 있고 그래픽은 보통 후반 작업이다."
+    },
+    {
+      "id": "EV2:T2V-63",
+      "reason": "일본어 간판. 해당 시장 소재일 때만."
+    },
+    {
+      "id": "EV2:T2V-64",
+      "reason": "중국어 간판. 해당 시장 소재일 때만."
+    },
+    {
+      "id": "EV2:T2V-66",
+      "reason": "자막은 대개 후반 작업. 모델이 자막을 스스로 넣는지 진단할 때만."
+    },
+    {
+      "id": "EV2:R2V-12",
+      "reason": "상충 참조의 '기대 안 함' 진단. 참조 충돌 연구 외에는 제외."
+    },
+    {
+      "id": "EV2:V2V-36",
+      "reason": "원문이 '기대 안 함'으로 둔 얼굴만 교체. 실존 인물 얼굴 교체는 권리·동의 확인이 선행되어야 한다."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "EV2:T2V-06",
+      "issue": "'shatters in real time at 240fps' — 실시간과 240fps 고속 촬영(슬로모션)이 충돌한다.",
+      "fix_suggestion": "목적에 따라 'shatters in slow motion, as if filmed at 240fps' 또는 'shatters in real time' 중 하나로 고친 새 버전 ID를 쓴다."
+    },
+    {
+      "id": "EV2:T2V-47",
+      "issue": "'Static' 과 'slight handheld drift' 를 함께 요구한다.",
+      "fix_suggestion": "고정 카메라 또는 핸드헬드 중 하나만 남긴다."
+    },
+    {
+      "id": "EV2:T2V-14",
+      "issue": "자석 결합과 철가루 배열 두 사건을 한 테이크에 요구한다.",
+      "fix_suggestion": "두 시험으로 나누거나 철가루 배열만 남긴다."
+    },
+    {
+      "id": "EV2:T2V-17",
+      "issue": "'repeatedly' 의 반복 횟수가 없어 통과 기준이 모호하다.",
+      "fix_suggestion": "'exactly three collisions'처럼 횟수를 지정한다."
+    }
+  ]
+}
