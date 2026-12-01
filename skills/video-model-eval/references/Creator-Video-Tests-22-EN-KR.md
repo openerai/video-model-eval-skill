@@ -1,6 +1,6 @@
 # 크리에이터 비디오 모델 비교 테스트 22선
 
-**영문·한글 프롬프트 페어 · v1.0**
+**영문·한글 프롬프트 페어 · v1.1**
 
 각 언어 블록은 독립된 입력이다. 한 번에 한 언어만 복사한다. 모델 비교에서는 언어도 고정한다. 언어 이행력 자체를 비교할 때만 다른 조건을 그대로 두고 EN/KR을 바꾼다. 02의 발화는 두 버전 모두 한국어다.
 
@@ -49,13 +49,13 @@ T2V + 음성 / 제작 / 9:16 / 10초 · 핵심 평가 **화자 분리**
 **영상 EN**
 
 `````text
-A young reporter in a navy jacket and a florist in a green apron share a waist-up two-shot outside a closing flower stall in Seoul. Both mouths and the small handheld microphone are visible. The reporter holds the mic near her own mouth and asks in Korean, “첫 월급으로 뭐 샀어요?” She moves it to the florist and waits. He glances at the flowers, then answers softly, “엄마 운동화요.” Only after his last syllable does she lower the mic and smile. Locked camera, quiet street ambience, distinct voices, room for the pause. No captions or background speech.
+A young reporter in a navy jacket and a florist in a green apron share a waist-up two-shot outside a closing flower stall in Seoul. Both mouths and the small handheld microphone are visible. The reporter holds the mic near her own mouth and asks in Korean, “첫 월급으로 뭐 샀어요?” She moves it to the florist and waits. He glances at the flowers, then answers softly, “엄마 운동화요.” Only after his last syllable does she lower the mic and smile. Locked camera, quiet street ambience, distinct voices, room for the pause. No captions or background speech. The reporter’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **영상 KR**
 
 `````text
-서울의 꽃집이 문을 닫을 무렵. 남색 재킷의 여성 리포터와 초록 앞치마의 남성 플로리스트를 허리 위 투샷으로 잡는다. 두 사람의 입과 작은 마이크가 모두 보인다. 리포터가 자기 입에 마이크를 대고 “첫 월급으로 뭐 샀어요?”라고 묻는다. 마이크를 플로리스트에게 건네듯 가까이 대고 기다린다. 그가 꽃을 잠깐 본 뒤 낮은 목소리로 “엄마 운동화요.”라고 답한다. 마지막 음절이 끝나면 리포터가 마이크를 내리며 웃는다. 카메라는 고정한다. 조용한 거리 소리, 구별되는 두 목소리, 대답 전 짧은 여백. 자막과 배경 대화는 없다.
+서울의 꽃집이 문을 닫을 무렵. 남색 재킷의 여성 리포터와 초록 앞치마의 남성 플로리스트를 허리 위 투샷으로 잡는다. 두 사람의 입과 작은 마이크가 모두 보인다. 리포터가 자기 입에 마이크를 대고 “첫 월급으로 뭐 샀어요?”라고 묻는다. 마이크를 플로리스트에게 건네듯 가까이 대고 기다린다. 그가 꽃을 잠깐 본 뒤 낮은 목소리로 “엄마 운동화요.”라고 답한다. 마지막 음절이 끝나면 리포터가 마이크를 내리며 웃는다. 카메라는 고정한다. 조용한 거리 소리, 구별되는 두 목소리, 대답 전 짧은 여백. 자막과 배경 대화는 없다. 여성 리포터의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **통과 조건** · 두 대사 원문과 화자 일치 / 답변 뒤 마이크 하강·미소
@@ -101,25 +101,25 @@ I2V / 진단 / 9:16 / 10초 · 핵심 평가 **미세 표정의 순서**
 **첫 프레임 이미지 · EN**
 
 `````text
-Tight eye-level portrait of an adult woman waiting for a call at a kitchen table at night. Slight tension in her lower eyelids, lips gently pressed, gaze just below lens toward a laptop. Warm side light and a quiet unfocused background. Neutral mouth corners.
+Tight eye-level portrait of an adult woman waiting for a call at a kitchen table at night. Slight tension in her lower eyelids, lips gently pressed, gaze just below lens toward a laptop. Warm side light and a quiet unfocused background. Neutral mouth corners. The woman’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **첫 프레임 이미지 · KR**
 
 `````text
-밤의 주방 식탁에서 통화 연결을 기다리는 성인 여성. 눈높이 클로즈업. 아래 눈꺼풀에 약간의 긴장, 가볍게 다문 입술과 중립적인 입꼬리. 렌즈 바로 아래 노트북을 본다. 따뜻한 측광, 흐릿하고 고요한 배경.
+밤의 주방 식탁에서 통화 연결을 기다리는 성인 여성. 눈높이 클로즈업. 아래 눈꺼풀에 약간의 긴장, 가볍게 다문 입술과 중립적인 입꼬리. 렌즈 바로 아래 노트북을 본다. 따뜻한 측광, 흐릿하고 고요한 배경. 여성의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **영상 EN**
 
 `````text
-Stay on her face for the entire take. For the first beat she watches the blank screen with her breath held. Her eyes settle on one point just below the lens as she recognizes the caller. The lower lids soften; a small exhale parts her lips. Only then does one corner of her mouth lift, followed by the other. Hold the shy smile for a beat. Keep her head almost still, the same skin texture and window catchlight throughout.
+Stay on her face for the entire take. For the first beat she watches the blank screen with her breath held. Her eyes settle on one point just below the lens as she recognizes the caller. The lower lids soften; a small exhale parts her lips. Only then does one corner of her mouth lift, followed by the other. Hold the shy smile for a beat. Keep her head almost still, the same skin texture and window catchlight throughout. Preserve her facial features throughout; no new facial moles appear.
 `````
 
 **영상 KR**
 
 `````text
-얼굴을 한 테이크로 지켜본다. 처음에는 숨을 죽이고 빈 화면을 바라본다. 상대를 알아보는 순간 시선이 렌즈 바로 아래 한 점에 멎는다. 아래 눈꺼풀의 힘이 풀리고, 숨을 작게 내쉬며 입술이 벌어진다. 그제야 한쪽 입꼬리가 살짝 올라가고 다른 쪽이 따라온다. 수줍은 미소에 잠시 머문다. 머리는 거의 움직이지 않고 피부 결, 눈동자에 비친 창빛을 유지한다.
+얼굴을 한 테이크로 지켜본다. 처음에는 숨을 죽이고 빈 화면을 바라본다. 상대를 알아보는 순간 시선이 렌즈 바로 아래 한 점에 멎는다. 아래 눈꺼풀의 힘이 풀리고, 숨을 작게 내쉬며 입술이 벌어진다. 그제야 한쪽 입꼬리가 살짝 올라가고 다른 쪽이 따라온다. 수줍은 미소에 잠시 머문다. 머리는 거의 움직이지 않고 피부 결, 눈동자에 비친 창빛을 유지한다. 장면 내내 얼굴 특징을 유지하고 새 점이 생기지 않게 한다.
 `````
 
 **통과 조건** · 시선 고정 뒤 눈가와 입꼬리가 순서대로 풀림 / 끝까지 같은 얼굴
@@ -283,13 +283,13 @@ Animate the illustrated dancer using the supplied performance clip as the timing
 **영상 EN**
 
 `````text
-Exactly three shots at one cafe table. Shot 1, medium two-shot: the woman in charcoal sits screen left, the man in cream screen right. She places a silver ring on the wood beside the blue saucer, releases it, withdraws her hand. Shot 2, close on the man from the same side of the conversation axis: he looks down toward screen left, draws a breath, and begins reaching. Shot 3, return to the original two-shot: his reaching hand enters the space beside the blue saucer and stops just short of the ring. Maintain the same window light, seats, sleeves and ring position across the two cuts.
+Exactly three shots at one cafe table. Shot 1, medium two-shot: the woman in charcoal sits screen left, the man in cream screen right. She places a silver ring on the wood beside the blue saucer, releases it, withdraws her hand. Shot 2, close on the man from the same side of the conversation axis: he looks down toward screen left, draws a breath, and begins reaching. Shot 3, return to the original two-shot: his reaching hand enters the space beside the blue saucer and stops just short of the ring. Maintain the same window light, seats, sleeves and ring position across the two cuts. The woman’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **영상 KR**
 
 `````text
-하나의 카페 테이블에서 정확히 세 컷. 첫 컷은 미디엄 투샷. 짙은 회색 옷의 여성은 화면 왼쪽, 크림색 옷의 남성은 오른쪽에 앉아 있다. 여성이 파란 컵받침 옆 나무 테이블에 은반지를 놓고 손을 떼어 거둔다. 두 번째 컷은 대화축의 같은 쪽에서 본 남성 클로즈업. 화면 왼쪽 아래를 보고 숨을 들이쉰 뒤 손을 뻗기 시작한다. 세 번째 컷은 첫 투샷으로 돌아온다. 남성의 손이 파란 받침 옆으로 들어와 반지에 닿기 직전에 멈춘다. 두 번의 컷 전환에서도 창빛·좌석·소매·반지 위치가 이어진다.
+하나의 카페 테이블에서 정확히 세 컷. 첫 컷은 미디엄 투샷. 짙은 회색 옷의 여성은 화면 왼쪽, 크림색 옷의 남성은 오른쪽에 앉아 있다. 여성이 파란 컵받침 옆 나무 테이블에 은반지를 놓고 손을 떼어 거둔다. 두 번째 컷은 대화축의 같은 쪽에서 본 남성 클로즈업. 화면 왼쪽 아래를 보고 숨을 들이쉰 뒤 손을 뻗기 시작한다. 세 번째 컷은 첫 투샷으로 돌아온다. 남성의 손이 파란 받침 옆으로 들어와 반지에 닿기 직전에 멈춘다. 두 번의 컷 전환에서도 창빛·좌석·소매·반지 위치가 이어진다. 여성의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **통과 조건** · 정확히 세 컷, 시선·좌우 관계 유지 / 반지와 받침 위치, 뻗는 손 주인 유지
@@ -393,25 +393,25 @@ I2V / 제작 / 16:9 / 10초 · 핵심 평가 **두 주체의 반응 타이밍**
 **첫 프레임 이미지 · EN**
 
 `````text
-Wide lateral two-shot on a frozen plain. On the left, a teenage East Asian traveler in a weathered layered coat with snow on her shoulders and frost on her lashes. On the right, a huge white tiger stands side-on facing her across six metres of untouched snow. All feet and paws visible, eye lines meet, fine spindrift crossing the gap.
+Wide lateral two-shot on a frozen plain. On the left, a teenage East Asian traveler in a weathered layered coat with snow on her shoulders and frost on her lashes. On the right, a huge white tiger stands side-on facing her across six metres of untouched snow. All feet and paws visible, eye lines meet, fine spindrift crossing the gap. The traveler’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **첫 프레임 이미지 · KR**
 
 `````text
-얼어붙은 평야의 측면 와이드 투샷. 왼쪽에는 낡은 겹옷을 입은 동아시아 십 대 여행자. 어깨에는 눈이 쌓이고 속눈썹에는 서리가 맺혔다. 오른쪽에는 거대한 백호가 옆모습으로 소녀를 향해 서 있다. 둘 사이에는 발자국 없는 눈밭 6미터. 발과 앞발, 서로 마주 보는 시선이 보이고 가는 눈발이 사이를 가로지른다.
+얼어붙은 평야의 측면 와이드 투샷. 왼쪽에는 낡은 겹옷을 입은 동아시아 십 대 여행자. 어깨에는 눈이 쌓이고 속눈썹에는 서리가 맺혔다. 오른쪽에는 거대한 백호가 옆모습으로 소녀를 향해 서 있다. 둘 사이에는 발자국 없는 눈밭 6미터. 발과 앞발, 서로 마주 보는 시선이 보이고 가는 눈발이 사이를 가로지른다. 소녀의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **영상 EN**
 
 `````text
-Hold the distance between them. The tiger draws breath, lifts its muzzle and opens its jaws into a single sustained roar. A cloud of breath rolls sideways in the crosswind; its front paws remain planted. The traveler holds its gaze through the intake, then recoils one short step only after the jaws open. Powder compresses beneath her rear boot. End in the same wide shot with both still facing each other, snow caught on her shoulders.
+Hold the distance between them. The tiger draws breath, lifts its muzzle and opens its jaws into a single sustained roar. A cloud of breath rolls sideways in the crosswind; its front paws remain planted. The traveler holds its gaze through the intake, then recoils one short step only after the jaws open. Powder compresses beneath her rear boot. End in the same wide shot with both still facing each other, snow caught on her shoulders. Preserve her facial features throughout; no new facial moles appear.
 `````
 
 **영상 KR**
 
 `````text
-둘 사이 거리를 유지한다. 백호가 숨을 들이마시고 주둥이를 들어 입을 크게 벌리며 길게 한 번 포효한다. 입김이 옆바람에 밀려가고 앞발은 눈밭에 단단히 붙어 있다. 소녀는 백호가 숨을 들이마시는 동안 그 눈을 바라보다가, 입을 벌린 뒤에야 한 걸음 짧게 물러난다. 뒤쪽 장화 밑에서 가루눈이 눌린다. 같은 와이드 숏에서 둘이 여전히 서로를 향하고 소녀의 어깨에 눈이 쌓인 모습으로 끝낸다.
+둘 사이 거리를 유지한다. 백호가 숨을 들이마시고 주둥이를 들어 입을 크게 벌리며 길게 한 번 포효한다. 입김이 옆바람에 밀려가고 앞발은 눈밭에 단단히 붙어 있다. 소녀는 백호가 숨을 들이마시는 동안 그 눈을 바라보다가, 입을 벌린 뒤에야 한 걸음 짧게 물러난다. 뒤쪽 장화 밑에서 가루눈이 눌린다. 같은 와이드 숏에서 둘이 여전히 서로를 향하고 소녀의 어깨에 눈이 쌓인 모습으로 끝낸다. 장면 내내 얼굴 특징을 유지하고 새 점이 생기지 않게 한다.
 `````
 
 **통과 조건** · 포효 전후 호랑이 앞발 고정 / 포효 시작 뒤 소녀가 한 발 후퇴
@@ -543,25 +543,25 @@ A와 B 모두 눈높이와 인물 크기, 실제 장면 치수를 맞춘다. 카
 **영상 A · 24mm · EN**
 
 `````text
-A woman in a rust coat stands on a quiet platform at blue hour. A round station clock is five metres behind her; identical pillars recede along the platform. Eye-level frontal portrait, top of hair to chin occupies one third of frame height, eyes on the upper third. Use a 24 mm full-frame-equivalent lens from close range; position the camera to meet the framing. Keep the clock face and pillar edges legible in deep focus. She blinks once and remains on her mark. Locked shot, natural evening light.
+A woman in a rust coat stands on a quiet platform at blue hour. A round station clock is five metres behind her; identical pillars recede along the platform. Eye-level frontal portrait, top of hair to chin occupies one third of frame height, eyes on the upper third. Use a 24 mm full-frame-equivalent lens from close range; position the camera to meet the framing. Keep the clock face and pillar edges legible in deep focus. She blinks once and remains on her mark. Locked shot, natural evening light. The woman’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **영상 A · 24mm · KR**
 
 `````text
-해 질 무렵 조용한 플랫폼에 적갈색 코트의 여성이 서 있다. 5미터 뒤에는 둥근 역 시계, 플랫폼을 따라 같은 모양의 기둥이 줄지어 있다. 눈높이 정면 초상. 머리 꼭대기부터 턱까지가 화면 높이의 3분의 1, 눈은 위쪽 3분할선에 위치한다. 풀프레임 환산 24mm 렌즈로 가까운 거리에서 이 구도를 맞춘다. 깊은 초점으로 시계 문자판과 기둥 모서리가 읽히게 한다. 여성이 한 번 눈을 깜박이고 제자리에 머문다. 고정 숏, 자연스러운 저녁빛.
+해 질 무렵 조용한 플랫폼에 적갈색 코트의 여성이 서 있다. 5미터 뒤에는 둥근 역 시계, 플랫폼을 따라 같은 모양의 기둥이 줄지어 있다. 눈높이 정면 초상. 머리 꼭대기부터 턱까지가 화면 높이의 3분의 1, 눈은 위쪽 3분할선에 위치한다. 풀프레임 환산 24mm 렌즈로 가까운 거리에서 이 구도를 맞춘다. 깊은 초점으로 시계 문자판과 기둥 모서리가 읽히게 한다. 여성이 한 번 눈을 깜박이고 제자리에 머문다. 고정 숏, 자연스러운 저녁빛. 여성의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **영상 B · 85mm · EN**
 
 `````text
-A woman in a rust coat stands on a quiet platform at blue hour. A round station clock is five metres behind her; identical pillars recede along the platform. Eye-level frontal portrait, top of hair to chin occupies one third of frame height, eyes on the upper third. Use a 85 mm full-frame-equivalent lens from farther back; position the camera to meet the framing. Keep the clock face and pillar edges legible in deep focus. She blinks once and remains on her mark. Locked shot, natural evening light.
+A woman in a rust coat stands on a quiet platform at blue hour. A round station clock is five metres behind her; identical pillars recede along the platform. Eye-level frontal portrait, top of hair to chin occupies one third of frame height, eyes on the upper third. Use a 85 mm full-frame-equivalent lens from farther back; position the camera to meet the framing. Keep the clock face and pillar edges legible in deep focus. She blinks once and remains on her mark. Locked shot, natural evening light. The woman’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **영상 B · 85mm · KR**
 
 `````text
-해 질 무렵 조용한 플랫폼에 적갈색 코트의 여성이 서 있다. 5미터 뒤에는 둥근 역 시계, 플랫폼을 따라 같은 모양의 기둥이 줄지어 있다. 눈높이 정면 초상. 머리 꼭대기부터 턱까지가 화면 높이의 3분의 1, 눈은 위쪽 3분할선에 위치한다. 풀프레임 환산 85mm 렌즈로 더 먼 거리에서 이 구도를 맞춘다. 깊은 초점으로 시계 문자판과 기둥 모서리가 읽히게 한다. 여성이 한 번 눈을 깜박이고 제자리에 머문다. 고정 숏, 자연스러운 저녁빛.
+해 질 무렵 조용한 플랫폼에 적갈색 코트의 여성이 서 있다. 5미터 뒤에는 둥근 역 시계, 플랫폼을 따라 같은 모양의 기둥이 줄지어 있다. 눈높이 정면 초상. 머리 꼭대기부터 턱까지가 화면 높이의 3분의 1, 눈은 위쪽 3분할선에 위치한다. 풀프레임 환산 85mm 렌즈로 더 먼 거리에서 이 구도를 맞춘다. 깊은 초점으로 시계 문자판과 기둥 모서리가 읽히게 한다. 여성이 한 번 눈을 깜박이고 제자리에 머문다. 고정 숏, 자연스러운 저녁빛. 여성의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **통과 조건** · 같은 얼굴 크기에서 B의 시계가 상대적으로 크게 보임 / B에서 배경 기둥 간격의 원근 압축을 읽을 수 있음
@@ -651,25 +651,25 @@ I2V / 스트레스 / 9:16 / 10초 · 핵심 평가 **동시 돌리·화각 변�
 **첫 프레임 이미지 · EN**
 
 `````text
-Chest-up frontal portrait of a lone commuter on an empty station platform. Face centered, hairline and chin clearly framed. A large readable analog clock and a row of straight pillars recede behind her. Compressed telephoto perspective, deep focus, level horizon.
+Chest-up frontal portrait of a lone commuter on an empty station platform. Face centered, hairline and chin clearly framed. A large readable analog clock and a row of straight pillars recede behind her. Compressed telephoto perspective, deep focus, level horizon. The commuter’s face has natural skin texture and no visible moles or beauty marks.
 `````
 
 **첫 프레임 이미지 · KR**
 
 `````text
-빈 역 승강장에 혼자 선 승객의 정면 가슴 위 초상. 얼굴은 중앙, 머리선과 턱이 분명하게 보인다. 뒤로 큰 아날로그 시계와 직선 기둥 열이 이어진다. 압축된 망원 원근감, 깊은 초점, 수평선은 반듯하다.
+빈 역 승강장에 혼자 선 승객의 정면 가슴 위 초상. 얼굴은 중앙, 머리선과 턱이 분명하게 보인다. 뒤로 큰 아날로그 시계와 직선 기둥 열이 이어진다. 압축된 망원 원근감, 깊은 초점, 수평선은 반듯하다. 여성 승객의 얼굴은 자연스러운 피부 결을 살리고 점이나 미인점은 보이지 않게 한다.
 `````
 
 **영상 EN**
 
 `````text
-The commuter stands absolutely still. Dolly straight toward her while continuously zooming out from a longer to a wider field of view. Counterbalance the two moves so her hairline and chin stay at nearly the same heights in frame. Behind her, the distant station clock becomes smaller relative to her head and the line of pillars appears to stretch away. Keep their edges straight, the horizon level and the focal plane on her eyes. Ease both moves to a simultaneous stop and hold.
+The commuter stands absolutely still. Dolly straight toward her while continuously zooming out from a longer to a wider field of view. Counterbalance the two moves so her hairline and chin stay at nearly the same heights in frame. Behind her, the distant station clock becomes smaller relative to her head and the line of pillars appears to stretch away. Keep their edges straight, the horizon level and the focal plane on her eyes. Ease both moves to a simultaneous stop and hold. Preserve her facial features throughout; no new facial moles appear.
 `````
 
 **영상 KR**
 
 `````text
-승객이 꼼짝하지 않고 서 있다. 카메라는 승객을 향해 곧게 전진하면서 동시에 망원 쪽에서 넓은 화각으로 연속 줌아웃한다. 두 움직임을 상쇄해 화면에서 머리선과 턱의 높이를 거의 일정하게 맞춘다. 뒤쪽의 먼 시계는 머리보다 상대적으로 작아지고 기둥 줄은 멀리 늘어나는 듯 보인다. 모서리는 곧게, 수평선은 반듯하게 두고 초점은 눈에 둔다. 전진과 줌아웃을 동시에 부드럽게 끝내고 그 구도를 유지한다.
+승객이 꼼짝하지 않고 서 있다. 카메라는 승객을 향해 곧게 전진하면서 동시에 망원 쪽에서 넓은 화각으로 연속 줌아웃한다. 두 움직임을 상쇄해 화면에서 머리선과 턱의 높이를 거의 일정하게 맞춘다. 뒤쪽의 먼 시계는 머리보다 상대적으로 작아지고 기둥 줄은 멀리 늘어나는 듯 보인다. 모서리는 곧게, 수평선은 반듯하게 두고 초점은 눈에 둔다. 전진과 줌아웃을 동시에 부드럽게 끝내고 그 구도를 유지한다. 장면 내내 얼굴 특징을 유지하고 새 점이 생기지 않게 한다.
 `````
 
 **통과 조건** · 머리 높이는 거의 고정 / 시계는 얼굴 대비 작아지고 기둥 직선 유지
