@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 
 const USAGE = [
-  '검색:   --source master|v2|prd|applied|all [--mode I2V] [--axis contact] [--tier A] [--query 텍스트] [--id ID] [--limit 20] [--compact]',
+  '검색:   --source master|v2|prd|creator|applied|all [--mode I2V] [--axis contact] [--tier A] [--query 텍스트] [--id ID] [--limit 20] [--compact]',
   '팩:     --list-packs | --pack narrative [--estimate --repeats 3 --models 2 --price-per-second 0.12 --budget 300] [--compact]',
   '프리셋: --list-presets | --preset "첫 비교 12개"',
   '점검:   --check-ids MASTER:V-T001,EV2:T2V-20,...'
@@ -27,19 +27,38 @@ function parse(argv) {
 }
 
 const ref = name => JSON.parse(fs.readFileSync(path.join(__dirname, '../references', name), 'utf8'));
+// Read the published bilingual recipes directly so search and documentation stay in sync.
+function creatorRows() {
+  const file = 'Creator-Video-Tests-22-EN-KR.md';
+  const document = fs.readFileSync(path.join(__dirname, '../references', file), 'utf8');
+  const tiers = { '진단': 'A', '제작': 'B', '스트레스': 'C' };
+  const axes = ['motion', 'audio', 'text', 'acting', 'instruction', 'camera', 'physics', 'reference',
+    'motion', 'continuity', 'edit_fidelity', 'continuity', 'continuity', 'acting', 'visual', 'physics',
+    'instruction', 'camera', 'camera', 'temporal', 'reference', 'camera'];
+  return document.split(/^## /m).slice(1).map(section => {
+    const [heading, metadata] = section.trim().split(/\n\s*\n/, 2);
+    const [id, ...title] = heading.split(' ');
+    const [mode, tier, aspect_ratio, duration] = metadata.split(' / ');
+    return { ns: 'CREATOR', id, r: { title: title.join(' '), mode: mode.split(' ')[0],
+      input_mode: mode, tier: tiers[tier], aspect_ratio, duration_seconds: parseInt(duration, 10),
+      primary_axis: axes[Number(id) - 1], clip_count: id === '19' ? 2 : 1,
+      status: 'designed_not_executed', source_body: section.trim() } };
+  });
+}
 let cache = null;
 function load() {
   if (cache) return cache;
   const master = ref('catalog-master-200.json'), v2 = ref('catalog-v2-170.json'), prd = ref('catalog-production-gap.json');
   const applied = ref('applied-observations.json'), pack = ref('production-pack.json');
   const rows = {
+    creator: creatorRows(),
     master: master.cases.map(r => ({ ns: 'MASTER', id: r.case_id, r })),
     v2: v2.cases.map(r => ({ ns: 'EV2', id: r.test_id, r })),
     prd: prd.cases.map(r => ({ ns: 'PRD', id: r.case_id, r })),
     applied: applied.records.map(r => ({ ns: 'APPLIED', id: r.run_key, r: { ...r, mode_inferred: r.mode ?? inferMode(r.input) } }))
   };
   const index = new Map();
-  for (const key of ['master', 'v2', 'prd']) for (const row of rows[key]) index.set(`${row.ns}:${row.id}`, row);
+  for (const key of ['master', 'v2', 'prd', 'creator']) for (const row of rows[key]) index.set(`${row.ns}:${row.id}`, row);
   return (cache = { master, rows, index, pack });
 }
 
@@ -136,7 +155,7 @@ function checkIds(ids) {
 function main() {
   const o = parse(process.argv.slice(2));
   const data = load();
-  const limit = o.limit ? positive(o.limit, 'limit', { max: 400 }) : 20;
+  const limit = o.limit ? positive(o.limit, 'limit', { max: 500 }) : 20;
   let result;
   if (o['list-packs']) {
     result = { pack_version: data.pack.version, tracks: data.pack.tracks.map(t => ({ id: t.id, name: t.name, items: t.items.length, use_when: t.use_when })) };
@@ -162,8 +181,8 @@ function main() {
     if (o.estimate) result.estimate = estimate(rows, o, data.pack.default_repeats);
     result.redundancy_check = checkIds(ids);
   } else {
-    const sources = o.source === 'all' ? ['master', 'v2', 'prd'] : [o.source || 'master'];
-    if (sources.some(s => !data.rows[s])) throw Error('source는 master/v2/prd/applied/all');
+    const sources = o.source === 'all' ? ['master', 'v2', 'prd', 'creator'] : [o.source || 'master'];
+    if (sources.some(s => !data.rows[s])) throw Error('source는 master/v2/prd/creator/applied/all');
     const q = o.query?.toLowerCase(), axis = o.axis?.toUpperCase(), mode = o.mode?.toUpperCase(), tier = o.tier?.toUpperCase();
     const matches = sources.flatMap(s => data.rows[s]).filter(row => {
       const r = row.r;

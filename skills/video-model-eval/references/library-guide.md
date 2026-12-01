@@ -4,6 +4,7 @@
 
 | 자료 | 용도 |
 |---|---|
+| [크리에이터 비교 22선](Creator-Video-Tests-22-EN-KR.md) | SNS 제작 장면, 영문·한글 실행 블록, 입력 준비와 관찰 기준. CREATOR:01–22 |
 | [현업 코어 팩](production-pack.md) · [JSON](production-pack.json) | 용도별 고정 선택 7트랙, 공통 납품 검사 D1~D6, 도입 판정 양식, 중복 묶음·저가치·모순 목록 |
 | [MASTER 200](catalog-master-200.json) | 역할별 참조 18개, 평가 조건·실패 징후·영문 프롬프트·입력 준비·A/B 설계, 프리셋 3종 |
 | [EV2 170](catalog-v2-170.json) | 물리·퍼포먼스·광학·장르·문자·V2V 편집의 T1~T4 원문 |
@@ -21,6 +22,8 @@ MASTER의 source.original_file 경로는 원래 프로젝트의 출처 포인터
 Node.js가 필요하다. 출력은 원본 레코드이며 생성 명령이 아니다.
 
 ```text
+node scripts/find_tests.cjs --source creator --compact --limit 22
+node scripts/find_tests.cjs --source creator --id CREATOR:15
 node scripts/find_tests.cjs --list-packs
 node scripts/find_tests.cjs --pack ad-product --compact
 node scripts/find_tests.cjs --pack narrative --estimate --repeats 3 --models 2 --price-per-second 0.12 --budget 300

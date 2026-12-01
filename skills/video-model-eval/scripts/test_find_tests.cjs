@@ -51,6 +51,18 @@ for(const p of Object.values(master.presets))for(const id of p)assert(ids.MASTER
 // CLI behaviour
 const run=args=>cp.spawnSync(process.execPath,[path.join(__dirname,'find_tests.cjs'),...args],{encoding:'utf8'});
 const ok=args=>{const r=run(args);assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout)};
+const creator=ok(['--source','creator','--limit','22']);
+assert.deepEqual(creator.records.map(r=>r.id),Array.from({length:22},(_,i)=>'CREATOR:'+String(i+1).padStart(2,'0')));
+for(const item of creator.records){
+  assert(AXES.has(item.primary_axis) && ['A','B','C'].includes(item.tier));
+  assert([10,15].includes(item.duration_seconds));
+  const languages=[...item.source_body.matchAll(/^\*\*(.+?)(?: ·)? (EN|KR)\*\*$/gm)];
+  assert(languages.some(m=>m[1].startsWith('영상')));
+  assert.deepEqual(languages.filter(m=>m[2]==='EN').map(m=>m[1]),languages.filter(m=>m[2]==='KR').map(m=>m[1]));
+  assert(item.source_body.includes('**통과 조건**') && item.source_body.includes('**실패 징후**'));
+}
+assert.equal(creator.records[18].clip_count,2);
+assert.equal(ok(['--source','all','--id','CREATOR:15']).matched,1);
 let data=ok(['--source','master','--mode','I2V','--query','시차','--limit','3']);assert(data.matched>0);assert(data.records.every(r=>r.mode==='I2V'));assert(data.returned<=3);
 data=ok(['--source','v2','--id','V2V-36']);assert.equal(data.matched,1);assert(data.records[0].prompt_en.includes('Replace only'));
 assert(ok(['--source','applied','--id','K5-03','--limit','6']).matched>=6);

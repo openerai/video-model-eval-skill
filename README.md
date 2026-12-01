@@ -1,8 +1,20 @@
-# 비디오 모델 종합 평가 · video-model-eval v2.1.0
+# 비디오 모델 종합 평가 · video-model-eval v2.2.0
 
 T2V·I2V·R2V·V2V의 테스트 설계부터 원본 영상 관찰, 오류 진단, 반복 비교, 채택률·실질 비용 기반 도입 판정까지 연결하는 한국어 스킬입니다. 스킬 자체가 영상을 생성하거나 자동 채점하지는 않습니다. 통합 라이브러리에 과거 관찰 사례를 별도로 보존합니다.
 
 [스킬 본문](skills/video-model-eval/SKILL.md) · [현업 코어 팩](skills/video-model-eval/references/production-pack.md) · [중복·공백 감사](skills/video-model-eval/references/redundancy-audit.md) · [변경 기록](CHANGELOG.md) · [출처와 대조 기록](skills/video-model-eval/references/source-map.md)
+
+## 크리에이터 비교 테스트 22선
+
+[영문·한글 프롬프트와 판정 기준](skills/video-model-eval/references/Creator-Video-Tests-22-EN-KR.md)
+
+| 선택 | 항목 |
+|---|---|
+| 기본 01–08 | 애니 액션, 한국어 인터뷰, 세럼 광고, 클로즈업 연기, 재킷 변신, FPV 추격, 유리 딸기 ASMR, 캐릭터 재연출 |
+| 확장 09–14 | 안무 전이, 3컷 대화, 웹툰 변환, 첫·끝 프레임, 영상 연장, 소녀와 백호 |
+| 심화 15–22 | 포털 반사광, 석상 파괴, 순차 지시 이행, 복합 카메라, 렌즈 A/B, 열두 피규어, 인물·공간 동시 보존, 돌리 줌 |
+
+첫 공개 비교에는 01–05, 고급 제작 비교에는 15·17·18·20·21을 추천합니다. 각 테스트에서 지원하는 입력 방식을 확인하고, 같은 파일과 같은 언어로 비교합니다.
 
 ## 활용 범위
 
