@@ -1,8 +1,12 @@
-# 비디오 모델 종합 평가 · video-model-eval v2.2.1
+# 비디오 모델 종합 평가 · video-model-eval v2.3.0
 
 T2V·I2V·R2V·V2V의 테스트 설계부터 원본 영상 관찰, 오류 진단, 반복 비교, 채택률·실질 비용 기반 도입 판정까지 연결하는 한국어 스킬입니다. 스킬 자체가 영상을 생성하거나 자동 채점하지는 않습니다. 통합 라이브러리에 과거 관찰 사례를 별도로 보존합니다.
 
 [스킬 본문](skills/video-model-eval/SKILL.md) · [현업 코어 팩](skills/video-model-eval/references/production-pack.md) · [중복·공백 감사](skills/video-model-eval/references/redundancy-audit.md) · [변경 기록](CHANGELOG.md) · [출처와 대조 기록](skills/video-model-eval/references/source-map.md)
+
+## Video Editing 평가
+
+[영상 편집 실전 과제와 한·영 프롬프트](skills/video-model-eval/references/video-editing.md) · 단일 원본 수정 4종과 다중 소스 타임라인 편집 2종. 원본과 출력의 대응 시각, 변경 대상, 보존 결과, 사용 가능한 구간을 기록합니다.
 
 ## 크리에이터 비교 테스트 22선
 
