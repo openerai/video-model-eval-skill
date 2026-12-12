@@ -21,6 +21,50 @@
   "rendered_video_count": 85,
   "record_count": 86,
   "note": "과거 관찰을 가져온 자료다. 이번에 새로 재생하거나 채점하지 않았다. 로컬 파일 경로는 원래 작업 폴더 기준이다.",
+  "provenance": {
+    "source_report": "index.html",
+    "source_report_sha256": "9562a2fa4330d6b2768853f6b920d5c5685fdd71b8f6f727416e12456d840697",
+    "mode_backfill": "comparison_slots.case_id + model_key",
+    "card_check_source": "index.html / video id = video-{run_key} / article .keypoints",
+    "card_check_count": 255,
+    "display_copy_hash_matches": 85,
+    "original_hash_matches": 0,
+    "media_note": "과거 보고서의 카드 문구를 그대로 옮겼다. 각 영상 경로는 비교용 사본을 가리키며 해시는 display_media.sha256과 대조했다. media.sha256은 원본을 식별한다. 미지원 슬롯은 시도 건수에서 제외한다."
+  },
+  "unsupported_slots": [
+    {
+      "case_id": "W3S25-R02-10s",
+      "model_key": "ltx",
+      "state": "unsupported",
+      "reason": "현재 Krea 연결에 외형 참조 이미지(reference_images) 입력이 없어 R2V를 생성할 수 없습니다.",
+      "mode": "R2V",
+      "mode_source": "case_navigation"
+    },
+    {
+      "case_id": "W3S25-R02-10s",
+      "model_key": "flux",
+      "state": "unsupported",
+      "reason": "현재 Krea 연결에 외형 참조 이미지(reference_images) 입력이 없어 R2V를 생성할 수 없습니다.",
+      "mode": "R2V",
+      "mode_source": "case_navigation"
+    },
+    {
+      "case_id": "K9-R01",
+      "model_key": "ltx",
+      "mode": "R2V",
+      "state": "unsupported",
+      "reason": "현재 Krea 연결에 외형 참조 이미지(reference_images) 입력이 없어 R2V를 생성할 수 없습니다.",
+      "mode_source": "comparison_slots"
+    },
+    {
+      "case_id": "K9-R01",
+      "model_key": "flux",
+      "mode": "R2V",
+      "state": "unsupported",
+      "reason": "현재 Krea 연결에 외형 참조 이미지(reference_images) 입력이 없어 R2V를 생성할 수 없습니다.",
+      "mode_source": "comparison_slots"
+    }
+  ],
   "records": [
     {
       "case_id": "W3S25-I01",
@@ -85,7 +129,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I01/W3S25-I01_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "두 애니메이션 검사의 3컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한 번 블록 후 물러서기",
+          "note": "발 딛기 → 봉 블록 → 거리 벌리기가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·의상 유지",
+          "note": "두 사람의 헤어·의상·좌우 배치가 유지됨"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "지정한 3컷",
+          "note": "세 구도는 나오지만 두 번째 컷이 빠름"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I01",
@@ -150,7 +219,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I01/W3S25-I01_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "두 애니메이션 검사의 3컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "한 번 블록 후 물러서기",
+          "note": "블록은 보이지만 든 발을 늦게 내림"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·의상 유지",
+          "note": "헤어·의상·봉과 좌우 배치가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "지정한 3컷",
+          "note": "와이드 → 얼굴 → 와이드와 컷 시점이 요청에 가까움"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I01",
@@ -213,7 +307,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I01/W3S25-I01_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "두 애니메이션 검사의 3컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "한 번 블록 후 물러서기",
+          "note": "발과 봉의 동작이 반복돼 한 번의 블록이 약함"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "인물·의상 유지",
+          "note": "얼굴 컷에서 검은 단발 형태가 달라짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "지정한 3컷",
+          "note": "세 구도는 나오지만 마지막 와이드 복귀가 늦음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I01",
@@ -277,7 +396,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I01/W3S25-I01_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "두 애니메이션 검사의 3컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "한 번 블록 후 물러서기",
+          "note": "발을 먼저 딛는 동작이 뒤로 밀림"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·의상 유지",
+          "note": "두 사람의 헤어·의상·봉이 컷 사이에 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "지정한 3컷",
+          "note": "구도 순서는 맞지만 두 컷 모두 늦음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I01",
@@ -338,7 +482,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I01/W3S25-I01_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "두 애니메이션 검사의 3컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한 번 블록 후 물러서기",
+          "note": "발 딛기 → 블록 → 압력 풀기 → 물러서기가 읽힘"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·의상 유지",
+          "note": "헤어·의상·봉과 좌우 관계가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "지정한 3컷",
+          "note": "세 구도와 두 컷 시점이 요청에 가까움"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I01",
@@ -403,7 +572,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I01/W3S25-I01_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "두 애니메이션 검사의 3컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "한 번 블록 후 물러서기",
+          "note": "블록은 보이지만 물러서서 가드 잡기가 약함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·의상 유지",
+          "note": "헤어·의상과 두 사람의 좌우가 유지됨"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "지정한 3컷",
+          "note": "세 구도는 나오지만 마지막 와이드 복귀가 늦음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I03",
@@ -468,7 +662,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I03/W3S25-I03_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "주전자 따르기와 수위의 컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "따르기 → 멈춤 → 내려놓기",
+          "note": "물줄기를 멈춘 뒤 주전자를 놓고 손을 뺌"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "최종 수위 절반",
+          "note": "마지막 물 높이가 절반보다 높음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 제품의 3컷",
+          "note": "제품은 이어지지만 두 컷 모두 늦음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I03",
@@ -533,7 +752,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I03/W3S25-I03_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "주전자 따르기와 수위의 컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "따르기 → 멈춤 → 내려놓기",
+          "note": "지정한 행동 순서가 이어짐"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "최종 수위 절반",
+          "note": "마지막 물 높이가 절반보다 높음"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "같은 제품의 3컷",
+          "note": "주전자·잔을 유지하고 컷 시점도 요청에 가까움"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I03",
@@ -596,7 +840,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I03/W3S25-I03_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "주전자 따르기와 수위의 컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "따르기 → 멈춤 → 내려놓기",
+          "note": "순서는 보이지만 따르기를 늦게 멈춤"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "최종 수위 절반",
+          "note": "마지막 물 높이가 절반보다 높음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "두 번의 하드컷",
+          "note": "첫 전환이 디졸브로 바뀜"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I03",
@@ -660,7 +929,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I03/W3S25-I03_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "주전자 따르기와 수위의 컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "따르기 → 멈춤 → 내려놓기",
+          "note": "따르는 구간이 길어져 종료가 늦음"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "최종 수위 절반",
+          "note": "마지막 물 높이가 절반보다 높음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 제품의 3컷",
+          "note": "제품은 이어지지만 마지막 컷 전환이 늦음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I03",
@@ -721,7 +1015,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I03/W3S25-I03_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "주전자 따르기와 수위의 컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "따르기 → 멈춤 → 내려놓기",
+          "note": "지정한 행동 순서가 이어짐"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "최종 수위 절반",
+          "note": "절반보다 높고 큰 기포·거품이 보임"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "같은 제품의 3컷",
+          "note": "제품과 배치를 유지하고 컷 시점도 요청에 가까움"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-I03",
@@ -786,7 +1105,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-I03/W3S25-I03_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "주전자 따르기와 수위의 컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "따르기 → 멈춤 → 내려놓기",
+          "note": "물줄기를 멈추고 주전자를 내려놓음"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "최종 수위 절반",
+          "note": "컷 뒤 수위가 높아지고 마지막에도 절반을 넘음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 제품의 3컷",
+          "note": "제품과 두 하드컷은 있으나 수위 연결이 약함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-R02-10s",
@@ -856,7 +1200,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-R02-10s/W3S25-R02-10s_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "여우를 새 서점의 4컷으로 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "캐릭터만 새 서점으로",
+          "note": "같은 여우는 이어지지만 참조의 나무토막도 따라옴"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "의자 뒤 얼굴 가림",
+          "note": "눈과 머리 일부는 가려지지만 주둥이가 남음"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "4컷 후 문 옆에 앉기",
+          "note": "네 구도와 마지막 앉는 동작이 이어짐"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-R02-10s",
@@ -926,7 +1295,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-R02-10s/W3S25-R02-10s_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "여우를 새 서점의 4컷으로 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "캐릭터만 새 서점으로",
+          "note": "같은 여우를 유지하지만 책상등이 큰 스탠드로 바뀜"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "의자 뒤 얼굴 가림",
+          "note": "등받이·살 뒤로 얼굴이 가렸다 다시 나옴"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "4컷 후 문 옆에 앉기",
+          "note": "네 구도와 마지막 앉는 동작이 이어짐"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-R02-10s",
@@ -995,7 +1389,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-R02-10s/W3S25-R02-10s_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "여우를 새 서점의 4컷으로 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "캐릭터만 새 서점으로",
+          "note": "여우와 책상등·문·러그·의자가 이어짐"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "의자 뒤 얼굴 가림",
+          "note": "의자 앞을 지나 얼굴이 계속 드러남"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "4컷 후 문 옆에 앉기",
+          "note": "네 구도 뒤 문 옆에 앉아 왼쪽을 봄"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "W3S25-R02-10s",
@@ -1061,7 +1480,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/W3S25-R02-10s/W3S25-R02-10s_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "여우를 새 서점의 4컷으로 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "캐릭터만 새 서점으로",
+          "note": "새 서점은 만들지만 참조에 없는 흰 꼬리 끝이 생김"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "의자 뒤 얼굴 가림",
+          "note": "몸 일부만 가려지고 주둥이가 주로 드러남"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "4컷 후 문 옆에 앉기",
+          "note": "지정한 컷 시점과 마지막 동작이 가까움"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-01",
@@ -1114,7 +1558,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-01/K4-01_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "한국어 대사와 입 모양",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어 대사 전달",
+          "note": "요청한 두 문장이 한국어로 전달됨"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발음·입 움직임",
+          "note": "대사가 알아듣기 쉽고 입 동작도 대체로 함께 나옴"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "말하기 후 입 닫기",
+          "note": "후반에 말을 마치고 닫힌 입으로 돌아옴"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-01",
@@ -1167,7 +1636,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-01/K4-01_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "한국어 대사와 입 모양",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어 대사 전달",
+          "note": "요청한 두 문장을 한국어로 말함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발음·입 움직임",
+          "note": "뚜렷한 단어 잘림이나 큰 입 모양 어긋남은 관찰되지 않음"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "말하기 후 입 닫기",
+          "note": "후반에 입을 닫고 작은 미소를 유지함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-03",
@@ -1220,7 +1714,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-03/K4-03_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "충돌과 연쇄 전도의 인과관계",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "공 충돌 → 블록 연쇄 전도",
+          "note": "충돌 뒤 블록들이 서로 기댔다가 모두 쓰러짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 1개·블록 3개 유지",
+          "note": "물체가 늘거나 사라지지 않고 이어짐"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "마지막 완전 정지",
+          "note": "끝까지 공이 오른쪽으로 이동함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-03",
@@ -1273,7 +1792,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-03/K4-03_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "충돌과 연쇄 전도의 인과관계",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 충돌 → 블록 연쇄 전도",
+          "note": "첫 블록부터 차례로 넘어지는 흐름이 보임"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 1개·블록 3개 유지",
+          "note": "세 블록이 모두 눕고 물체 수가 이어짐"
+        },
+        {
+          "status": "check",
+          "label": "확인 필요",
+          "criterion": "충돌 뒤 공의 반동·정지",
+          "note": "공이 앞·왼쪽으로 되돌아가 물리 흐름 확인 필요"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-04",
@@ -1327,7 +1871,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-04/K4-04_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "I2V 카메라 이동과 제품 형태",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "60도 카메라 아크",
+          "note": "반대편까지 보여줘 요청보다 이동량이 큼"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "제품 형태 유지",
+          "note": "주둥이·손잡이·뚜껑과 빈 잔이 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "물 붓지 않고 내려놓기",
+          "note": "주전자를 세워 놓고 손을 뺌"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-04",
@@ -1381,7 +1950,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-04/K4-04_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "I2V 카메라 이동과 제품 형태",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "60도 카메라 아크",
+          "note": "이동이 작아 끝까지 비슷한 앞면을 보여줌"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "제품 형태 유지",
+          "note": "주둥이·손잡이·뚜껑과 빈 잔이 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "물 붓지 않고 내려놓기",
+          "note": "빈 잔을 유지하며 주전자를 놓고 손을 뺌"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-06",
@@ -1438,7 +2032,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-06/K4-06_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "빠른 스포츠 액션과 멀티컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "단 한 번의 올리",
+          "note": "여러 차례 점프해 같은 점프를 잇는 지시와 다름"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "인물·보드와 진행 방향",
+          "note": "의상·보드는 이어지지만 카메라 쪽으로 다가옴"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "3컷과 전신 유지",
+          "note": "세 구도는 있지만 컷이 늦고 가운데 숏에서 상체가 잘림"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-06",
@@ -1495,7 +2114,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K4-06/K4-06_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "빠른 스포츠 액션과 멀티컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "단 한 번의 올리",
+          "note": "한 번 뛰고 착지하지만 보드가 뒤집히듯 회전함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·보드 유지",
+          "note": "빨간 상의·검은 바지·흰 신발과 보드가 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "3컷과 전신 유지",
+          "note": "세 구도는 이어지지만 점프 중 머리·상체가 잘림"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-01",
@@ -1549,7 +2193,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K5-01/K5-01_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "얼음의 부력과 물의 높이",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼음 두 개 차례로 넣기",
+          "note": "두 개가 순서대로 들어가고 끝까지 유지됨"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "가라앉았다 떠오르기",
+          "note": "수면 가까이 올라오지만 물 밖으로 드러나는 부분이 약함"
+        },
+        {
+          "status": "check",
+          "label": "확인 필요",
+          "criterion": "얼음 투입 뒤 수위 상승",
+          "note": "투입 전후 높이 차이가 뚜렷하지 않음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-01",
@@ -1603,7 +2272,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K5-01/K5-01_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "얼음의 부력과 물의 높이",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼음 두 개 차례로 넣기",
+          "note": "차례로 떨어지고 물이 튀며 두 개가 유지됨"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "가라앉았다 떠오르기",
+          "note": "두 얼음이 마지막까지 바닥에 남음"
+        },
+        {
+          "status": "check",
+          "label": "확인 필요",
+          "criterion": "얼음 투입 뒤 수위 상승",
+          "note": "뚜렷한 수위 상승은 추가 확인 필요"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-02",
@@ -1657,7 +2351,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K5-02/K5-02_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "불이 꺼진 뒤의 연기와 기류",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "한 번의 바람으로 불 끄기",
+          "note": "불꽃은 눕고 꺼지지만 주변 연무가 먼저 크게 퍼짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "심지 연기·오른쪽 기류",
+          "note": "심지에서 연기가 올라오지만 주변으로도 넓게 퍼짐"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "후반 연기 감소·소멸",
+          "note": "마지막까지 굵고 선명한 연기가 계속 남음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-02",
@@ -1711,7 +2430,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K5-02/K5-02_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "불이 꺼진 뒤의 연기와 기류",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "check",
+          "label": "확인 필요",
+          "criterion": "한 번의 바람으로 불 끄기",
+          "note": "불은 꺼지지만 바람에 꺾이는 짧은 순간은 확인 필요"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "심지 연기·오른쪽 기류",
+          "note": "가는 연기가 심지에서 올라와 오른쪽으로 휘어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "후반 연기 감소·소멸",
+          "note": "연기가 퍼지며 마지막에는 훨씬 옅어짐"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-03",
@@ -1771,7 +2515,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K5-03/K5-03_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "멀티컷 속 코트와 바람의 연속성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 코트·앞 벨트",
+          "note": "코트 구조는 이어지지만 벨트가 검정 대신 버건디색"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "바람·보행 후 정지",
+          "note": "옷자락은 움직이지만 정지가 늦고 바람 방향이 약함"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "측면 → 정면 → 후면 3컷",
+          "note": "순서는 맞지만 첫 컷이 늦고 중간에 전신이 잘림"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-03",
@@ -1831,7 +2600,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K5-03/K5-03_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "멀티컷 속 코트와 바람의 연속성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "같은 코트·앞 벨트",
+          "note": "앞은 열린 코트인데 뒤쪽에는 묶인 벨트가 나타남"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "바람·보행 후 정지",
+          "note": "옷자락·벨트 끝은 왼쪽으로 날리지만 정지가 늦음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "측면 → 정면 → 후면 3컷",
+          "note": "순서는 맞지만 중간 숏에서 발이 잘림"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-01",
@@ -1870,7 +2664,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-01/K4-01_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "한국어 대사와 입 모양",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어 대사 전달",
+          "note": "요청한 두 문장을 빠짐없이 말함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발음·입 움직임",
+          "note": "대사를 알아들을 수 있고 입 동작도 대체로 함께 나옴"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "발화 시점·마무리",
+          "note": "말하기 시작이 늦고 지정한 종료 시점 뒤에도 입 동작이 남음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-01",
@@ -1910,7 +2729,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-01/K4-01_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "한국어 대사와 입 모양",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어 대사 전달",
+          "note": "두 문장 모두 빠짐없이 한국어로 전달됨"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발음·입 움직임",
+          "note": "분명한 발화와 함께 입 모양이 바뀜"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "발화 시점·마무리",
+          "note": "요청한 종료 시점 이후까지 말하기가 이어짐"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-01",
@@ -1947,7 +2791,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-01/K4-01_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "한국어 대사와 입 모양",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어 대사 전달",
+          "note": "요청한 두 문장을 빠짐없이 말함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발음·입 움직임",
+          "note": "대사가 명확하게 인식되고 입 동작도 대체로 함께 나옴"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "말하기 후 입 닫기",
+          "note": "후반에 말하기를 마치고 닫힌 입으로 돌아옴"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-01",
@@ -1988,7 +2857,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-01/K4-01_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "한국어 대사와 입 모양",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어 대사 전달",
+          "note": "요청한 두 문장을 한국어로 말함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발음·입 움직임",
+          "note": "뚜렷한 단어 잘림이나 큰 입 모양 어긋남은 관찰되지 않음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "발화 시점·마무리",
+          "note": "말하기 시작이 늦으며 끝에서 닫힌 입으로 돌아옴"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-06",
@@ -2027,7 +2921,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-06/K4-06_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "빠른 스포츠 액션과 멀티컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "단 한 번의 올리",
+          "note": "주행 중 여러 차례 점프가 반복됨"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·보드 유지",
+          "note": "빨간 상의·검은 바지·흰 신발과 보드가 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "진행 방향·3컷",
+          "note": "카메라 쪽으로 접근하며 세 컷의 구분도 약함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-06",
@@ -2067,7 +2986,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-06/K4-06_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "빠른 스포츠 액션과 멀티컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "단 한 번의 올리",
+          "note": "보드가 턱에 올라가 미끄러지는 동작으로 바뀜"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·보드 유지",
+          "note": "같은 상의·바지·신발과 보드가 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "지정한 3컷",
+          "note": "정면에 가까운 추적 구도가 길게 이어짐"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-06",
@@ -2104,7 +3048,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-06/K4-06_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "빠른 스포츠 액션과 멀티컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "단 한 번의 올리",
+          "note": "한 번 넘지만 공중에서 보드가 크게 기울고 회전함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·보드 유지",
+          "note": "빨간 상의·검은 바지·흰 신발과 보드가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "멀티컷·진행 방향",
+          "note": "측면·점프·넓은 주행 구도로 오른쪽 이동을 연결함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-06",
@@ -2145,7 +3114,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K4-06/K4-06_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "comparison_slots",
+      "case_title": "빠른 스포츠 액션과 멀티컷 연결",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "단 한 번의 올리",
+          "note": "첫 와이드의 점프 뒤 중간 숏에서 다시 점프함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "인물·보드 유지",
+          "note": "같은 의상과 보드가 컷 사이에 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "지정한 3컷",
+          "note": "세 구도는 나오지만 중간 구간이 길어지고 마지막 컷이 늦음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K7-R01",
@@ -2189,7 +3183,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K7-R01/K7-R01_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "서유나 · 1장 참조 · 빠른 동작과 가림 뒤 일관성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼굴·헤어·의상 유지",
+          "note": "단발과 파란 재킷, 왼팔 띠가 전후 숏에서 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "빠른 달리기·방향 전환",
+          "note": "보폭 큰 달리기 뒤 기둥을 돌아 방향을 바꿈"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가림 뒤 같은 캐릭터",
+          "note": "기둥 뒤를 지난 뒤 같은 외형으로 나와 정면에서 멈춤"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K7-R01",
@@ -2233,7 +3252,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K7-R01/K7-R01_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "서유나 · 1장 참조 · 빠른 동작과 가림 뒤 일관성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼굴·헤어·의상 유지",
+          "note": "달리기와 정면 숏에서도 단발·재킷·왼팔 띠가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "빠른 달리기·방향 전환",
+          "note": "몸을 기울여 기둥을 돌고 다시 달리는 동작이 읽힘"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가림 뒤 같은 캐릭터",
+          "note": "기둥 뒤를 지나 나온 뒤 같은 캐릭터로 멈춤"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K7-R01",
@@ -2276,7 +3320,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K7-R01/K7-R01_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "서유나 · 1장 참조 · 빠른 동작과 가림 뒤 일관성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼굴·헤어·의상 유지",
+          "note": "단발과 파란 재킷, 왼팔 띠가 후반까지 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "빠른 달리기·방향 전환",
+          "note": "큰 보폭으로 달리다가 기둥을 돌아 진행 방향을 바꿈"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가림 뒤 같은 캐릭터",
+          "note": "기둥 뒤를 지난 뒤 같은 옷과 헤어로 다시 나타남"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K7-R01",
@@ -2316,7 +3385,32 @@
         "audio_payload_unchanged": true
       },
       "local_video_relative_to_original_workspace": "videos/K7-R01/K7-R01_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "comparison_slots",
+      "case_title": "서유나 · 1장 참조 · 빠른 동작과 가림 뒤 일관성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "얼굴·헤어·의상 유지",
+          "note": "재킷·띠는 남지만 후반 얼굴 비율과 단발 길이가 참조와 달라짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "빠른 달리기·방향 전환",
+          "note": "달리기는 보이지만 보폭과 급회전의 강도가 약함"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "기둥 뒤 가림",
+          "note": "기둥 옆으로 돌아가 얼굴과 몸이 충분히 숨지 않음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I01",
@@ -2367,7 +3461,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I01/K8-I01_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "도어웨이 전진 · 실제 시차와 공간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "전진과 시차",
+          "note": "가까운 문틀이 화면 밖으로 빠지고 먼 시계 벽은 천천히 커져, 방 안으로 들어가는 깊이가 보입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가려진 선반 공개",
+          "note": "전진하면서 좌우 선반의 옆면과 물건이 이어서 드러납니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공간·물체 유지",
+          "note": "녹색 램프와 작업대, 벽 시계의 배치가 끝까지 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I01",
@@ -2418,7 +3537,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I01/K8-I01_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "도어웨이 전진 · 실제 시차와 공간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "전진과 시차",
+          "note": "문틀이 가장자리로 벌어지는 동안 먼 벽은 작게 확대되어 전진 시차가 보입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가려진 선반 공개",
+          "note": "입구를 지나며 양쪽 선반이 더 넓게 드러납니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공간·물체 유지",
+          "note": "작업대와 녹색 램프, 여러 벽 시계의 상대 위치가 유지됩니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I01",
@@ -2467,7 +3611,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I01/K8-I01_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "도어웨이 전진 · 실제 시차와 공간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "전진과 시차",
+          "note": "앞으로 다가가지만 문틀의 이동 폭이 작아 전진 깊이가 약하게 느껴집니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "가려진 선반 공개",
+          "note": "선반은 조금 더 보이지만 입구 문틀이 끝까지 크게 남습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공간·물체 유지",
+          "note": "작업대·램프·시계 벽이 한 공간으로 이어지고 컷 전환은 보이지 않습니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I01",
@@ -2517,7 +3686,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I01/K8-I01_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "도어웨이 전진 · 실제 시차와 공간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "전진과 시차",
+          "note": "먼 시계 벽보다 가까운 문틀이 크게 벌어져 전진이 읽힙니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가려진 선반 공개",
+          "note": "오른쪽 문틀이 빠지면서 선반 뒤 밝은 면까지 드러납니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공간·물체 유지",
+          "note": "녹색 램프와 작업대, 시계들의 배치가 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I01",
@@ -2564,7 +3758,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I01/K8-I01_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "도어웨이 전진 · 실제 시차와 공간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "전진과 시차",
+          "note": "문틀을 통과한 뒤 작업대 가까이까지 접근하며 가까운 면과 먼 벽의 이동 차이가 뚜렷합니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "가려진 선반 공개",
+          "note": "좌우 선반의 옆면과 앞쪽 물건이 전진에 맞춰 드러납니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공간·물체 유지",
+          "note": "램프와 시계 벽, 작업대가 같은 위치 관계로 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I01",
@@ -2615,7 +3834,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I01/K8-I01_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "도어웨이 전진 · 실제 시차와 공간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "전진과 시차",
+          "note": "문틀이 조금 벌어지고 작업대가 가까워지지만 전진 폭은 작습니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "가려진 선반 공개",
+          "note": "오른쪽 선반이 더 보이지만 입구에서 크게 벗어나지는 않습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공간·물체 유지",
+          "note": "녹색 램프와 시계 벽, 선반 구조가 한 장면 안에서 유지됩니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I02",
@@ -2666,7 +3910,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I02/K8-I02_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "오토바이 옆 이동 · 트럭과 오비트 구분",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "오른쪽 직선 이동",
+          "note": "중반부터 기둥과 배경이 왼쪽으로 지나가지만 초반 기둥이 반대 가장자리에 갑자기 나타납니다."
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "연속된 전경 시차",
+          "note": "처음 왼쪽에 있던 기둥이 약 0.9초에 오른쪽으로 옮겨져 하나의 연속된 카메라 이동으로 보기 어렵습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "오토바이 고정",
+          "note": "차체와 두 바퀴는 지지대 위에 멈춰 있고 주행하거나 제자리 회전하지 않습니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I02",
@@ -2717,7 +3986,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I02/K8-I02_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "오토바이 옆 이동 · 트럭과 오비트 구분",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "오른쪽 직선 이동",
+          "note": "화면이 거의 그대로 유지되어 요청한 수평 이동이 약하게 보입니다."
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "전경·배경 시차",
+          "note": "노란 기둥과 먼 출입문의 위치 변화가 작아 뚜렷한 시차가 드러나지 않습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "오토바이 고정",
+          "note": "두 바퀴와 차체가 같은 옆모습으로 멈춰 있습니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I02",
@@ -2766,7 +4060,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I02/K8-I02_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "오토바이 옆 이동 · 트럭과 오비트 구분",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "오른쪽 직선 이동",
+          "note": "가까운 기둥이 왼쪽에서 오른쪽으로 지나가, 요청한 오른쪽 이동과 반대 방향입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "전경·배경 시차",
+          "note": "가까운 기둥이 먼 출입문보다 훨씬 빠르게 이동하고 오토바이를 가립니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "오토바이 고정",
+          "note": "기둥에 가려지는 동안에도 차체와 바퀴는 주행하지 않습니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I02",
@@ -2816,7 +4135,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I02/K8-I02_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "오토바이 옆 이동 · 트럭과 오비트 구분",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "오른쪽 직선 이동",
+          "note": "왼쪽 기둥이 화면 밖으로 빠지는 방향은 맞지만 이동 폭이 작습니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "전경·배경 시차",
+          "note": "기둥이 먼 문보다 먼저 사라지지만 깊이 차이를 크게 보여주지는 않습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "오토바이 고정",
+          "note": "차체와 두 바퀴가 지지대 위의 같은 자세를 유지합니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I02",
@@ -2863,7 +4207,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I02/K8-I02_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "오토바이 옆 이동 · 트럭과 오비트 구분",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "오른쪽 직선 이동",
+          "note": "기둥이 처음에는 오른쪽으로 들어왔다가 다시 왼쪽으로 돌아가, 한 방향 직선 이동과 다릅니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "전경·배경 시차",
+          "note": "전경 기둥은 크게 움직이고 먼 출입문의 변화는 작아 깊이 차이는 보입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "오토바이 고정",
+          "note": "카메라 방향이 바뀌어도 오토바이는 같은 자리에 멈춰 있습니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K8-I02",
@@ -2914,7 +4283,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K8-I02/K8-I02_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "comparison_slots",
+      "case_title": "오토바이 옆 이동 · 트럭과 오비트 구분",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "오른쪽 직선 이동",
+          "note": "노란 기둥이 화면 안쪽인 오른쪽으로 조금 이동해 요청 방향과 반대입니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "전경·배경 시차",
+          "note": "가까운 기둥과 먼 문의 이동 차이는 있지만 전체 이동 폭이 작습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "오토바이 고정",
+          "note": "검은 차체와 양 바퀴가 같은 위치에 멈춰 있고 오비트 회전은 보이지 않습니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K9-R01",
@@ -2976,7 +4370,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-R01/K9-R01_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "active_records",
+      "case_title": "다양한 아이템 7장 참조 · 한 장면 조합과 컷 간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "아이템과 지정 위치",
+          "note": "첫 와이드에는 운동화가 없고 마지막 컷에서 등장합니다. 가방은 짐받이 위보다 차체 옆에 걸립니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "참조별 형태·색",
+          "note": "청록 스쿠터와 크림 좌석, 줄무늬 헬멧, 코럴 카메라와 주황 손잡이 보온병이 구분됩니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "장소·컷 간 유지",
+          "note": "같은 차고에서 3컷이 이어지지만 첫 전환이 늦고 마지막에는 작업대 물건들이 화면 밖으로 나갑니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K9-R01",
@@ -3038,7 +4457,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-R01/K9-R01_seedance.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "active_records",
+      "case_title": "다양한 아이템 7장 참조 · 한 장면 조합과 컷 간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "아이템과 지정 위치",
+          "note": "여섯 물건이 함께 나오고 헬멧은 핸들바, 가방은 뒤 짐받이, 신발 한 쌍은 앞바퀴 옆에 놓입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "참조별 형태·색",
+          "note": "헬멧의 두 줄과 가방 패치, 카메라의 가로형 몸체, 보온병의 주황 손잡이가 이어집니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "장소·컷 간 유지",
+          "note": "연두 셔터와 작업대를 유지한 3컷이며, 전후 와이드에서 물건들의 위치가 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K9-R01",
@@ -3099,7 +4543,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-R01/K9-R01_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "active_records",
+      "case_title": "다양한 아이템 7장 참조 · 한 장면 조합과 컷 간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "아이템과 지정 위치",
+          "note": "스쿠터·헬멧·가방·카메라·보온병·신발 한 쌍이 지정한 자리에서 함께 보입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "참조별 형태·색",
+          "note": "청록 차체, 노란 롤탑과 패치, 코럴 카메라, 라벤더 보온병과 주황 손잡이가 유지됩니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "장소·컷 간 유지",
+          "note": "같은 연두 셔터 차고에서 약 3초·6초에 컷이 바뀌고, 물건의 배치가 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K9-R01",
@@ -3157,7 +4626,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-R01/K9-R01_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "R2V",
+      "mode_source": "active_records",
+      "case_title": "다양한 아이템 7장 참조 · 한 장면 조합과 컷 간 유지",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "아이템과 지정 위치",
+          "note": "여섯 물건은 모두 있지만 신발이 앞바퀴 대신 뒷바퀴 옆에 놓입니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "참조별 형태·색",
+          "note": "가방과 보온병 색은 남지만 가로형 카메라가 세로형 디자인으로 바뀝니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "장소·컷 간 유지",
+          "note": "3컷의 물건 배치는 이어지지만 참조 차고의 연두 셔터가 흰 벽으로 바뀝니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-02",
@@ -3207,7 +4701,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-E02/K9-E02_wan.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "놀람에서 안도로 바뀌는 감정 · 한국어",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "한국어·지정 대사",
+          "note": "한국어로 말합니다. 지정 문장 앞에 ‘걱정이 없느냐뇨?’라는 대사를 덧붙입니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "놀람에서 안도로",
+          "note": "눈과 눈썹이 크게 올라갔다가 숨을 내쉰 뒤 눈매가 풀리고 작은 미소로 이어집니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발화·입 모양",
+          "note": "한국어 발화에 따라 입이 움직이고 같은 얼굴·상의·창가 구도가 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-02",
@@ -3228,7 +4747,14 @@
       "media": null,
       "display_media": null,
       "local_video_relative_to_original_workspace": null,
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "놀람에서 안도로 바뀌는 감정 · 한국어",
+      "record_type": "historical_refusal",
+      "historical_card_checks": [],
+      "local_media_role": null,
+      "historical_failure_reason": "제공사 content_policy 응답으로 생성되지 않았습니다."
     },
     {
       "case_id": "K4-02",
@@ -3276,7 +4802,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-E02/K9-E02_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "놀람에서 안도로 바뀌는 감정 · 한국어",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어·지정 대사",
+          "note": "‘아, 다행이다. 정말 걱정했어요.’가 자연스러운 한국어로 들립니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "놀람에서 안도로",
+          "note": "안도와 마지막 미소는 분명하지만 중간 한숨과 입 벌림이 커 절제된 연기보다 강합니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "발화·입 모양",
+          "note": "발화와 입 움직임은 이어지지만 대사가 약 4초부터 시작해 지정한 6초보다 빠릅니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-02",
@@ -3325,7 +4876,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-E02/K9-E02_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "놀람에서 안도로 바뀌는 감정 · 한국어",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어·지정 대사",
+          "note": "한숨 섞인 첫소리 뒤 ‘다행이다. 정말 걱정했어요.’가 한국어로 들립니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "놀람에서 안도로",
+          "note": "눈이 커지고 입이 벌어진 뒤 어깨와 눈매가 풀리며 작은 미소로 바뀝니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "발화·입 모양",
+          "note": "입 모양은 발화를 따라가지만 ‘다행이다’가 약 5초부터 나와 지정 시점보다 빠릅니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-02",
@@ -3371,7 +4947,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-E02/K9-E02_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "놀람에서 안도로 바뀌는 감정 · 한국어",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어·지정 대사",
+          "note": "안도의 ‘아’와 지정 문장이 한국어로 들립니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "놀람에서 안도로",
+          "note": "2–4초에 눈과 눈썹이 올라가고, 이후 숨을 내쉬며 표정이 풀려 마지막에 미소 짓습니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "발화·입 모양",
+          "note": "입 모양은 발화에 맞춰 움직이지만 ‘아, 다행이다’가 약 3초부터 시작합니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-02",
@@ -3421,7 +5022,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-E02/K9-E02_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "놀람에서 안도로 바뀌는 감정 · 한국어",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "한국어·지정 대사",
+          "note": "앞에 한숨이 섞이며 ‘다행이다. 정말 걱정했어요.’가 한국어로 들립니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "놀람에서 안도로",
+          "note": "놀란 눈빛을 유지하다가 고개와 눈매가 부드러워지고 후반에 미소를 짓습니다."
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "발화·입 모양",
+          "note": "후반 한국어 발화에 입 모양이 대응하며 얼굴과 창가 조명이 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K7-R01",
@@ -3472,7 +5098,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-H01/K9-H01_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "active_records",
+      "case_title": "서유나 · 1장 참조 · 빠른 동작과 가림 뒤 일관성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "얼굴·왼팔 띠",
+          "note": "단발과 파란 재킷은 남지만 중간 뒷모습에서 오른팔에도 흰 띠가 생기고 마지막 얼굴이 더 둥글어집니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "달리기·회전·정지",
+          "note": "빠르게 달린 뒤 멈추지만 한 발로 급하게 꺾기보다 크게 돌아서 복귀합니다."
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "가림·3컷 연결",
+          "note": "지정한 3컷 대신 약 7초의 한 번 전환이 보이며 기둥 앞을 지나 돌아오는 흐름입니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K7-R01",
@@ -3523,7 +5174,32 @@
         "encoding": "H.264 CRF18 · native dimensions/frame count · original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K9-H01/K9-H01_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "active_records",
+      "case_title": "서유나 · 1장 참조 · 빠른 동작과 가림 뒤 일관성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "얼굴·왼팔 띠",
+          "note": "단발·파란 상의·왼팔 띠는 이어지지만 후반 띠 위에 요청하지 않은 문자가 생깁니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "달리기·회전·정지",
+          "note": "달리기와 마지막 정지는 보이지만 기둥을 크게 한 바퀴 돌아 한 번의 90도 전환과 다릅니다."
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "가림·3컷 연결",
+          "note": "약 5초에 기둥 뒤로 완전히 가려졌다가 같은 인물로 나오지만 하드컷 없이 한 장면으로 이어집니다."
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-03",
@@ -3590,7 +5266,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-03/K10-K4-03_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "충돌과 연쇄 전도의 인과관계",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "공 충돌 → 블록 연쇄 전도",
+          "note": "공이 블록 위에서 출발하고, 세 블록이 차례로 넘어지지 않음"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "공 1개·블록 3개 유지",
+          "note": "후반에 빨간 공이 두 개로 늘어남"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "마지막 완전 정지",
+          "note": "두 블록이 선 채 남아 요청한 최종 상태와 다름"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-03",
@@ -3658,7 +5359,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-03/K10-K4-03_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "충돌과 연쇄 전도의 인과관계",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 충돌 → 블록 연쇄 전도",
+          "note": "경사로를 내려온 공이 첫 블록을 치고 다음 블록들이 차례로 넘어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 1개·블록 3개 유지",
+          "note": "공 하나와 세 블록이 끝까지 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "마지막 완전 정지·전체 노출",
+          "note": "모두 누워 멈추지만 맨 오른쪽 블록 끝이 화면 밖으로 잘림"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-03",
@@ -3724,7 +5450,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-03/K10-K4-03_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "충돌과 연쇄 전도의 인과관계",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "공 충돌 → 블록 연쇄 전도",
+          "note": "공 충돌 뒤 연쇄 전도는 있으나 첫 블록 옆에 조각이 추가됨"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "공 1개·블록 3개 유지",
+          "note": "충돌 무렵 파란 블록이 네 개로 늘어남"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "추가 요소 없는 고정 숏",
+          "note": "금지한 문자 ‘50mm Lens’가 화면에 들어감"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-03",
@@ -3793,7 +5544,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-03/K10-K4-03_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "충돌과 연쇄 전도의 인과관계",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 충돌 → 블록 연쇄 전도",
+          "note": "공이 첫 블록을 친 뒤 접촉 순서대로 세 블록이 넘어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "공 1개·블록 3개 유지",
+          "note": "공 하나와 세 블록이 늘거나 사라지지 않음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "7초부터 완전 정지",
+          "note": "전도가 길어져 마지막 블록이 약 9초에야 누움"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-04",
@@ -3861,7 +5637,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-04/K10-K4-04_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "active_records",
+      "case_title": "I2V 카메라 이동과 제품 형태",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "60도 카메라 아크",
+          "note": "반대편까지 돌아가 요청한 얕은 원호보다 이동량이 큼"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "제품 형태·개수 유지",
+          "note": "카메라가 돌면서 빈 잔이 두 개로 늘어남"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "물 붓지 않고 내려놓기",
+          "note": "물을 붓지 않고 주전자를 세워 놓은 뒤 손을 뺌"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-04",
@@ -3930,7 +5731,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-04/K10-K4-04_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "active_records",
+      "case_title": "I2V 카메라 이동과 제품 형태",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "60도 카메라 아크",
+          "note": "시점 변화가 작아 끝까지 비슷한 옆면을 보여줌"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "제품 형태·개수 유지",
+          "note": "손잡이·주둥이·뚜껑과 빈 잔 하나가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "물 붓지 않고 내려놓기",
+          "note": "주전자를 내려놓고 손을 뺀 뒤 빈 잔을 유지함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-04",
@@ -3996,7 +5822,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-04/K10-K4-04_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "active_records",
+      "case_title": "I2V 카메라 이동과 제품 형태",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "60도 카메라 아크",
+          "note": "후반 주둥이가 화면 왼쪽까지 돌아 요청보다 방향 변화가 큼"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "제품 형태·개수 유지",
+          "note": "같은 주전자 부품과 빈 잔 하나가 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "물 붓지 않고 내려놓기",
+          "note": "물을 붓지 않고 주전자를 놓은 뒤 손을 뺌"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K4-04",
@@ -4066,7 +5917,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K4-04/K10-K4-04_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "I2V",
+      "mode_source": "active_records",
+      "case_title": "I2V 카메라 이동과 제품 형태",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "손잡이 쪽 카메라 아크",
+          "note": "시점이 옮겨지며 잔이 주전자 뒤로 겹치는 가림 변화가 보임"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "제품 형태·개수 유지",
+          "note": "손잡이·주둥이·뚜껑이 붙어 있고 제품이 추가되지 않음"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "물 붓지 않고 내려놓기",
+          "note": "빈 잔을 유지하며 주전자를 세워 놓고 손을 뺌"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-01",
@@ -4133,7 +6009,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-01/K10-K5-01_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "얼음의 부력과 물의 높이",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "얼음 두 개의 순차 낙하",
+          "note": "얼음 두 개를 넣지만 짧은 구간에 함께 떨어져 순차 동작이 약함"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "잠긴 뒤 다시 뜨기",
+          "note": "수면 아래로 내려간 얼음이 올라와 두 개 모두 수면에 남음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "수위 상승·손과 숟가락 퇴장",
+          "note": "수위는 올라가지만 빠졌던 숟가락이 약 5초에 다시 들어옴"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-01",
@@ -4201,7 +6102,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-01/K10-K5-01_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "얼음의 부력과 물의 높이",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼음 두 개의 순차 낙하",
+          "note": "숟가락의 두 얼음이 차례로 물에 들어감"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "잠긴 뒤 다시 뜨기",
+          "note": "두 얼음이 내려갔다 올라와 수면 가까이 떠 있음"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "수위·마지막 정착",
+          "note": "손과 숟가락이 빠지고, 높아진 수면에서 두 얼음과 잔물결이 가라앉음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-01",
@@ -4266,7 +6192,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-01/K10-K5-01_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "얼음의 부력과 물의 높이",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼음 두 개 넣기",
+          "note": "숟가락의 얼음 두 개가 모두 잔 안으로 떨어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "잠긴 뒤 다시 뜨기",
+          "note": "바닥 가까이 내려간 두 얼음이 다시 올라와 수면에 머묾"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "수위 상승·마지막 정착",
+          "note": "손은 빠지고 두 얼음도 남지만 수위 상승은 뚜렷하지 않음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-01",
@@ -4335,7 +6286,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-01/K10-K5-01_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "얼음의 부력과 물의 높이",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "얼음 두 개의 순차 낙하",
+          "note": "먼저 한 개가 떨어지고 뒤이어 나머지 얼음이 들어감"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "잠긴 뒤 다시 뜨기",
+          "note": "각 얼음이 잠겼다가 올라와 수면에 나란히 떠 있음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "절반 수위 → 수위 상승",
+          "note": "시작부터 물이 절반보다 높고 투입 전후 수위 차이는 작음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-02",
@@ -4402,7 +6378,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-02/K10-K5-02_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "불이 꺼진 뒤의 연기와 기류",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "2–3초에 한 번 소화",
+          "note": "불은 한 번 꺼지지만 약 1.5초로 요청보다 빠름"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "심지에서 오른쪽으로 연기",
+          "note": "같은 심지에서 나온 연기가 오른쪽 위로 휘어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "후반 연기 감소·소멸",
+          "note": "재점화는 없지만 끝까지 심지에서 새 연기가 계속 나옴"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-02",
@@ -4470,7 +6471,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-02/K10-K5-02_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "불이 꺼진 뒤의 연기와 기류",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "2–3초에 한 번 소화",
+          "note": "불꽃이 오른쪽으로 기울지만 약 4.5초에야 꺼짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "심지에서 오른쪽으로 연기",
+          "note": "소화 후 연기가 같은 심지에서 오른쪽 위로 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "후반 연기 감소·소멸",
+          "note": "불은 꺼진 채 남고 마지막에 연기가 가늘어져 거의 사라짐"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-02",
@@ -4535,7 +6561,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-02/K10-K5-02_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "불이 꺼진 뒤의 연기와 기류",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "2–3초에 한 번 소화",
+          "note": "왼쪽의 바람에 불꽃이 오른쪽으로 눕고 약 3초에 꺼짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "심지에서 오른쪽으로 연기",
+          "note": "꺼진 심지에서 연기가 나와 오른쪽으로 흘러감"
+        },
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "후반 연기 감소·소멸",
+          "note": "끝까지 넓은 띠 모양 연기가 계속 생겨 흩어져 사라지지 않음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-02",
@@ -4604,7 +6655,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-02/K10-K5-02_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "불이 꺼진 뒤의 연기와 기류",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "2–3초에 한 번 소화",
+          "note": "불꽃이 작아지다 약 3초 전에 꺼지고 다시 켜지지 않음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "심지에서 오른쪽으로 연기",
+          "note": "처음에는 거의 수직으로 오르고 후반에 오른쪽으로 휘어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "후반 연기 감소·소멸",
+          "note": "끝부분은 옅어지지만 마지막까지 심지와 연결된 연기가 남음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-03",
@@ -4671,7 +6747,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-03/K10-K5-03_ltx.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "멀티컷 속 코트와 바람의 연속성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "miss",
+          "label": "미이행",
+          "criterion": "측면 → 앞 → 뒤의 3컷",
+          "note": "하드컷 없이 카메라와 인물이 연속해서 방향을 바꿈"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 인물·코트·검은 벨트",
+          "note": "단발과 코트는 이어지지만 벨트가 검은색이 아닌 코트색으로 나옴"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "왼쪽으로 날림 → 정지 후 잔동작",
+          "note": "초반 자락은 왼쪽으로 날리지만 후반에도 걷고 방향을 바꿔 정착이 약함"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-03",
@@ -4745,7 +6846,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-03/K10-K5-03_h3max.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "멀티컷 속 코트와 바람의 연속성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "측면 → 앞 → 뒤의 3컷",
+          "note": "세 구도는 있으나 전환이 약 3.7초·6.3초로 늦음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 인물·코트·검은 벨트",
+          "note": "단발·코트는 이어지지만 앞쪽 숏에서 검은 벨트 매듭이 보이지 않음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "왼쪽으로 날림 → 정지 후 잔동작",
+          "note": "뒤로 날리는 자락은 보이나 요청한 8초 뒤에도 걸음을 이어감"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-03",
@@ -4813,7 +6939,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-03/K10-K5-03_gemini.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "멀티컷 속 코트와 바람의 연속성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "측면 → 앞 → 뒤의 3컷",
+          "note": "약 3초·6초에 두 번 잘라 지정한 구도로 이어짐"
+        },
+        {
+          "status": "pass",
+          "label": "이행",
+          "criterion": "같은 인물·코트·검은 벨트",
+          "note": "단발·코트 길이와 검은 앞 매듭이 컷 사이에 이어짐"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "일정한 바람·정지 후 잔동작",
+          "note": "멈추기는 하지만 후반 자락이 오른쪽으로 벌어져 바람 방향이 일정하지 않음"
+        }
+      ],
+      "local_media_role": "display_copy"
     },
     {
       "case_id": "K5-03",
@@ -4885,7 +7036,32 @@
         "encoding": "H.264 CRF18; native dimensions and frame count; original audio copied"
       },
       "local_video_relative_to_original_workspace": "videos/K10-K5-03/K10-K5-03_flux.mp4",
-      "evidence_status": "imported_historical_observation_not_re_reviewed"
+      "evidence_status": "imported_historical_observation_not_re_reviewed",
+      "historical_mode": "T2V",
+      "mode_source": "active_records",
+      "case_title": "멀티컷 속 코트와 바람의 연속성",
+      "record_type": "historical_output",
+      "historical_card_checks": [
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "측면 → 앞 → 뒤의 3컷",
+          "note": "세 구도는 나오지만 첫 숏이 앞쪽이고 컷도 약 4.1초·7.5초로 늦음"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "같은 인물·코트·검은 벨트",
+          "note": "단발·코트는 이어지지만 벨트는 검은색 대신 코트색으로 나옴"
+        },
+        {
+          "status": "partial",
+          "label": "일부 이행",
+          "criterion": "오른쪽 이동·정지 후 잔동작",
+          "note": "오른쪽 횡이동보다 카메라 쪽 걸음이 두드러지고 자락의 날림 방향도 바뀜"
+        }
+      ],
+      "local_media_role": "display_copy"
     }
   ]
 }

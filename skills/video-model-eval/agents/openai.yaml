@@ -1,4 +1,4 @@
 interface:
   display_name: "비디오 모델 종합 평가"
-  short_description: "T2V·I2V·R2V·V2V 테스트 설계, 실제 영상의 제작 적합성 평가, 채택률·비용 기반 도입 판정"
-  default_prompt: "$video-model-eval로 모델과 입력 방식에 맞는 테스트를 설계하고 실제 영상의 통과 여부와 제작 활용도를 평가해줘."
+  short_description: "모델별 시험 선택, 실제 장면의 시각·음향 분석과 편집 가능 구간·비용 판단"
+  default_prompt: "$video-model-eval로 이 모델의 지원 기능과 제작 목적에 맞게 시험을 고르고, 영상이 있으면 구체적인 장면 근거와 활용 가능한 구간을 알려줘."

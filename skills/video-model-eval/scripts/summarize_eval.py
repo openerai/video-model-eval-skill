@@ -17,6 +17,7 @@ AXES = {"instruction", "temporal", "motion", "contact", "physics", "acting",
         "camera", "visual", "reference", "audio", "text", "sync", "continuity"}
 EDIT_AXES = {"edit_fidelity", "source_preservation"}
 EDIT_MODES = {"V2V", "extend", "motion_transfer"}
+AUDIO_AXES = {"audio", "sync"}
 STATES = {"generated", "unsupported", "unverified", "input_invalid",
           "execution_error", "timeout", "refused", "not_run"}
 SUBMITTED = {"generated", "execution_error", "timeout", "refused"}
@@ -43,6 +44,9 @@ WARNING_KO = {
     "cost units differ": "비용 단위가 섞여 있어 합산하지 않음",
     "kept despite core fail": "핵심 조건 실패이지만 채택된 시도가 있음(용도 전환 여부 확인)",
     "kept despite delivery fail": "납품 게이트(D1~D7) 실패인데 채택된 시도가 있음(보정 계획 확인)",
+    "limited observations": "일부 구간 또는 프레임만 확인한 점수는 전체 영상 통계에서 제외함",
+    "audio review unconfirmed": "청취 여부를 확인할 수 없어 해당 음성·동기 점수를 집계에서 제외함",
+    "primary axis unobserved": "핵심 축이 미관찰인 시도에서 통과 판정과 총점을 보류함",
 }
 
 
@@ -82,8 +86,10 @@ def validate_condition(c, where):
         require(isinstance(item, dict) and all(nonempty(item.get(k)) for k in ("file", "role", "slot")), f"{where}: input file/role/slot required")
         sha = item.get("sha256")
         require(sha is None or (isinstance(sha, str) and len(sha) == 64 and all(x in "0123456789abcdef" for x in sha)), f"{where}: invalid SHA-256")
-    if c["input_mode"] in {"I2V", "R2V", "FLF2V", "V2V", "extend"}:
+    if c["input_mode"] in {"I2V", "R2V", "FLF2V", "V2V", "extend", "motion_transfer"}:
         require(bool(c["inputs"]), f"{where}: this mode requires input records")
+    if c["input_mode"] == "FLF2V":
+        require(len({i["slot"] for i in c["inputs"]}) >= 2, f"{where}: first and last frames require distinct slots")
 
 
 def validate_ranges(ranges, duration, where, label):
@@ -126,6 +132,7 @@ def validate(data):
         require(t.get("primary_axis") in w, f"{tid}: primary_axis must be weighted")
         g = t.get("required_conditions")
         require(isinstance(g, dict) and 2 <= len(g) <= 4 and all(nonempty(k) and nonempty(v) for k,v in g.items()), f"{tid}: 2-4 gate IDs/descriptions required")
+        require(not {"objects", "event"}.intersection(g), f"{tid}: objects and event are reserved for basic checks")
         require(type(t.get("planned_repeats")) is int and t["planned_repeats"] >= 1, f"{tid}: planned_repeats positive integer required")
         tests[tid] = t
     seen = set()
@@ -139,6 +146,7 @@ def validate(data):
         require(nonempty(r.get("model")) and nonempty(r.get("platform")) and nonempty(r.get("date")), f"{rid}: model/version, platform, date required")
         require(r.get("status") in STATES, f"{rid}: invalid status")
         validate_resources(r, rid)
+        require(isinstance(r.get("generation_settings", {}), dict), f"{rid}: generation_settings must be an object")
         if r.get("actual_condition") is not None:
             validate_condition(r["actual_condition"], rid)
         axes = r.get("axes", {})
@@ -176,6 +184,13 @@ def validate(data):
         method = observation.get("method")
         require(method in {"full_video", "partial_video", "frames", "none"}, f"{rid}: observation method required")
         require(nonempty(observation.get("evaluator")), f"{rid}: evaluator required")
+        listened = observation.get("audio_reviewed")
+        require(listened is None or type(listened) is bool, f"{rid}: audio_reviewed must be bool/null")
+        if listened is False:
+            require(not any(axes.get(k, {}).get("score") is not None for k in AUDIO_AXES),
+                    f"{rid}: audio/sync ratings require listening")
+        if decision is not None:
+            require(method == "full_video", f"{rid}: production decisions require full playback")
         if r["review_status"] == "not_observed":
             require(not any(a.get("score") is not None for a in axes.values()) and not r.get("checks"), f"{rid}: unobserved run cannot contain scores/checks")
             require(decision is None, f"{rid}: adoption decision requires a reviewed run")
@@ -189,6 +204,9 @@ def validate(data):
                 require(all(a.get("score") is None for k,a in axes.items() if k != "visual"), f"{rid}: frames-only observation permits visual scores only")
             ranges = observation.get("ranges_s", [])
             validate_ranges(ranges, duration, rid, "observed range")
+            require(bool(ranges), f"{rid}: record observed intervals or sampled frame times")
+            if method != "frames":
+                require(all(a < b for a,b in ranges), f"{rid}: playback requires positive observed intervals")
             if method == "full_video":
                 end = 0.0
                 for a,b in sorted(ranges):
@@ -198,6 +216,8 @@ def validate(data):
         if production is not None:
             usable = production.get("usable_ranges_s", [])
             validate_ranges(usable, duration, rid, "usable range")
+            require(all(a < b <= duration for a,b in usable), f"{rid}: usable ranges must have positive length inside the clip")
+            require(not usable or decision is not None, f"{rid}: usable ranges require a production decision")
             if decision in KEEP:
                 require(bool(usable), f"{rid}: keep/trim requires usable_ranges_s")
             if decision == "reject":
@@ -212,13 +232,22 @@ def validate(data):
     return tests
 
 
-def core_verdict(r):
+def observed_scores(r):
+    # Older schema-1 logs may contain audio scores but no confirmation of listening.
+    listened = (r.get("observation") or {}).get("audio_reviewed") is True
+    return {k: a["score"] for k, a in r.get("axes", {}).items()
+            if a.get("score") is not None and (k not in AUDIO_AXES or listened)}
+
+
+def core_verdict(r, primary_axis=None):
     if r["status"] != "generated" or r.get("review_status") != "reviewed":
         return "not_observed"
     vals = list(r["checks"].values())
     if "fail" in vals:
         return "fail"
     if "not_observed" in vals or r["observation"]["method"] != "full_video":
+        return "not_observed"
+    if primary_axis is not None and primary_axis not in observed_scores(r):
         return "not_observed"
     return "pass"
 
@@ -293,11 +322,20 @@ def production_summary(runs, warnings):
             "cost_per_usable_second": per_second,
             "generation_seconds": {"n": len(latency), "p50": statistics.median(latency) if latency else None,
                                    "p90_nearest_rank": nearest_rank(latency, .9)},
-            "delivery": {"checked_runs": sum(bool(r.get("delivery_checks")) for r in generated),
+            "delivery": {"checked_runs": sum(any(v != "not_checked" for v in (r.get("delivery_checks") or {}).values()) for r in generated),
                          "failed_runs": len(failed_runs), "fail_counts": dict(sorted(delivery_fail.items())),
                          "kept_despite_delivery_fail": kept_delivery_fail},
             "labor_minutes": {"runs_recorded": len(labor_runs), "total": round(labor, 2) if labor_runs else None,
                               "per_usable_second": labor_per_second}}
+
+
+def condition_digest(actual, run):
+    """Separate differing controls, retaining schema-1 hashes for plain repeats."""
+    controls = {k: v for k, v in run.get("generation_settings", {}).items() if k != "seed"}
+    enhanced = run.get("auto_enhance_actual_prompt")
+    if nonempty(enhanced) and enhanced != actual["prompt_en"]:
+        actual = {**actual, "auto_enhance_actual_prompt": enhanced}
+    return digest({**actual, "generation_settings": controls} if controls else actual)
 
 
 def summarize(data):
@@ -305,33 +343,52 @@ def summarize(data):
     groups = defaultdict(list)
     for r in data["runs"]:
         actual = r.get("actual_condition") or tests[r["test_id"]]["condition"]
-        key = (r["test_id"], r["model"], r["platform"], digest(actual))
+        key = (r["test_id"], r["model"], r["platform"], condition_digest(actual, r))
         groups[key].append(r)
     output = []
     for (tid, model, platform, condition_hash), runs in sorted(groups.items()):
         t = tests[tid]
         c = runs[0].get("actual_condition") or t["condition"]
         numeric = defaultdict(list)
+        missing = defaultdict(Counter)
         totals = defaultdict(list)
         run_details = []
         generated = [r for r in runs if r["status"] == "generated"]
         for r in runs:
-            vals = {k:a["score"] for k,a in r.get("axes", {}).items() if a.get("score") is not None}
-            for k,v in vals.items():
-                numeric[k].append(v)
+            vals = observed_scores(r)
+            method = (r.get("observation") or {}).get("method", "none")
+            limited = method in {"frames", "partial_video"}
+            if r["status"] == "generated":
+                for k in t["weights"]:
+                    if k not in vals:
+                        reason = r.get("axes", {}).get(k, {}).get("na_reason") or "not_observed"
+                        missing[k][reason] += 1
+                    elif limited:
+                        missing[k][method] += 1
+                    else:
+                        numeric[k].append(vals[k])
             signature = tuple(sorted(vals))
             score = None
-            if vals:
+            if method == "full_video" and t["primary_axis"] in vals:
                 denom = sum(t["weights"][k] for k in vals)
                 score = 100 * sum(t["weights"][k]*v for k,v in vals.items()) / (4 * denom)
                 totals[signature].append(score)
-            run_details.append({"run_id": r["run_id"], "core": core_verdict(r), "manual_score_100": score,
+            run_details.append({"run_id": r["run_id"], "core": core_verdict(r, t["primary_axis"]), "manual_score_100": score,
+                                "observation_method": method, "limited_scores": vals if limited else {},
                                 "scored_axes": list(signature), "axis_coverage": len(vals)/len(t["weights"]),
                                 "decision": (r.get("production") or {}).get("decision")})
-        core = Counter(core_verdict(r) for r in generated)
+        core = Counter(core_verdict(r, t["primary_axis"]) for r in generated)
         denom = core["pass"] + core["fail"]
         warnings = []
-        if condition_hash != digest(t["condition"]):
+        if any(d["limited_scores"] for d in run_details):
+            warnings.append("limited observations: frame/partial scores excluded from full-video statistics")
+        if any(r["observation"].get("audio_reviewed") is not True and
+               any(r.get("axes", {}).get(k, {}).get("score") is not None for k in AUDIO_AXES) for r in generated):
+            warnings.append("audio review unconfirmed: excluded audio/sync ratings")
+        if any(r["review_status"] == "reviewed" and r["observation"]["method"] == "full_video"
+               and t["primary_axis"] not in observed_scores(r) for r in generated):
+            warnings.append("primary axis unobserved: withheld passes and totals")
+        if digest(c) != digest(t["condition"]):
             warnings.append("actual_condition differs from planned condition; keep as separate condition")
         if any(c[k] is None for k in ("resolution", "fps", "audio")) or c["auto_enhance"] == "unknown" or any(i.get("sha256") is None for i in c["inputs"]):
             warnings.append("unverified settings/input hashes; strict comparability not established")
@@ -347,9 +404,7 @@ def summarize(data):
                        "states": dict(Counter(r["status"] for r in runs)), "generated": len(generated),
                        "core_pass": core["pass"], "core_fail": core["fail"], "core_unobserved": core["not_observed"],
                        "core_denominator": denom, "core_success_rate": core["pass"]/denom if denom else None,
-                       "axes": {k:{**stats(numeric[k]), "na_reasons": dict(Counter(
-                           r.get("axes", {}).get(k, {}).get("na_reason", "not_observed")
-                           for r in generated if r.get("axes", {}).get(k, {}).get("score") is None))}
+                       "axes": {k:{**stats(numeric[k]), "na_reasons": dict(missing[k])}
                            for k in t["weights"]},
                        "manual_totals_by_scored_axes": [{"axes": list(k), "weights": {a:t["weights"][a] for a in k}, **stats(v)} for k,v in sorted(totals.items())],
                        "production": production, "runs": run_details, "warnings": warnings})
@@ -397,19 +452,19 @@ def markdown(summary):
         p = g["production"]
         cost = "—" if p["cost_per_usable_second"] is None else f"{p['cost_per_usable_second']:.3f} {p['cost_unit']}"
         gen = p["generation_seconds"]
-        lines.append(f"| {g['test_id']} ({g['condition_id']}) | {g['model']} · {g['platform']} | {g['input_mode']}/{g['track']} | "
+        lines.append(f"| {g['test_id']} ({g['condition_id']} · `{g['condition_sha256'][:12]}`) | {g['model']} · {g['platform']} | {g['input_mode']}/{g['track']} | "
                      f"{g['attempts']} → {g['generated']} | {g['core_pass']}/{g['core_denominator']} | {g['core_unobserved']} | "
                      f"{fmt(p['keeper_rate'], pct=True)} ({p['keeper_count']}/{p['submitted_attempts']}) | {p['usable_seconds']} | {cost} | "
                      f"{fmt(p['labor_minutes']['per_usable_second'])} | {p['delivery']['failed_runs']}/{p['delivery']['checked_runs']} | "
                      f"{fmt(gen['p50'], 1)} / {fmt(gen['p90_nearest_rank'], 1)} (n={gen['n']}) |")
-    lines += ["", "## 축별 점수", "", "중앙값 [최소–최대] (n). N/A는 0점으로 바꾸지 않고 사유를 따로 센다.", ""]
+    lines += ["", "## 축별 점수", "", "전체 재생 기준 중앙값 [최소–최대] (n). 부분 재생·표본 프레임과 미관찰은 사유별로 따로 센다.", ""]
     for g in summary["groups"]:
         cells = []
         for axis, s in g["axes"].items():
             na = ", ".join(f"{k} {v}" for k, v in s["na_reasons"].items())
             val = "—" if not s["n"] else f"{fmt(s['median'], 1)} [{s['min']}–{s['max']}] (n={s['n']})"
             cells.append(f"{axis}: {val}" + (f" · N/A {na}" if na else ""))
-        lines.append(f"- **{g['test_id']} · {g['model']}** — " + " / ".join(cells))
+        lines.append(f"- **{g['test_id']} · {g['model']}** `{g['condition_sha256'][:12]}` — " + " / ".join(cells))
     warned = [(g, w) for g in summary["groups"] for w in g["warnings"]]
     if warned:
         lines += ["", "## 해석 주의", ""]

@@ -20,7 +20,7 @@
   "video": null,
   "video_sha256": null,
   "review_status": "not_observed",
-  "observation": {"method": "none", "evaluator": "UNASSIGNED", "ranges_s": [], "limitations": "Not yet generated or reviewed."},
+  "observation": {"method": "none", "audio_reviewed": false, "evaluator": "UNASSIGNED", "ranges_s": [], "limitations": "Not yet generated or reviewed."},
   "axes": {},
   "checks": {},
   "errors": [],

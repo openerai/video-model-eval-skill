@@ -1,0 +1,261 @@
+{
+  "version": "1.0",
+  "usage": "필요한 장면만 선택한다. 대조 조건은 기존 지시에서 충돌하는 문장을 교체한다. 입력 준비와 길이는 설계값이다. 채택·점수 기록은 실제 관찰 뒤에 작성한다.",
+  "cases": [
+    {
+      "case_id": "FP-01",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "비어 있는 자리로 시선을 넘기는 초점",
+      "tier": "B",
+      "primary_axis": "visual",
+      "secondary_axes": [
+        "camera",
+        "acting"
+      ],
+      "duration_seconds": 8,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video"
+      ],
+      "input_preparation": "텍스트만 사용한다. 초점 이동 전후에 관객이 알아야 하는 정보를 한 가지씩 고른다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "text": "Locked medium shot through a quiet café. In the left foreground a seated adult man in three-quarter view lowers an unopened letter. In the right background an empty chair with a single red scarf is already in frame. His gaze turns toward that chair. Start with his eyes sharp and the chair soft. Hold his glance, then rack focus once to the scarf, leaving his profile soft in frame. Hold the sharp scarf for the last two seconds. Keep the café light and framing steady. One shot, no dialogue or captions."
+        }
+      ],
+      "checks": [
+        "남자의 시선이 먼저 움직이고 의자 쪽으로 주의가 넘어간다.",
+        "눈과 스카프의 상대 선명도가 뒤바뀌고 마지막 2초에 스카프가 읽힌다.",
+        "같은 의자와 스카프가 이어지고 구도가 고정된다."
+      ],
+      "failures": [
+        "화면 전체를 흐린다.",
+        "초점 전환 대신 스카프를 새로 만들거나 컷으로 바꾼다."
+      ],
+      "discriminator": "시선이 이끄는 초점 전환과 단순 선명도 변화",
+      "contrast": {
+        "replace_instruction_en": "Replace the focus instruction with “Keep the man’s eyes in focus throughout, with the scarf soft.” Remove the final sharp-scarf hold.",
+        "interpretation_ko": "초점의 목적지만 바꾼다. 시선·프레이밍·광원은 유지한다."
+      },
+      "status": "designed_not_executed"
+    },
+    {
+      "case_id": "FP-02",
+      "version": "1.0",
+      "mode": "I2V",
+      "title": "기둥이 가리는 순간에도 이어지는 옆 이동",
+      "tier": "B",
+      "primary_axis": "camera",
+      "secondary_axes": [
+        "temporal",
+        "reference"
+      ],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "image_as_first_frame"
+      ],
+      "input_preparation": "시작 이미지에서 기둥·문틀·바퀴를 동시에 구별하고, 기둥 왼쪽에 이동 여유를 둔다.",
+      "prompt_blocks": [
+        {
+          "role": "first_frame",
+          "text": "A stationary teal bicycle in profile on its kickstand in a depot, rear wheel at the left quarter of the frame. A narrow yellow post in the near foreground at one third of the frame is just to the right of the rear axle, not covering it. Two distant white door jambs, parallel floor seams and both wheels visible. Level eye-height landscape photograph, 16:9."
+        },
+        {
+          "role": "video",
+          "text": "Truck the camera smoothly to the right for the entire shot, keeping its heading, height and focal length fixed. The nearby yellow post travels left in the frame, crossing the rear axle and clearing it, while the distant doorway shifts left much less. The bicycle stays parked. Reveal the same wheel and kickstand after the occlusion. No reversal, pan, zoom or cut."
+        }
+      ],
+      "checks": [
+        "기둥이 먼 문틀에 비해 계속 왼쪽으로 이동한다.",
+        "기둥이 뒤 차축을 가렸다 지나가며 같은 바퀴가 다시 드러난다.",
+        "자전거와 지지대가 바닥에 고정되고 문 구조가 유지된다."
+      ],
+      "failures": [
+        "처음과 끝은 맞지만 중간에 기둥이 반대로 움직인다.",
+        "기둥과 배경이 한 평면처럼 움직이거나 바퀴가 회전한다."
+      ],
+      "discriminator": "이동 방향과 깊이별 시차를 독립적으로 판별",
+      "contrast": {
+        "replace_instruction_en": "Replace the entire video prompt with “Truck smoothly right until the yellow post crosses and clears the rear axle. At the midpoint reverse once and retrace the path to the starting view. Keep heading, height and focal length fixed. The nearer post shifts more than the doorway on both legs. Keep the bicycle parked and preserve its wheel and kickstand. No pan, zoom or cut.”",
+        "interpretation_ko": "경로의 후반 방향만 바꾼다. 되돌아오는 조건에서는 반전이 성공이다."
+      },
+      "status": "designed_not_executed"
+    },
+    {
+      "case_id": "FP-03",
+      "version": "1.0",
+      "mode": "R2V",
+      "title": "두 제품의 부품 구분과 가림 뒤 재등장",
+      "tier": "C",
+      "primary_axis": "reference",
+      "secondary_axes": [
+        "contact",
+        "temporal"
+      ],
+      "duration_seconds": 10,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "reference_images"
+      ],
+      "reference_count": 2,
+      "input_preparation": "각 제품을 단독 사진 한 장씩, 총 두 장으로 입력한다. A와 B를 실제 참조 슬롯에 매핑한다. 색만으로 구별하지 않는다.",
+      "prompt_blocks": [
+        {
+          "role": "reference_A",
+          "text": "One small round orange hard case with a single black side clasp, closed, on a plain white background. Three-quarter view showing the clasp and the whole case. No text."
+        },
+        {
+          "role": "reference_B",
+          "text": "One square blue hard case with a short ivory top handle, no side clasp, closed. Three-quarter view on a plain gray background, no text."
+        },
+        {
+          "role": "video",
+          "text": "In a single locked medium shot at a hotel counter, the round orange case from reference A sits on the left and the square blue case from reference B on the right. An adult clerk lifts only A, carries it behind a countertop sign wide enough to briefly hide the entire orange case, then sets it down slightly in front and to the right of B, with a visible gap between the two cases. Both cases are fully visible at the end. Keep the black clasp on A and the ivory handle on B. The sign is blank and stationary."
+        }
+      ],
+      "checks": [
+        "첫 배치와 마지막 배치에서 둥근 가방에 검은 잠금쇠, 네모난 가방에 아이보리 손잡이가 각각 보인다.",
+        "A만 손을 따라 가려졌다가 다시 나타나고 B는 제자리에 남는다.",
+        "놓은 뒤 두 가방이 분리되며 지정한 앞뒤 관계가 보인다."
+      ],
+      "failures": [
+        "주황색은 맞지만 B의 손잡이가 A로 옮겨간다.",
+        "가림 뒤 다른 가방이 움직이거나 복제된다."
+      ],
+      "discriminator": "색 일치와 부품 귀속·행동 주체의 일치를 구별",
+      "contrast": {
+        "replace_instruction_en": "Replace the sign crossing with an unobstructed carry along the same path. Omit the sign entirely and delete the final sentence about it.",
+        "interpretation_ko": "가림만 없앤다. 처음부터 부품 배정이 틀리면 가림 문제로 진단하지 않는다."
+      },
+      "status": "designed_not_executed"
+    },
+    {
+      "case_id": "FP-04",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "같은 공간의 세 숏과 한 번만 열리는 상자",
+      "tier": "B",
+      "primary_axis": "continuity",
+      "secondary_axes": [
+        "instruction",
+        "contact"
+      ],
+      "duration_seconds": 9,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video",
+        "native_multishot"
+      ],
+      "input_preparation": "시간 지정과 멀티숏을 지원하는 경로에서 시도한다. 장면 전환 시각의 허용 범위는 편집 목적에 맞춰 사전에 정한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "text": "Nine seconds in one ceramics studio, three shots on the same side of the desk. 0–3 s, wide: an adult potter slides one closed green box from the left onto a linen mat. Hard cut at 3 s to a close-up. 3–6 s: his right hand lifts the hinged lid once, revealing one white cup. Hard cut at 6 s back to the original wide. 6–9 s: the lid is already open and the cup is still inside. He then takes the cup out, leaving the green box open and empty. Keep the same mat, hinge and screen direction. No dissolves."
+        }
+      ],
+      "checks": [
+        "와이드→근접→와이드 순서와 하드컷 두 번을 확인한다. 실제 시각을 각각 쓴다.",
+        "상자는 한 번만 열리며 두 번째 컷 직후 이미 열려 있고 잔이 안에 있다.",
+        "마지막에 잔은 손에, 빈 상자는 같은 매트 위에 남는다."
+      ],
+      "failures": [
+        "세 구도는 있으나 두 번째 컷 뒤 개봉이 반복된다.",
+        "장소나 배경이 바뀌어야만 컷이 생기거나 전환을 줌으로 대체한다."
+      ],
+      "discriminator": "화면을 바꾸는 능력과 직전 사건의 결과를 이어받는 능력",
+      "contrast": {
+        "replace_instruction_en": "Change only the second hard cut to a short cross-dissolve centered at 6 s. Delete the final no-dissolves instruction.",
+        "interpretation_ko": "두 번째 전환 방식만 바꾼다. 겹치는 구간은 시작과 끝을 모두 기록한다."
+      },
+      "status": "designed_not_executed"
+    },
+    {
+      "case_id": "FP-05",
+      "version": "1.0",
+      "mode": "T2V",
+      "title": "화면 밖 질문과 화면 안 대답의 분리",
+      "tier": "B",
+      "primary_axis": "audio",
+      "secondary_axes": [
+        "sync",
+        "acting"
+      ],
+      "duration_seconds": 8,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "text_to_video",
+        "native_speech_audio"
+      ],
+      "input_preparation": "오디오를 켠다. 정답 대사를 읽기 전에 들리는 대로 한 번 받아쓰고 발화 구간을 표시한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "text": "A single locked close-up of an adult Korean baker listening at the service window. An unseen customer off screen asks exactly in Korean, “오늘도 팥빵 있어요?” The baker keeps his lips closed while listening, glances toward the shelf, takes a short beat, then replies once, “방금 나왔어요.” His lips are clearly visible. Only the baker is in frame. Two distinct adult voices, faint bakery room tone, no music, subtitles or extra words."
+        }
+      ],
+      "checks": [
+        "첫 질문은 화면 밖에서 들리고 제빵사는 그동안 말하지 않는다.",
+        "시선과 짧은 쉼 뒤 제빵사가 답한다. 두 대사의 단어와 화자 배정이 맞는다.",
+        "답변의 첫소리와 끝에서 입의 움직임과 실제 음성을 함께 확인한다."
+      ],
+      "failures": [
+        "질문 음성에 제빵사의 입이 맞춰진다.",
+        "말은 맞지만 답변의 음성과 입이 점점 어긋난다."
+      ],
+      "discriminator": "정확한 대본과 정확한 발화 주체·반응을 구별",
+      "contrast": {
+        "replace_instruction_en": "Replace the spoken reply with one silent nod after the same pause. Specify one off-screen adult voice only. Keep the customer’s question unchanged.",
+        "interpretation_ko": "답변 방식만 바꾼다. 질문 중 입 움직임과 화면 밖 대사 누출을 다시 본다."
+      },
+      "status": "designed_not_executed"
+    },
+    {
+      "case_id": "FP-06",
+      "version": "1.0",
+      "mode": "V2V",
+      "title": "다시 등장한 소품에만 수정 전파",
+      "tier": "C",
+      "primary_axis": "edit_fidelity",
+      "secondary_axes": [
+        "source_preservation",
+        "continuity"
+      ],
+      "duration_seconds": 9,
+      "aspect_ratio": "16:9",
+      "clip_count": 1,
+      "required_capabilities": [
+        "video_editing"
+      ],
+      "input_preparation": "현장음이 있는 9초 원본 한 편을 준비한다. 무음 편집만 지원하면 음향 보존을 뺀 변형으로 분리한다. 0~3초 A에 흰 줄무늬가 있는 빨간 컵을 들고, 3~6초 B에 같은 빨강의 주전자만 보인다. 6~9초 A′는 다른 각도에서 같은 컵을 내려놓는다. 입력 컷 시각과 손의 접촉 시점을 기록한다.",
+      "prompt_blocks": [
+        {
+          "role": "video",
+          "text": "In the supplied edited video, change the red ceramic body of the striped cup to deep teal every time that cup appears. Preserve the white stripe, highlights and hand occlusions. Leave the red kettle in the middle shot red. Keep the original cuts, framing, action timing and sound unchanged."
+        }
+      ],
+      "checks": [
+        "A와 A′의 같은 컵 몸체가 청록색이며 흰 줄과 반사광이 남는다.",
+        "B의 빨간 주전자와 컵을 가리는 손은 원래대로다.",
+        "원본과 출력의 두 컷, 손이 닿고 떨어지는 시점, 음향이 대응한다."
+      ],
+      "failures": [
+        "첫 등장만 바뀌고 다음 등장 때 원래 색으로 돌아간다.",
+        "같은 색이라는 이유로 중간의 주전자나 주변까지 바뀐다."
+      ],
+      "discriminator": "같은 대상에 대한 수정의 지속성과 비대상으로 번지는 변화를 구별",
+      "contrast": {
+        "replace_instruction_en": "Change the cup only in the first shot. Leave the same cup red when it returns in the last shot.",
+        "interpretation_ko": "수정 범위만 첫 숏으로 좁힌다. A′의 빨강은 이 조건에서 통과다."
+      },
+      "status": "designed_not_executed"
+    }
+  ]
+}

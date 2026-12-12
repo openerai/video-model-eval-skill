@@ -183,6 +183,8 @@ class SummaryTests(unittest.TestCase):
     # --- v2.1: production axes, delivery gate, labor minutes ---
     def test_text_sync_continuity_axes_accepted(self):
         d=fixture(); t=d["tests"][0]; t["weights"]={"sync":2,"text":1,"continuity":1}; t["primary_axis"]="sync"
+        t["condition"]["audio"]=d["runs"][0]["actual_condition"]["audio"]=True
+        d["runs"][0]["observation"]["audio_reviewed"]=True
         d["runs"][0]["axes"]={"sync":{"score":2,"evidence":"Synthetic 3-frame offset"},"text":{"score":4,"evidence":"Synthetic label"},
                              "continuity":{"score":None,"na_reason":"unsupported"}}
         s=module.summarize(d)["groups"][0]
@@ -230,6 +232,92 @@ class SummaryTests(unittest.TestCase):
         self.assertFalse(s["comparisons"][0]["equal_generated_counts"])
         md=module.markdown(s)
         self.assertIn("채택률",md); self.assertIn("우열을 뜻하지 않는다",md); self.assertNotIn("nan",md.lower())
+
+    def test_no_aggregate_from_samples_or_partial_playback(self):
+        d=fixture(); base=d["runs"][0]
+        for method, ranges in (("frames", [[2,2]]), ("partial_video", [[1,4]])):
+            r=copy.deepcopy(base); r["run_id"]=method
+            r["observation"].update(method=method, ranges_s=ranges)
+            r["axes"]["visual"]["score"]=4
+            if method=="frames":
+                r["axes"]["contact"]={"score":None,"na_reason":"not_observed"}
+            d["runs"].append(r)
+        g=module.summarize(d)["groups"][0]
+        self.assertEqual((g["core_pass"],g["core_unobserved"]),(1,2))
+        self.assertEqual((g["axes"]["visual"]["n"],g["axes"]["visual"]["median"]),(1,2))
+        for row in g["runs"][1:]:
+            self.assertIsNone(row["manual_score_100"])
+            self.assertEqual(row["limited_scores"]["visual"],4)
+        for method, ranges in (("frames", []), ("partial_video", []), ("partial_video", [[3,3]])):
+            r["observation"].update(method=method, ranges_s=ranges)
+            r["axes"]["contact"]={"score":None,"na_reason":"not_observed"}
+            with self.assertRaises(ValueError): module.validate(d)
+
+    def test_unobserved_primary_axis_cannot_be_replaced_by_visual_score(self):
+        d=fixture(); r=d["runs"][0]
+        r["axes"]["contact"]={"score":None,"na_reason":"not_observed"}
+        r["axes"]["visual"]["score"]=4
+        g=module.summarize(d)["groups"][0]
+        self.assertEqual(g["core_unobserved"],1)
+        self.assertIsNone(g["runs"][0]["manual_score_100"])
+        self.assertEqual(g["axes"]["visual"]["median"],4)
+        r["checks"]["g1"]="fail"
+        self.assertEqual(module.summarize(d)["groups"][0]["core_fail"],1)
+
+    def test_audio_evidence_requires_listening(self):
+        d=fixture(); t=d["tests"][0]; r=d["runs"][0]
+        t["primary_axis"]="sync"; t["weights"]={"audio":1,"sync":1}
+        t["condition"]["audio"]=r["actual_condition"]["audio"]=True
+        r["axes"]={k:{"score":4,"evidence":"Synthetic spoken phrase"} for k in t["weights"]}
+        g=module.summarize(d)["groups"][0]
+        self.assertEqual(g["core_unobserved"],1)
+        self.assertTrue(all(not axis["n"] for axis in g["axes"].values()))
+        r["observation"]["audio_reviewed"]=False
+        with self.assertRaises(ValueError): module.validate(d)
+        r["observation"]["audio_reviewed"]=True
+        self.assertEqual(module.summarize(d)["groups"][0]["core_pass"],1)
+        r["observation"]["audio_reviewed"]=False
+        r["axes"]={k:{"score":None,"na_reason":"not_observed"} for k in t["weights"]}
+        r["checks"]["g1"]="fail"
+        self.assertEqual(module.summarize(d)["groups"][0]["core_fail"],1)
+
+    def test_usable_seconds_require_playback_and_real_duration(self):
+        d=fixture(); r=d["runs"][0]
+        r["production"]={"decision":"trim","usable_ranges_s":[[0,10]]}
+        r["observation"].update(method="partial_video",ranges_s=[[1,3]])
+        with self.assertRaises(ValueError): module.validate(d)
+        r["observation"].update(method="full_video",ranges_s=[[0,10]])
+        for ranges in ([[1,1]], [[0,10.05]]):
+            r["production"]["usable_ranges_s"]=ranges
+            with self.assertRaises(ValueError): module.validate(d)
+
+    def test_only_real_delivery_checks_enter_denominator(self):
+        d=fixture(); d["runs"][0]["delivery_checks"]={"D3":"not_checked","D4":"not_checked"}
+        self.assertEqual(module.summarize(d)["groups"][0]["production"]["delivery"]["checked_runs"],0)
+
+    def test_controls_and_enhancement_split_repeats_but_seed_does_not(self):
+        d=fixture(); base=d["runs"][0]
+        base["generation_settings"]={"guidance":2,"seed":7}
+        for i,(guidance,enhanced) in enumerate(((2,None),(7,None),(2,"Rewritten.")),2):
+            r=copy.deepcopy(base); r["run_id"]=f"r{i}"
+            r["generation_settings"].update(guidance=guidance,seed=i)
+            r["auto_enhance_actual_prompt"]=enhanced
+            d["runs"].append(r)
+        groups=module.summarize(d)["groups"]
+        self.assertEqual(sorted(g["generated"] for g in groups),[1,1,2])
+
+    def test_contract_cannot_hide_checks_or_omit_required_inputs(self):
+        d=fixture(); t=d["tests"][0]
+        t["required_conditions"]={"objects":"hidden gate","event":"another hidden gate"}
+        d["runs"][0]["checks"]={"objects":"pass","event":"pass"}
+        with self.assertRaises(ValueError): module.validate(d)
+        d=fixture(); c=d["tests"][0]["condition"]
+        c["input_mode"]="motion_transfer"
+        with self.assertRaises(ValueError): module.validate(d)
+        c.update(input_mode="FLF2V",inputs=[{"file":"a.png","role":"first","slot":"start"}])
+        with self.assertRaises(ValueError): module.validate(d)
+        c["inputs"].append({"file":"a.png","role":"last","slot":"end"})
+        module.validate(d)
 
 
 if __name__ == "__main__":

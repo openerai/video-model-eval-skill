@@ -1,8 +1,20 @@
-# 비디오 모델 종합 평가 · video-model-eval v2.3.0
+# 비디오 모델 종합 평가 · video-model-eval v2.4.0
 
 T2V·I2V·R2V·V2V의 테스트 설계부터 원본 영상 관찰, 오류 진단, 반복 비교, 채택률·실질 비용 기반 도입 판정까지 연결하는 한국어 스킬입니다. 스킬 자체가 영상을 생성하거나 자동 채점하지는 않습니다. 통합 라이브러리에 과거 관찰 사례를 별도로 보존합니다.
 
 [스킬 본문](skills/video-model-eval/SKILL.md) · [현업 코어 팩](skills/video-model-eval/references/production-pack.md) · [중복·공백 감사](skills/video-model-eval/references/redundancy-audit.md) · [변경 기록](CHANGELOG.md) · [출처와 대조 기록](skills/video-model-eval/references/source-map.md)
+
+## 어떤 장면을 맡기고 어느 구간을 쓸까
+
+- **신모델 검증**은 [제작 목적에 맞는 시험](skills/video-model-eval/references/model-selection.md)을 고르는 데서 시작합니다. [기능 필터](skills/video-model-eval/references/pack-filter.md)로 공통 시험과 모델별 특화 시험을 나눌 수 있습니다.
+- **영상이 있다면** [장면 검토](skills/video-model-eval/references/visual-review.md)로 의도가 읽히는 순간과 편집에서 잃는 정보를 확인합니다. [실제 사례](skills/video-model-eval/references/applied-lessons.md)에는 시작과 끝만 보면 놓치는 카메라 방향 전환, 겹친 블록, 코트의 매듭과 잘린 발, 클로즈업 밖의 신발을 담았습니다.
+- **새 현장 시험** [FP-01~06](skills/video-model-eval/references/field-probes.json)에는 초점 연출, 직선 이동, 두 제품 구분, 멀티숏, 화면 밖 한국어 대사, 컷을 건너뛴 소품 수정이 있습니다. 모두 실행 전 설계입니다.
+
+```text
+$video-model-eval로 두 모델의 가방 광고 테스트를 골라줘.
+둘 다 시작 이미지를 받고 B만 참조 두 장을 받아. 공통 시험과 B 전용 시험을 나눠줘.
+이미 올린 영상은 잠금쇠와 손잡이가 가림 뒤에 유지되는지, 어느 구간을 쓸 수 있는지 봐줘.
+```
 
 ## Video Editing 평가
 
@@ -57,13 +69,15 @@ $video-model-eval로 첨부한 원본 영상들을 비교해줘.
 기술 QC, 핵심 통과 횟수, 오류 타임코드, 채택률과 초당 비용을 정리해줘.
 ```
 
-기본 설계값은 10초·9:16·5개입니다. 실제 모델/플랫폼의 지원 여부를 공식 문서에서 확인한 뒤 조건을 확정합니다. 설명은 한국어, 생성 프롬프트는 영어입니다(한·영 비교 시험 PRD-08만 예외). 프롬프트 요청만으로 유료 생성이나 외부 업로드를 시작하지 않습니다.
+목적이 정해지지 않은 새 프롬프트 세트의 기본 설계값은 10초·9:16·5개입니다. 실제 모델/플랫폼의 지원 여부를 공식 문서에서 확인한 뒤 조건을 확정합니다. 설명은 한국어, 생성 프롬프트는 영어입니다(크리에이터·한영 요청과 한영 비교 시험은 두 언어 제공). 프롬프트 요청만으로 유료 생성이나 외부 업로드를 시작하지 않습니다.
 
 ## 도구
 
 ```bash
 # 팩·검색·비용 추정·중복 점검 (Node.js)
 node skills/video-model-eval/scripts/find_tests.cjs --list-packs
+node skills/video-model-eval/scripts/find_tests.cjs --source field --compact
+node skills/video-model-eval/scripts/find_tests.cjs --pack ad-product --capabilities t2v,i2v,r2v --max-refs 2 --compact --estimate
 node skills/video-model-eval/scripts/find_tests.cjs --pack narrative --compact --estimate --repeats 3 --models 2 --price-per-second 0.12 --budget 300
 node skills/video-model-eval/scripts/find_tests.cjs --check-ids MASTER:V-T049,MASTER:V-T020
 
@@ -79,7 +93,7 @@ python skills/video-model-eval/scripts/summarize_eval.py evaluation.json --valid
 python skills/video-model-eval/scripts/summarize_eval.py evaluation.json --format md --output summary.md
 
 # 메타데이터·지정 시점 프레임
-python skills/video-model-eval/scripts/inspect_video.py video.mp4 --frames-dir frames --times 0 2.5 5
+python skills/video-model-eval/scripts/inspect_video.py video.mp4 --frames-dir frames --times 2.95 6 --neighbors 2 --output evidence.json
 ```
 
 [기록 규약](skills/video-model-eval/references/comparison-records.md)을 읽고 [평가 템플릿](skills/video-model-eval/assets/evaluation-template.json)에 실제 실행만 추가하세요. [단일 실행 행 템플릿](skills/video-model-eval/assets/run-record-template.json)은 미실행 상태로 제공됩니다. QC 값은 기술 사실이며 품질 점수가 아닙니다. 프레임 추출과 콘택트 시트는 정상 속도 전체 재생을 대신하지 않습니다. **동영상 자동 채점과 공식 벤치마크 실행은 이 도구들의 기능이 아닙니다.**
@@ -93,9 +107,10 @@ python skills/video-model-eval/scripts/inspect_video.py video.mp4 --frames-dir f
 | MASTER | 200 | T2V80/I2V60/R2V40/EXT20, 참조 18개, 프리셋 3종 |
 | EV2 | 170 | T2V70/I2V34/R2V30/V2V36, T1~T4 원문 |
 | PRD | 19 | 두 세트에 없던 현업 영역: 수정 노트, 프레임 체이닝, 숏-리버스숏, 편집점 핸들, 타이밍, 피부톤, 세이프 존, 한·영 프롬프트, 현장음, UGC, 크로마키, 브랜드 컬러, 팬 저더, 셔터감, 노출 펌핑, 의류 로고, 빠른 발화, 컷 간 의상, 크로스 포맷 크롭. 모든 항목에 차별 포인트 |
-| 적용 기록 | 86 | 과거 비교 보고서의 active 레코드와 연결 영상 85편의 관찰(영상 파일 미포함) |
+| FIELD | 6 | 새로 설계한 연출·보존·제어 시험과 한 가지 변수만 바꾸는 대조 조건 |
+| 적용 기록 | 86 | 연결 영상 85편의 과거 판정 255건과 거절 1건. 미지원 4칸은 별도 기록. 영상 파일 미포함 |
 
-세 카탈로그의 의미 중복은 병합하지 않았으며 389개 고유 테스트라고 주장하지 않습니다. 원문 아카이브 두 종은 설치 대상이 아닌 `archive-legacy/`에 보존합니다. 대신 [감사](skills/video-model-eval/references/redundancy-audit.md)에서 중복 묶음 11개·저가치 항목 11개·원문 모순 4건을 표시했고, 검색 도구가 직접 고른 세트의 충돌을 알려 줍니다. 일반 비교는 관찰 중심, 명시적 벤치마크는 0~4 수치 기록입니다. EV2의 1~5 척도·자동 탈락 규칙과 혼합하지 않습니다.
+MASTER·EV2·PRD의 389개 레코드와 FIELD 6개에는 목적이 겹치는 사례가 있습니다. 원문 아카이브 두 종은 설치 대상이 아닌 `archive-legacy/`에 보존합니다. 대신 [감사](skills/video-model-eval/references/redundancy-audit.md)에서 중복 묶음 11개·저가치 항목 11개·원문 모순 4건과 광고 구도 정정 1건을 표시했고, 검색 도구가 직접 고른 세트의 충돌을 알려 줍니다. 일반 비교는 관찰 중심, 명시적 벤치마크는 0~4 수치 기록입니다. EV2의 1~5 척도·자동 탈락 규칙과 혼합하지 않습니다.
 
 ## 연구 자료와의 관계
 
@@ -111,7 +126,8 @@ VBench의 차원 분리, VBench++의 입력/확장 트랙, VBench 2.0의 인체�
 ## 검증
 
 ```bash
-python skills/video-model-eval/scripts/test_summarize_eval.py   # 집계기 27개
+python skills/video-model-eval/scripts/test_summarize_eval.py   # 집계기 34개
+python skills/video-model-eval/scripts/test_inspect_video.py    # 표시 시각·가변 FPS 등 4개
 python skills/video-model-eval/scripts/test_media_tools.py      # QC·블라인드 6개 (ffmpeg 없으면 건너뜀)
 node skills/video-model-eval/scripts/test_find_tests.cjs        # 카탈로그·팩 무결성과 검색
 ```
